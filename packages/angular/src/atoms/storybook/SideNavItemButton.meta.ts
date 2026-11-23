@@ -34,18 +34,6 @@ export const meta = {
         },
       },
     },
-    actions: {
-      control: {
-        disable: true,
-      },
-      description:
-        'Optional slot - positioned to the right of the navigational item. Use for quick actions in the items context.',
-      table: {
-        type: {
-          summary: 'slot',
-        },
-      },
-    },
     disabled: buttonMeta.argTypes.disabled,
     id: argTypes.id,
     ariaLabel: {
@@ -102,11 +90,7 @@ export const meta = {
       },
     },
   },
-} satisfies Meta<
-  Props & {
-    actions?: any;
-  }
->;
+} satisfies Meta<Props>;
 export const Default = {
   play: async ({ canvasElement, step, args }: StoryContext<Renderer>) => {
     const canvas = within(canvasElement as HTMLElement);

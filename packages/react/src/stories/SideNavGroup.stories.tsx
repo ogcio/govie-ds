@@ -18,12 +18,15 @@ const meta = {
       ...argTypes.style,
       table: { type: { summary: 'React.CSSProperties' } },
     },
-    actions: {
-      ...stories.meta.argTypes.actions,
+    label: {
+      control: 'text',
+      description: 'Content of the expandable group header button.',
       table: { type: { summary: 'React.ReactNode' } },
     },
-    label: {
-      ...stories.meta.argTypes.label,
+    actions: {
+      control: { disable: true },
+      description:
+        'Content shown to the right of the group header, for quick actions in its context (for example an `IconButton`).',
       table: { type: { summary: 'React.ReactNode' } },
     },
   },

@@ -8,7 +8,6 @@ import { checker } from './utilities';
 export const meta = {
   title: 'Navigation/SideNav/SideNavHeading',
   args: {
-    children: 'Section heading',
     id: 'side-nav-heading-id',
     dataTestId: 'side-nav-heading',
   },
