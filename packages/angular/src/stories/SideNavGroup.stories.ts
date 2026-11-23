@@ -17,7 +17,7 @@ const meta: Meta = {
   argTypes: {
     ...stories.meta.argTypes,
     label: {
-      ...stories.meta.argTypes.label,
+      control: 'text',
       description: 'Text of the group header button.',
       table: { type: { summary: 'string' } },
     },
@@ -26,7 +26,6 @@ const meta: Meta = {
       description: 'Emits the new `open` value when the header button is activated.',
       table: { type: { summary: 'EventEmitter<boolean>' } },
     },
-    actions: { table: { disable: true } },
     class: {
       ...argTypes.class,
       description: 'Additional CSS classes applied to the group header button.',

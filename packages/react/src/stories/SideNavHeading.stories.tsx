@@ -10,8 +10,17 @@ const meta = {
   ...stories.meta,
   title: 'Navigation/SideNav/SideNavHeading',
   component: SideNavHeading,
+  args: {
+    ...stories.meta.args,
+    children: 'Section heading',
+  },
   argTypes: {
     ...stories.meta.argTypes,
+    children: {
+      control: 'text',
+      description: 'Heading text.',
+      table: { type: { summary: 'React.ReactNode' } },
+    },
     className: argTypes.class,
   },
   parameters: {

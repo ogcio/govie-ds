@@ -22,7 +22,6 @@ export const meta = {
   },
   argTypes: {
     selected: sideNavItemButtonMeta.argTypes.selected,
-    actions: sideNavItemButtonMeta.argTypes.actions,
     id: argTypes.id,
     href: linkMeta.argTypes.href,
     external: linkMeta.argTypes.external,
@@ -55,11 +54,7 @@ export const meta = {
       },
     },
   },
-} satisfies Meta<
-  Props & {
-    actions?: any;
-  }
->;
+} satisfies Meta<Props>;
 export const Default = {
   play: async ({ canvasElement, step, args }: StoryContext<Renderer>) => {
     const canvas = within(canvasElement as HTMLElement);

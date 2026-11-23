@@ -10,7 +10,6 @@ const meta: Meta = {
   title: 'Navigation/SideNav/SideNavHeading',
   component: GiSideNavHeading,
   argTypes: {
-    children: { table: { disable: true } },
     ...stories.meta.argTypes,
     class: {
       ...argTypes.class,
