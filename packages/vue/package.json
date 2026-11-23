@@ -18,7 +18,6 @@
   },
   "license": "MIT",
   "author": "Office of the Government Chief Information Officer",
-  "private": true,
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
