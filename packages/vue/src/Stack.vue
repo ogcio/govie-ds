@@ -5,18 +5,19 @@
 </template>
 
 <script setup lang="ts">
+import type { HTMLAttributes } from 'vue';
 import CoreStack from './atoms/Stack.vue';
-import type { AlignItems, Direction, Justify, ResponsiveValue, SpacingScale, ValueOf } from './atoms/constants';
+import type { Props as CoreProps } from './atoms/Stack.vue';
 import { useCoreAttrs } from './attrs';
 
 defineOptions({ inheritAttrs: false });
 
-export type Props = {
-  direction?: ResponsiveValue<ValueOf<typeof Direction>>;
-  gap?: ResponsiveValue<SpacingScale>;
-  align?: ValueOf<typeof AlignItems>;
-  justify?: ValueOf<typeof Justify>;
-  wrap?: boolean;
+export type Props = /* @vue-ignore */ HTMLAttributes & {
+  direction?: CoreProps['direction'];
+  gap?: CoreProps['gap'];
+  align?: CoreProps['align'];
+  justify?: CoreProps['justify'];
+  wrap?: CoreProps['wrap'];
 };
 
 defineProps<Props>();
