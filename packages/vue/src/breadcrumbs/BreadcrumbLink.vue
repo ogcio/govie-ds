@@ -14,16 +14,18 @@
 </template>
 
 <script setup lang="ts">
+import type { AnchorHTMLAttributes } from 'vue';
 import CoreBreadcrumbItem from '../atoms/breadcrumbs/BreadcrumbItem.vue';
 import CoreBreadcrumbLink from '../atoms/breadcrumbs/BreadcrumbLink.vue';
+import type { Props as CoreProps } from '../atoms/breadcrumbs/BreadcrumbLink.vue';
 import { useCoreAttrs } from '../attrs';
 
 defineOptions({ inheritAttrs: false });
 
-export type Props = {
-  href: string;
+export type Props = /* @vue-ignore */ AnchorHTMLAttributes & {
+  href: CoreProps['href'];
   /** Marks the page the user is on: sets `aria-current="page"` and mutes the text colour. */
-  current?: boolean;
+  current?: CoreProps['current'];
 };
 
 defineProps<Props>();
