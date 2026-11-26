@@ -16,16 +16,18 @@
 </template>
 
 <script setup lang="ts">
+import type { AnchorHTMLAttributes } from 'vue';
 import CorePaginationItem from '../atoms/pagination/PaginationItem.vue';
 import CorePaginationLink from '../atoms/pagination/PaginationLink.vue';
+import type { Props as CoreProps } from '../atoms/pagination/PaginationLink.vue';
 import { useCoreAttrs } from '../attrs';
 
 defineOptions({ inheritAttrs: false });
 
-export type Props = {
-  href: string;
+export type Props = /* @vue-ignore */ AnchorHTMLAttributes & {
+  href: CoreProps['href'];
   /** Marks the link as the current page with `aria-current="page"`. */
-  current?: boolean;
+  current?: CoreProps['current'];
 };
 
 defineProps<Props>();
