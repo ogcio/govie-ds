@@ -5,15 +5,16 @@
 </template>
 
 <script setup lang="ts">
+import type { HTMLAttributes } from 'vue';
 import CoreFooterSection from '../atoms/footer/FooterSection.vue';
-import type { MaxWidth, SurfaceVariant, ValueOf } from '../atoms/constants';
+import type { Props as CoreProps } from '../atoms/footer/FooterSection.vue';
 import { useCoreAttrs } from '../attrs';
 
 defineOptions({ inheritAttrs: false });
 
-export type Props = {
-  variant?: ValueOf<typeof SurfaceVariant>;
-  maxWidth?: ValueOf<typeof MaxWidth>;
+export type Props = /* @vue-ignore */ HTMLAttributes & {
+  variant?: CoreProps['variant'];
+  maxWidth?: CoreProps['maxWidth'];
 };
 
 defineProps<Props>();
