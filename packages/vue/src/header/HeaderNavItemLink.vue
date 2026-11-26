@@ -14,19 +14,21 @@
 </template>
 
 <script setup lang="ts">
+import type { AnchorHTMLAttributes } from 'vue';
 import CoreHeaderNavItem from '../atoms/header/HeaderNavItem.vue';
+import type { Props as ItemProps } from '../atoms/header/HeaderNavItem.vue';
 import CoreHeaderNavItemLink from '../atoms/header/HeaderNavItemLink.vue';
-import type { VisibleValue } from '../atoms/header/HeaderNavItem.styles';
+import type { Props as CoreProps } from '../atoms/header/HeaderNavItemLink.vue';
 import { useCoreAttrs } from '../attrs';
 
 defineOptions({ inheritAttrs: false });
 
-export type Props = {
-  href: string;
+export type Props = /* @vue-ignore */ AnchorHTMLAttributes & {
+  href: CoreProps['href'];
   /** Opens the link in a new tab with `rel="noreferrer noopener"`. */
-  external?: boolean;
+  external?: CoreProps['external'];
   /** Visibility: `true`/`false`, a breakpoint to show from (e.g. `"lg"`), or a per-breakpoint map like `{ base: false, lg: true }`. */
-  visible?: VisibleValue;
+  visible?: ItemProps['visible'];
 };
 
 withDefaults(defineProps<Props>(), { external: false, visible: true });
