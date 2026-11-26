@@ -5,17 +5,18 @@
 </template>
 
 <script setup lang="ts">
+import type { HTMLAttributes } from 'vue';
 import CoreGrid from './atoms/Grid.vue';
-import type { ResponsiveValue, SpacingScale } from './atoms/constants';
+import type { Props as CoreProps } from './atoms/Grid.vue';
 import { useCoreAttrs } from './attrs';
 
 defineOptions({ inheritAttrs: false });
 
-export type Props = {
-  container?: boolean;
-  columns?: ResponsiveValue<SpacingScale>;
-  gap?: ResponsiveValue<SpacingScale>;
-  size?: ResponsiveValue<SpacingScale>;
+export type Props = /* @vue-ignore */ HTMLAttributes & {
+  container?: CoreProps['container'];
+  columns?: CoreProps['columns'];
+  gap?: CoreProps['gap'];
+  size?: CoreProps['size'];
 };
 
 defineProps<Props>();

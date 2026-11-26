@@ -3,14 +3,15 @@
 </template>
 
 <script setup lang="ts">
+import type { HTMLAttributes } from 'vue';
 import CoreDivider from './atoms/Divider.vue';
-import type { Orientation, ValueOf } from './atoms/constants';
+import type { Props as CoreProps } from './atoms/Divider.vue';
 import { useCoreAttrs } from './attrs';
 
 defineOptions({ inheritAttrs: false });
 
-export type Props = {
-  orientation?: ValueOf<typeof Orientation>;
+export type Props = /* @vue-ignore */ HTMLAttributes & {
+  orientation?: CoreProps['orientation'];
 };
 
 defineProps<Props>();
