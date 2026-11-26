@@ -6,8 +6,6 @@
     :appearance="appearance"
     :size="size"
     :external="external"
-    :target="target"
-    :rel="rel"
     :download="download"
     :on-click="(event: MouseEvent) => emit('click', event)"
     :on-focus="(event: FocusEvent) => emit('focus', event)"
@@ -20,18 +18,22 @@
 </template>
 
 <script setup lang="ts">
+import type { AnchorHTMLAttributes } from 'vue';
 import CoreLinkButton from './atoms/LinkButton.vue';
-import type { Appearance, ButtonSize, Variant } from './atoms/Button.styles';
-import type { ValueOf } from './atoms/constants';
-import type { Props as LinkProps } from './Link.vue';
+import type { Props as CoreProps } from './atoms/LinkButton.vue';
 import { useCoreAttrs } from './attrs';
 
 defineOptions({ inheritAttrs: false });
 
-export type Props = Pick<LinkProps, 'href' | 'external' | 'target' | 'rel' | 'download'> & {
-  variant?: ValueOf<typeof Variant>;
-  appearance?: ValueOf<typeof Appearance>;
-  size?: ValueOf<typeof ButtonSize>;
+export type Props = /* @vue-ignore */ Omit<AnchorHTMLAttributes, 'download'> & {
+  href: CoreProps['href'];
+  variant?: CoreProps['variant'];
+  appearance?: CoreProps['appearance'];
+  size?: CoreProps['size'];
+  /** Opens the link in a new tab with `rel="noreferrer noopener"`. */
+  external?: CoreProps['external'];
+  /** `true` or an empty string downloads the target, a string also names the file. */
+  download?: CoreProps['download'];
 };
 
 defineProps<Props>();

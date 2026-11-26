@@ -7,8 +7,6 @@
     :appearance="appearance"
     :visited="visited"
     :external="external"
-    :target="target"
-    :rel="rel"
     :download="download"
     :on-click="(event: MouseEvent) => emit('click', event)"
     :on-focus="(event: FocusEvent) => emit('focus', event)"
@@ -21,25 +19,23 @@
 </template>
 
 <script setup lang="ts">
+import type { AnchorHTMLAttributes } from 'vue';
 import CoreLink from './atoms/Link.vue';
-import type { Appearance, Underline, Variant, Visited } from './atoms/Link.styles';
-import type { ValueOf } from './atoms/constants';
+import type { Props as CoreProps } from './atoms/Link.vue';
 import { useCoreAttrs } from './attrs';
 
 defineOptions({ inheritAttrs: false });
 
-export type Props = {
-  href: string;
-  variant?: ValueOf<typeof Variant>;
-  underline?: ValueOf<typeof Underline>;
-  appearance?: ValueOf<typeof Appearance>;
-  visited?: ValueOf<typeof Visited>;
+export type Props = /* @vue-ignore */ Omit<AnchorHTMLAttributes, 'download'> & {
+  href: CoreProps['href'];
+  variant?: CoreProps['variant'];
+  underline?: CoreProps['underline'];
+  appearance?: CoreProps['appearance'];
+  visited?: CoreProps['visited'];
   /** Opens the link in a new tab with `rel="noreferrer noopener"`. */
-  external?: boolean;
-  target?: '_self' | '_blank' | '_parent' | '_top';
-  rel?: string;
+  external?: CoreProps['external'];
   /** `true` or an empty string downloads the target, a string also names the file. */
-  download?: string | boolean;
+  download?: CoreProps['download'];
 };
 
 defineProps<Props>();

@@ -4,7 +4,6 @@
     :variant="variant"
     :appearance="appearance"
     :size="size"
-    :disabled="disabled"
     :on-click="(event: MouseEvent) => emit('click', event)"
     :on-focus="(event: FocusEvent) => emit('focus', event)"
     :on-blur="(event: FocusEvent) => emit('blur', event)"
@@ -16,18 +15,17 @@
 </template>
 
 <script setup lang="ts">
+import type { ButtonHTMLAttributes } from 'vue';
 import CoreIconButton from './atoms/IconButton.vue';
-import type { Appearance, Variant } from './atoms/Button.styles';
-import type { Size, ValueOf } from './atoms/constants';
+import type { Props as CoreProps } from './atoms/IconButton.vue';
 import { useCoreAttrs } from './attrs';
 
 defineOptions({ inheritAttrs: false });
 
-export type Props = {
-  variant?: ValueOf<typeof Variant>;
-  appearance?: ValueOf<typeof Appearance>;
-  size?: ValueOf<typeof Size>;
-  disabled?: boolean;
+export type Props = /* @vue-ignore */ ButtonHTMLAttributes & {
+  variant?: CoreProps['variant'];
+  appearance?: CoreProps['appearance'];
+  size?: CoreProps['size'];
 };
 
 defineProps<Props>();
