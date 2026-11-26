@@ -5,16 +5,17 @@
 </template>
 
 <script setup lang="ts">
+import type { HTMLAttributes } from 'vue';
 import CoreParagraph from './atoms/Paragraph.vue';
-import type { Align, Size, Whitespace } from './constants';
+import type { Props as CoreProps } from './atoms/Paragraph.vue';
 import { useCoreAttrs } from './attrs';
 
 defineOptions({ inheritAttrs: false });
 
-export type Props = {
-  size?: Size;
-  align?: Align;
-  whitespace?: Whitespace;
+export type Props = /* @vue-ignore */ HTMLAttributes & {
+  size?: CoreProps['size'];
+  align?: CoreProps['align'];
+  whitespace?: CoreProps['whitespace'];
 };
 
 defineProps<Props>();
