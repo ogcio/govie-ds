@@ -13,6 +13,7 @@ COPY tsconfig.node.json tsconfig.bundler.json ./
 COPY apps/ ./apps
 COPY packages/ ./packages
 COPY examples/angular/ ./examples/angular
+COPY examples/vue/ ./examples/vue
 COPY apps/docs/.env.${DEPLOY_ENV} ./apps/docs/.env.production
 
 ENV DEPLOY_ENV=${DEPLOY_ENV}
@@ -28,8 +29,10 @@ RUN corepack enable pnpm && \
       --filter "@ogcio/design-system-angular^..." \
       --filter "@ogcio/design-system-vue^..." \
       --filter "@ogcio/examples-angular^..." \
+      --filter "@ogcio/examples-vue^..." \
       run build && \
     pnpm --filter @ogcio/examples-angular run build:showcase --base-href /examples/angular/ && \
+    pnpm --filter @ogcio/examples-vue run build --base /examples/vue/ && \
     pnpm --filter @ogcio/design-system-html \
       --filter @ogcio/design-system-react \
       --filter @ogcio/design-system-angular \
@@ -47,6 +50,7 @@ COPY --from=builder --chown=nginx /build/packages/html/ds/storybook-static /usr/
 COPY --from=builder --chown=nginx /build/packages/angular/storybook-static /usr/share/nginx/html/storybook-angular
 COPY --from=builder --chown=nginx /build/packages/vue/storybook-static /usr/share/nginx/html/storybook-vue
 COPY --from=builder --chown=nginx /build/examples/angular/dist/ogcio-demo/browser /usr/share/nginx/html/examples/angular
+COPY --from=builder --chown=nginx /build/examples/vue/dist /usr/share/nginx/html/examples/vue
 
 # Copy nginx configuration
 COPY nginx.conf /etc/nginx/nginx.conf
