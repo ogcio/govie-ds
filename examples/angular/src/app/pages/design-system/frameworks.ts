@@ -31,7 +31,14 @@ import { Page } from '../../shared/page';
         </p>
         <ul class="space-y-4">
           <li>
-            <a giLink href="https://ds.services.gov.ie/" target="_blank" rel="noreferrer noopener" class="font-bold">
+            <a
+              giLink
+              underline="hover"
+              href="https://ds.services.gov.ie/"
+              target="_blank"
+              rel="noreferrer noopener"
+              class="font-bold"
+            >
               Browse the components on the Design System website (opens in a new tab)
             </a>
           </li>

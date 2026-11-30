@@ -32,7 +32,7 @@ import { Page } from '../../shared/page';
         <p giParagraph>Tell us about your service and your team, and we will arrange an introductory workshop.</p>
         <ul class="space-y-4">
           <li>
-            <a giLink routerLink="/contact" class="font-bold">Contact us</a>
+            <a giLink underline="hover" routerLink="/contact" class="font-bold">Contact us</a>
           </li>
         </ul>
       </app-page-section>

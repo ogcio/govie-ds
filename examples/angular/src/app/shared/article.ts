@@ -62,7 +62,7 @@ import { ArrowLeftIcon } from '@ogcio/design-system-angular/icons';
             </article>
 
             <hr giDivider />
-            <a giLink routerLink="/news" class="self-start inline-flex items-center gap-1 font-bold">
+            <a giLink underline="hover" routerLink="/news" class="self-start inline-flex items-center gap-1 font-bold">
               <gi-arrow-left-icon [size]="20" />
               All news
             </a>

@@ -23,7 +23,7 @@ import { Page } from '../shared/page';
             <app-page-section anchor="email" heading="Email">
               <p giParagraph>
                 Email the team at
-                <a giLink href="mailto:hello&#64;engagement.example">hello&#64;engagement.example</a>
+                <a giLink variant="inline" href="mailto:hello&#64;engagement.example">hello&#64;engagement.example</a>
                 and we will reply within two working days.
               </p>
             </app-page-section>

@@ -24,7 +24,7 @@ import { Page } from '../../shared/page';
         <p giParagraph>We answer support questions within two working days.</p>
         <ul class="space-y-4">
           <li>
-            <a giLink routerLink="/contact" class="font-bold">Contact us</a>
+            <a giLink underline="hover" routerLink="/contact" class="font-bold">Contact us</a>
           </li>
         </ul>
       </app-page-section>

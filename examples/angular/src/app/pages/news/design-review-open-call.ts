@@ -18,7 +18,7 @@ import { PageSection } from '../../shared/page-section';
           Teams preparing to launch or rebuild a service can apply for a review by the Service Standards Office. Reviews
           take two weeks and finish with a written report and a follow-up session.
         </p>
-        <a giLink routerLink="/services/design-review" class="self-start font-bold">
+        <a giLink underline="hover" routerLink="/services/design-review" class="self-start font-bold">
           Read about service design reviews
         </a>
       </app-page-section>

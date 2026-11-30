@@ -25,7 +25,9 @@ import { PageSection } from '../../shared/page-section';
           The library covers layout, typography, actions, header, footer and navigation. More components are being
           added.
         </p>
-        <a giLink routerLink="/design-system/frameworks" class="self-start font-bold">See the tools and frameworks</a>
+        <a giLink underline="hover" routerLink="/design-system/frameworks" class="self-start font-bold">
+          See the tools and frameworks
+        </a>
       </app-page-section>
     </app-article>
   `,
