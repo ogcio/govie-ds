@@ -7,19 +7,19 @@
       <ul class="space-y-4">
         <li>
           <RouterLink v-slot="{ href, navigate }" to="/help/accessibility" custom>
-            <Link :href="href" class="font-bold" @click="navigate">Accessibility statement</Link>
+            <Link underline="hover" :href="href" class="font-bold" @click="navigate">Accessibility statement</Link>
           </RouterLink>
           <Paragraph>How accessible this website is.</Paragraph>
         </li>
         <li>
           <RouterLink v-slot="{ href, navigate }" to="/help/privacy" custom>
-            <Link :href="href" class="font-bold" @click="navigate">Privacy notice</Link>
+            <Link underline="hover" :href="href" class="font-bold" @click="navigate">Privacy notice</Link>
           </RouterLink>
           <Paragraph>What information we collect and why.</Paragraph>
         </li>
         <li>
           <RouterLink v-slot="{ href, navigate }" to="/help/cookies" custom>
-            <Link :href="href" class="font-bold" @click="navigate">Cookies</Link>
+            <Link underline="hover" :href="href" class="font-bold" @click="navigate">Cookies</Link>
           </RouterLink>
           <Paragraph>Cookies on this website.</Paragraph>
         </li>

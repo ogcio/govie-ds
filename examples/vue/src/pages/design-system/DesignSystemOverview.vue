@@ -44,13 +44,19 @@
       </Paragraph>
       <ul class="space-y-4">
         <li>
-          <Link href="https://ds.services.gov.ie/" target="_blank" rel="noreferrer noopener" class="font-bold">
+          <Link
+            underline="hover"
+            href="https://ds.services.gov.ie/"
+            target="_blank"
+            rel="noreferrer noopener"
+            class="font-bold"
+          >
             Read the Design System documentation (opens in a new tab)
           </Link>
         </li>
         <li>
           <RouterLink v-slot="{ href, navigate }" to="/design-system/benefits" custom>
-            <Link :href="href" class="font-bold" @click="navigate">Benefits</Link>
+            <Link underline="hover" :href="href" class="font-bold" @click="navigate">Benefits</Link>
           </RouterLink>
         </li>
       </ul>

@@ -23,7 +23,13 @@
       </Paragraph>
       <ul class="space-y-4">
         <li>
-          <Link href="https://ds.services.gov.ie/" target="_blank" rel="noreferrer noopener" class="font-bold">
+          <Link
+            underline="hover"
+            href="https://ds.services.gov.ie/"
+            target="_blank"
+            rel="noreferrer noopener"
+            class="font-bold"
+          >
             Browse the components on the Design System website (opens in a new tab)
           </Link>
         </li>

@@ -21,7 +21,7 @@
       <ul class="space-y-4">
         <li>
           <RouterLink v-slot="{ href, navigate }" to="/services/onboarding" custom>
-            <Link :href="href" class="font-bold" @click="navigate">Onboarding</Link>
+            <Link underline="hover" :href="href" class="font-bold" @click="navigate">Onboarding</Link>
           </RouterLink>
         </li>
       </ul>

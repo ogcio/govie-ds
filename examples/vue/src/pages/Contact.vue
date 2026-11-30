@@ -9,7 +9,7 @@
           <PageSection anchor="email" heading="Email">
             <Paragraph>
               Email the team at
-              <Link href="mailto:hello@engagement.example">hello@engagement.example</Link>
+              <Link variant="inline" href="mailto:hello@engagement.example">hello@engagement.example</Link>
               and we will reply within two working days.
             </Paragraph>
           </PageSection>

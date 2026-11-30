@@ -77,7 +77,12 @@
           </Grid>
 
           <RouterLink v-slot="{ href, navigate }" to="/design-system/benefits" custom>
-            <Link :href="href" class="self-start inline-flex items-center gap-1 font-bold" @click="navigate">
+            <Link
+              underline="hover"
+              :href="href"
+              class="self-start inline-flex items-center gap-1 font-bold"
+              @click="navigate"
+            >
               Benefits
               <ArrowRightIcon :size="20" />
             </Link>
@@ -94,7 +99,7 @@
                 <Stack direction="column" :gap="1">
                   <H3 size="xs">
                     <RouterLink v-slot="{ href, navigate }" to="/services/onboarding" custom>
-                      <Link :href="href" @click="navigate">Onboarding</Link>
+                      <Link underline="hover" :href="href" @click="navigate">Onboarding</Link>
                     </RouterLink>
                   </H3>
                   <Paragraph>
@@ -107,7 +112,7 @@
                 <Stack direction="column" :gap="1">
                   <H3 size="xs">
                     <RouterLink v-slot="{ href, navigate }" to="/services/design-review" custom>
-                      <Link :href="href" @click="navigate">Design reviews</Link>
+                      <Link underline="hover" :href="href" @click="navigate">Design reviews</Link>
                     </RouterLink>
                   </H3>
                   <Paragraph>
@@ -120,7 +125,7 @@
                 <Stack direction="column" :gap="1">
                   <H3 size="xs">
                     <RouterLink v-slot="{ href, navigate }" to="/services/accessibility-audit" custom>
-                      <Link :href="href" @click="navigate">Accessibility audits</Link>
+                      <Link underline="hover" :href="href" @click="navigate">Accessibility audits</Link>
                     </RouterLink>
                   </H3>
                   <Paragraph>
@@ -132,7 +137,7 @@
                 <Stack direction="column" :gap="1">
                   <H3 size="xs">
                     <RouterLink v-slot="{ href, navigate }" to="/services/training" custom>
-                      <Link :href="href" @click="navigate">Training</Link>
+                      <Link underline="hover" :href="href" @click="navigate">Training</Link>
                     </RouterLink>
                   </H3>
                   <Paragraph>
@@ -144,7 +149,7 @@
                 <Stack direction="column" :gap="1">
                   <H3 size="xs">
                     <RouterLink v-slot="{ href, navigate }" to="/services/support" custom>
-                      <Link :href="href" @click="navigate">Support</Link>
+                      <Link underline="hover" :href="href" @click="navigate">Support</Link>
                     </RouterLink>
                   </H3>
                   <Paragraph>
@@ -154,7 +159,12 @@
               </li>
             </ul>
             <RouterLink v-slot="{ href, navigate }" to="/services" custom>
-              <Link :href="href" class="self-start inline-flex items-center gap-1 font-bold" @click="navigate">
+              <Link
+                underline="hover"
+                :href="href"
+                class="self-start inline-flex items-center gap-1 font-bold"
+                @click="navigate"
+              >
                 All services
                 <ArrowRightIcon :size="20" />
               </Link>
@@ -172,13 +182,18 @@
                 </Text>
                 <H3 size="xs">
                   <RouterLink v-slot="{ href, navigate }" :to="item.url" custom>
-                    <Link :href="href" @click="navigate">{{ item.heading }}</Link>
+                    <Link underline="hover" :href="href" @click="navigate">{{ item.heading }}</Link>
                   </RouterLink>
                 </H3>
               </Stack>
             </article>
             <RouterLink v-slot="{ href, navigate }" to="/news" custom>
-              <Link :href="href" class="self-start inline-flex items-center gap-1 font-bold" @click="navigate">
+              <Link
+                underline="hover"
+                :href="href"
+                class="self-start inline-flex items-center gap-1 font-bold"
+                @click="navigate"
+              >
                 All news
                 <ArrowRightIcon :size="20" />
               </Link>
