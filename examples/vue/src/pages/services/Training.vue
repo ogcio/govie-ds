@@ -16,7 +16,7 @@
       <ul class="space-y-4">
         <li>
           <RouterLink v-slot="{ href, navigate }" to="/contact" custom>
-            <Link :href="href" class="font-bold" @click="navigate">Contact us</Link>
+            <Link underline="hover" :href="href" class="font-bold" @click="navigate">Contact us</Link>
           </RouterLink>
         </li>
       </ul>

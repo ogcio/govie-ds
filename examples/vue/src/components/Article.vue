@@ -31,7 +31,12 @@
 
           <Divider />
           <RouterLink v-slot="{ href, navigate }" to="/news" custom>
-            <Link :href="href" class="self-start inline-flex items-center gap-1 font-bold" @click="navigate">
+            <Link
+              underline="hover"
+              :href="href"
+              class="self-start inline-flex items-center gap-1 font-bold"
+              @click="navigate"
+            >
               <ArrowLeftIcon :size="20" />
               All news
             </Link>

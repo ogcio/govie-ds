@@ -8,7 +8,9 @@
         </li>
       </ul>
       <RouterLink v-if="section.link" v-slot="{ href, navigate }" :to="section.link.url" custom>
-        <Link :href="href" class="self-start font-bold" @click="navigate">{{ section.link.label }}</Link>
+        <Link underline="hover" :href="href" class="self-start font-bold" @click="navigate">{{
+          section.link.label
+        }}</Link>
       </RouterLink>
     </PageSection>
   </Article>

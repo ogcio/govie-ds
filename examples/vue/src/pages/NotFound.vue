@@ -7,11 +7,11 @@
       <Paragraph>
         You can go to the
         <RouterLink v-slot="{ href, navigate }" to="/" custom>
-          <Link :href="href" @click="navigate">homepage</Link>
+          <Link variant="inline" :href="href" @click="navigate">homepage</Link>
         </RouterLink>
         or
         <RouterLink v-slot="{ href, navigate }" to="/contact" custom>
-          <Link :href="href" @click="navigate">contact us</Link>
+          <Link variant="inline" :href="href" @click="navigate">contact us</Link>
         </RouterLink>
         if you need help.
       </Paragraph>

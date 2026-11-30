@@ -25,7 +25,7 @@
                   </Text>
                   <H2 size="sm">
                     <RouterLink v-slot="{ href, navigate }" :to="item.url" custom>
-                      <Link :href="href" @click="navigate">{{ item.heading }}</Link>
+                      <Link underline="hover" :href="href" @click="navigate">{{ item.heading }}</Link>
                     </RouterLink>
                   </H2>
                   <Paragraph>{{ item.lead }}</Paragraph>

@@ -7,31 +7,31 @@
       <ul class="space-y-4">
         <li>
           <RouterLink v-slot="{ href, navigate }" to="/services/onboarding" custom>
-            <Link :href="href" class="font-bold" @click="navigate">Onboarding</Link>
+            <Link underline="hover" :href="href" class="font-bold" @click="navigate">Onboarding</Link>
           </RouterLink>
           <Paragraph>A guided start for your team, from the first workshop to the first release.</Paragraph>
         </li>
         <li>
           <RouterLink v-slot="{ href, navigate }" to="/services/design-review" custom>
-            <Link :href="href" class="font-bold" @click="navigate">Design reviews</Link>
+            <Link underline="hover" :href="href" class="font-bold" @click="navigate">Design reviews</Link>
           </RouterLink>
           <Paragraph>A review of your service against government design standards.</Paragraph>
         </li>
         <li>
           <RouterLink v-slot="{ href, navigate }" to="/services/accessibility-audit" custom>
-            <Link :href="href" class="font-bold" @click="navigate">Accessibility audits</Link>
+            <Link underline="hover" :href="href" class="font-bold" @click="navigate">Accessibility audits</Link>
           </RouterLink>
           <Paragraph>Expert testing against WCAG 2.1 AA, with a clear plan to fix what we find.</Paragraph>
         </li>
         <li>
           <RouterLink v-slot="{ href, navigate }" to="/services/training" custom>
-            <Link :href="href" class="font-bold" @click="navigate">Training</Link>
+            <Link underline="hover" :href="href" class="font-bold" @click="navigate">Training</Link>
           </RouterLink>
           <Paragraph>Practical sessions for designers, developers and content designers.</Paragraph>
         </li>
         <li>
           <RouterLink v-slot="{ href, navigate }" to="/services/support" custom>
-            <Link :href="href" class="font-bold" @click="navigate">Support</Link>
+            <Link underline="hover" :href="href" class="font-bold" @click="navigate">Support</Link>
           </RouterLink>
           <Paragraph>Answers, advice and component requests while you build.</Paragraph>
         </li>

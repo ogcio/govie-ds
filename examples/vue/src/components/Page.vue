@@ -32,7 +32,7 @@
             <ul class="space-y-2">
               <li v-for="part in sections" :key="part.anchor">
                 <RouterLink v-slot="{ href, navigate }" :to="{ hash: `#${part.anchor}` }" custom>
-                  <Link :href="href" @click="navigate">{{ part.heading }}</Link>
+                  <Link underline="hover" :href="href" @click="navigate">{{ part.heading }}</Link>
                 </RouterLink>
               </li>
             </ul>
