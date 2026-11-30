@@ -64,7 +64,9 @@ import { SectionLayout } from './section-layout';
               <ul class="space-y-2">
                 @for (part of sections(); track part.anchor()) {
                   <li>
-                    <a giLink [routerLink]="[]" [fragment]="part.anchor()">{{ part.heading() }}</a>
+                    <a giLink underline="hover" [routerLink]="[]" [fragment]="part.anchor()">
+                      {{ part.heading() }}
+                    </a>
                   </li>
                 }
               </ul>

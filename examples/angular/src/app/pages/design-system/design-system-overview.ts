@@ -54,12 +54,19 @@ import { Page } from '../../shared/page';
         </p>
         <ul class="space-y-4">
           <li>
-            <a giLink href="https://ds.services.gov.ie/" target="_blank" rel="noreferrer noopener" class="font-bold">
+            <a
+              giLink
+              underline="hover"
+              href="https://ds.services.gov.ie/"
+              target="_blank"
+              rel="noreferrer noopener"
+              class="font-bold"
+            >
               Read the Design System documentation (opens in a new tab)
             </a>
           </li>
           <li>
-            <a giLink routerLink="/design-system/benefits" class="font-bold">Benefits</a>
+            <a giLink underline="hover" routerLink="/design-system/benefits" class="font-bold">Benefits</a>
           </li>
         </ul>
       </app-page-section>

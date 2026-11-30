@@ -53,7 +53,7 @@ import {
                   <time datetime="2026-10-14">14 October 2026</time>
                 </span>
                 <h2 giHeading size="sm">
-                  <a giLink routerLink="/news/new-website-on-the-design-system">
+                  <a giLink underline="hover" routerLink="/news/new-website-on-the-design-system">
                     Department of Engagement launches its new website on the Design System
                   </a>
                 </h2>
@@ -68,7 +68,7 @@ import {
                   <time datetime="2026-09-30">30 September 2026</time>
                 </span>
                 <h2 giHeading size="sm">
-                  <a giLink routerLink="/news/angular-library-joins-the-design-system">
+                  <a giLink underline="hover" routerLink="/news/angular-library-joins-the-design-system">
                     Angular component library joins HTML, React and Vue
                   </a>
                 </h2>
@@ -83,7 +83,7 @@ import {
                   <time datetime="2026-09-12">12 September 2026</time>
                 </span>
                 <h2 giHeading size="sm">
-                  <a giLink routerLink="/news/accessibility-audits-for-every-department">
+                  <a giLink underline="hover" routerLink="/news/accessibility-audits-for-every-department">
                     Accessibility audits now available to every department
                   </a>
                 </h2>
@@ -97,7 +97,9 @@ import {
                   <time datetime="2026-08-28">28 August 2026</time>
                 </span>
                 <h2 giHeading size="sm">
-                  <a giLink routerLink="/news/onboarding-milestone">Public bodies complete Design System onboarding</a>
+                  <a giLink underline="hover" routerLink="/news/onboarding-milestone">
+                    Public bodies complete Design System onboarding
+                  </a>
                 </h2>
                 <p giParagraph>
                   A new group of public bodies has completed onboarding and released their first pages on the Design
@@ -110,7 +112,7 @@ import {
                   <time datetime="2026-07-22">22 July 2026</time>
                 </span>
                 <h2 giHeading size="sm">
-                  <a giLink routerLink="/news/design-review-open-call">
+                  <a giLink underline="hover" routerLink="/news/design-review-open-call">
                     Open call: put your service forward for a design review
                   </a>
                 </h2>

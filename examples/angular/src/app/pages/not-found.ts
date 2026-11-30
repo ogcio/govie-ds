@@ -19,9 +19,9 @@ import {
         <p giParagraph>If you pasted the web address, check you copied the entire address.</p>
         <p giParagraph>
           You can go to the
-          <a giLink routerLink="/">homepage</a>
+          <a giLink variant="inline" routerLink="/">homepage</a>
           or
-          <a giLink routerLink="/contact">contact us</a>
+          <a giLink variant="inline" routerLink="/contact">contact us</a>
           if you need help.
         </p>
       </div>

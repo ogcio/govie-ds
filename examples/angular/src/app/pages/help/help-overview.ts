@@ -15,15 +15,15 @@ import { Page } from '../../shared/page';
       <app-page-section anchor="topics" heading="Help topics">
         <ul class="space-y-4">
           <li>
-            <a giLink routerLink="/help/accessibility" class="font-bold">Accessibility statement</a>
+            <a giLink underline="hover" routerLink="/help/accessibility" class="font-bold">Accessibility statement</a>
             <p giParagraph>How accessible this website is.</p>
           </li>
           <li>
-            <a giLink routerLink="/help/privacy" class="font-bold">Privacy notice</a>
+            <a giLink underline="hover" routerLink="/help/privacy" class="font-bold">Privacy notice</a>
             <p giParagraph>What information we collect and why.</p>
           </li>
           <li>
-            <a giLink routerLink="/help/cookies" class="font-bold">Cookies</a>
+            <a giLink underline="hover" routerLink="/help/cookies" class="font-bold">Cookies</a>
             <p giParagraph>Cookies on this website.</p>
           </li>
         </ul>

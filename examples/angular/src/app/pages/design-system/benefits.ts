@@ -52,7 +52,7 @@ import { Page } from '../../shared/page';
         </p>
         <ul class="space-y-4">
           <li>
-            <a giLink routerLink="/design-system/adoption" class="font-bold">Adoption</a>
+            <a giLink underline="hover" routerLink="/design-system/adoption" class="font-bold">Adoption</a>
           </li>
         </ul>
       </app-page-section>

@@ -29,7 +29,7 @@ import { Page } from '../../shared/page';
         </p>
         <ul class="space-y-4">
           <li>
-            <a giLink routerLink="/services/onboarding" class="font-bold">Onboarding</a>
+            <a giLink underline="hover" routerLink="/services/onboarding" class="font-bold">Onboarding</a>
           </li>
         </ul>
       </app-page-section>

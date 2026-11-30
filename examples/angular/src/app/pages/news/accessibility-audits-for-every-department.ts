@@ -18,7 +18,7 @@ import { PageSection } from '../../shared/page-section';
           Our Accessibility and Inclusion Unit now offers audits to every public body. Each audit combines automated
           checks, manual testing and sessions with people who use assistive technology.
         </p>
-        <a giLink routerLink="/services/accessibility-audit" class="self-start font-bold">
+        <a giLink underline="hover" routerLink="/services/accessibility-audit" class="self-start font-bold">
           Read about accessibility audits
         </a>
       </app-page-section>

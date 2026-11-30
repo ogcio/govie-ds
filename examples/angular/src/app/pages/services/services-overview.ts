@@ -15,23 +15,25 @@ import { Page } from '../../shared/page';
       <app-page-section anchor="our-services" heading="Our services">
         <ul class="space-y-4">
           <li>
-            <a giLink routerLink="/services/onboarding" class="font-bold">Onboarding</a>
+            <a giLink underline="hover" routerLink="/services/onboarding" class="font-bold">Onboarding</a>
             <p giParagraph>A guided start for your team, from the first workshop to the first release.</p>
           </li>
           <li>
-            <a giLink routerLink="/services/design-review" class="font-bold">Design reviews</a>
+            <a giLink underline="hover" routerLink="/services/design-review" class="font-bold">Design reviews</a>
             <p giParagraph>A review of your service against government design standards.</p>
           </li>
           <li>
-            <a giLink routerLink="/services/accessibility-audit" class="font-bold">Accessibility audits</a>
+            <a giLink underline="hover" routerLink="/services/accessibility-audit" class="font-bold">
+              Accessibility audits
+            </a>
             <p giParagraph>Expert testing against WCAG 2.1 AA, with a clear plan to fix what we find.</p>
           </li>
           <li>
-            <a giLink routerLink="/services/training" class="font-bold">Training</a>
+            <a giLink underline="hover" routerLink="/services/training" class="font-bold">Training</a>
             <p giParagraph>Practical sessions for designers, developers and content designers.</p>
           </li>
           <li>
-            <a giLink routerLink="/services/support" class="font-bold">Support</a>
+            <a giLink underline="hover" routerLink="/services/support" class="font-bold">Support</a>
             <p giParagraph>Answers, advice and component requests while you build.</p>
           </li>
         </ul>
