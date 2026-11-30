@@ -5,14 +5,14 @@ import { GiBox } from '@/Box';
 import { GiLinkButton, GiLinkButtonDirective } from '@/LinkButton';
 import { GiStackDirective } from '@/Stack';
 import { withRouter } from '@/stories/router';
-import { linkButtonMeta, Default as defaultStory } from '@/atoms/storybook/LinkButton.meta';
+import * as stories from '@/atoms/storybook/LinkButton.meta';
 import argTypes from '@/atoms/storybook/argTypes';
 
 const meta: Meta<GiLinkButton> = {
-  ...linkButtonMeta,
+  ...stories.linkButtonMeta,
   component: GiLinkButton,
   argTypes: {
-    ...linkButtonMeta.argTypes,
+    ...stories.linkButtonMeta.argTypes,
     class: argTypes.class,
     style: {
       ...argTypes.style,
@@ -29,7 +29,7 @@ export default meta;
 type Story = StoryObj<GiLinkButton>;
 
 export const Default: Story = {
-  ...defaultStory,
+  ...stories.Default,
   render: (props) => ({
     props,
     moduleMetadata: {

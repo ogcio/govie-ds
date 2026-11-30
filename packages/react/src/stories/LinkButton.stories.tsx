@@ -1,15 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { LinkButton } from '@/LinkButton';
 import Box from '@/atoms/Box';
-import { linkButtonMeta, Default as defaultStory } from '@/atoms/storybook/LinkButton.meta';
+import * as stories from '@/atoms/storybook/LinkButton.meta';
 import argTypes from '@/atoms/storybook/argTypes';
 
 const meta = {
-  ...linkButtonMeta,
+  ...stories.linkButtonMeta,
   title: 'Navigation/LinkButton',
   component: LinkButton,
   argTypes: {
-    ...linkButtonMeta.argTypes,
+    ...stories.linkButtonMeta.argTypes,
     className: argTypes.class,
     styles: {
       control: false,
@@ -68,6 +68,6 @@ export default meta;
 type Story = StoryObj<typeof LinkButton>;
 
 export const Default: Story = {
-  ...defaultStory,
+  ...stories.Default,
   render: (props) => <LinkButton {...props}>LinkButton</LinkButton>,
 };
