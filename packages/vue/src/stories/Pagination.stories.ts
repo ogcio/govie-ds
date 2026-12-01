@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import clamp from 'lodash/clamp';
 import { computed, ref } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
 import * as stories from '../atoms/storybook/Pagination.meta';
@@ -85,7 +86,10 @@ export const WithRouter: Story = {
     },
     setup() {
       const route = useRoute();
-      const current = computed(() => Number(route.query.page ?? 1));
+      const current = computed(() => {
+        const page = Number(route.query.page);
+        return Number.isInteger(page) ? clamp(page, 1, TOTAL) : 1;
+      });
       const pages = computed(() => getPaginationList({ current: current.value, total: TOTAL }));
       return { current, pages, total: TOTAL };
     },
