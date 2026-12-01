@@ -7,7 +7,7 @@ import baseConfig, { sharedRules } from '../../eslint.config.mjs';
 
 export default [
   {
-    ignores: ['**/storybook-static/**'],
+    ignores: ['**/storybook-static/**', '**/playwright-report/**', '**/test-results/**'],
   },
   ...storybook.configs['flat/recommended'],
   ...baseConfig,

@@ -49,12 +49,12 @@ Chromatic is a cloud-based visual testing service integrated with Storybook that
 
 An automated testing suite using Playwright for generating and comparing visual snapshots in the CI environment.
 
-- **Scope**: Configured for [`@ogcio/design-system-react`](../packages/react/README.md) and [`@ogcio/design-system-angular`](../packages/angular/README.md).
-- **Configuration**: [React playwright.config.ts](../packages/react/playwright.config.ts), [Angular playwright.config.ts](../packages/angular/playwright.config.ts).
-- **Implementation**: Tests are dynamically generated based on the Storybook metadata ([React visual.spec.ts](../packages/react/tests/visual.spec.ts), [Angular visual.spec.ts](../packages/angular/e2e/visual.spec.ts)).
-- **Execution**: Run `pnpm playwright test` within the React or Angular package.
-- **Pipeline**: Executed in the `Playwright` and `PlaywrightAngular` stages of [visual-regression.yaml](../.azure/visual-regression.yaml) using a specialised Playwright Docker container.
-- **Snapshots**: Baseline images are stored in [`packages/react/tests/visual.spec.ts-snapshots`](../packages/react/tests/visual.spec.ts-snapshots) and [`packages/angular/e2e/visual.spec.ts-snapshots`](../packages/angular/e2e/visual.spec.ts-snapshots).
+- **Scope**: Configured for [`@ogcio/design-system-react`](../packages/react/README.md), [`@ogcio/design-system-angular`](../packages/angular/README.md) and [`@ogcio/design-system-vue`](../packages/vue/README.md).
+- **Configuration**: [React playwright.config.ts](../packages/react/playwright.config.ts), [Angular playwright.config.ts](../packages/angular/playwright.config.ts), [Vue playwright.config.ts](../packages/vue/playwright.config.ts).
+- **Implementation**: Tests are dynamically generated based on the Storybook metadata ([React visual.spec.ts](../packages/react/tests/visual.spec.ts), [Angular visual.spec.ts](../packages/angular/e2e/visual.spec.ts), [Vue visual.spec.ts](../packages/vue/e2e/visual.spec.ts)).
+- **Execution**: Run `pnpm playwright test` within the React, Angular or Vue package.
+- **Pipeline**: Executed in the `Playwright`, `PlaywrightAngular` and `PlaywrightVue` stages of [visual-regression.yaml](../.azure/visual-regression.yaml) using a specialised Playwright Docker container.
+- **Snapshots**: Baseline images are stored in [`packages/react/tests/visual.spec.ts-snapshots`](../packages/react/tests/visual.spec.ts-snapshots), [`packages/angular/e2e/visual.spec.ts-snapshots`](../packages/angular/e2e/visual.spec.ts-snapshots) and [`packages/vue/e2e/visual.spec.ts-snapshots`](../packages/vue/e2e/visual.spec.ts-snapshots).
 
 #### Local execution (Makefile)
 
@@ -81,6 +81,11 @@ Commands:
   ```bash
   make angular-visual-tests
   make angular-visual-update
+  ```
+- Run or update the Vue visual regression tests
+  ```bash
+  make vue-visual-tests
+  make vue-visual-update
   ```
 
 #### Running a subset of tests
