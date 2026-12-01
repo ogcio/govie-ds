@@ -1,24 +1,47 @@
-import type { StoryObj } from '@storybook/angular-vite';
+import type { Meta, StoryObj } from '@storybook/angular-vite';
 import * as stories from '@/atoms/storybook/SideNav.meta';
+import argTypes from '@/atoms/storybook/argTypes';
 import { GiBox } from '@/Box';
 import { MailIcon, MoreVerticalIcon } from '@/icons';
-import { GiIconButton } from '@/IconButton';
+import { GiIconButton, GiIconButtonDirective } from '@/IconButton';
 import { GiText } from '@/Text';
 import { GiH2 } from '@/heading/H2';
 import { GiSideNav } from '@/sidenav/SideNav';
-import { GiSideNavItemButton } from '@/sidenav/SideNavItemButton';
+import { GiSideNavButtonDirective, GiSideNavItemButton } from '@/sidenav/SideNavItemButton';
 import { GiSideNavHeading } from '@/sidenav/SideNavHeading';
 import { GiSideNavItemLink, GiSideNavLinkDirective } from '@/sidenav/SideNavItemLink';
 import { GiSideNavItemDirective } from '@/sidenav/SideNavItem';
 import { GiSideNavGroup } from '@/sidenav/SideNavGroup';
+import { GiSideNavActionDirective } from '@/sidenav/SideNavAction';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { withRouter } from './router';
 
-const meta = {
+const meta: Meta<GiSideNav> = {
   ...stories.meta,
-  title: 'Navigation/SideNav',
-  tags: ['!dev', '!autodocs', 'skip-playwright'], // exclude story until Storybook examples complete
+  title: 'Navigation/SideNav/SideNav',
+  component: GiSideNav,
+  argTypes: {
+    ...stories.meta.argTypes,
+    class: {
+      ...argTypes.class,
+      description: 'Additional CSS classes applied to the nav element.',
+    },
+    style: {
+      ...argTypes.style,
+      description: 'Inline styles applied to the nav element.',
+      table: { type: { summary: 'string | Record<string, string | number | null | undefined>' } },
+    },
+  },
+  parameters: {
+    ...stories.meta.parameters,
+    docs: {
+      ...stories.meta.parameters.docs,
+      description: {
+        component: `${stories.meta.parameters.docs.description.component}\n\nThe navigation takes \`gi-side-nav-heading\`, \`gi-side-nav-group\`, \`gi-side-nav-item-button\` and \`gi-side-nav-item-link\` as content. It also accepts items built from your own \`a\` or \`button\` with the SideNav directives (see [Directive](#directive)).`,
+      },
+    },
+  },
 };
 
 export default meta;
@@ -44,10 +67,6 @@ type SideNavStoryState = {
   projectsOpen: boolean;
 };
 
-/**
- * This is a DRAFT Storybook for the SideNav component. The stories mirror the React set but are not yet validated for this framework.
- */
-
 export const Default: Story = {
   ...stories.Default,
   render: (props) => ({
@@ -65,59 +84,49 @@ export const Default: Story = {
     template: `
       <gi-side-nav [dataTestId]="dataTestId" [ariaLabel]="ariaLabel" class="gi-max-w-sm">
         <gi-side-nav-heading>Messages</gi-side-nav-heading>
-        <gi-side-nav-group
-          [(open)]="inboxOpen"
-        >
+        <gi-side-nav-group [(open)]="inboxOpen">
           <gi-box ngProjectAs="[label]" class="gi-flex gi-gap-1">
             <gi-mail-icon />
             Inbox
           </gi-box>
-          <strong ngProjectAs="[actions]" class="gi-tag gi-tag-counter gi-tag-size-default">3</strong>
+          <gi-box ngProjectAs="[actions]">
+            <strong>3</strong>
+          </gi-box>
           <gi-side-nav-item-button
-            [selected]="current === 'primary'"
             [ariaCurrent]="current === 'primary' ? 'page' : undefined"
             (itemClick)="selectItem('primary')"
           >
             Primary
           </gi-side-nav-item-button>
           <gi-side-nav-item-button
-            [selected]="current === 'social'"
             [ariaCurrent]="current === 'social' ? 'page' : undefined"
             (itemClick)="selectItem('social')"
           >
             Social
           </gi-side-nav-item-button>
-          <gi-side-nav-item-button
-            disabled
-          >
-            Promotions
-          </gi-side-nav-item-button>
+          <gi-side-nav-item-button disabled>Promotions</gi-side-nav-item-button>
         </gi-side-nav-group>
         <gi-side-nav-heading>Utilities</gi-side-nav-heading>
         <gi-side-nav-item-button
-          [selected]="current === 'overview'"
           [ariaCurrent]="current === 'overview' ? 'page' : undefined"
           (itemClick)="selectItem('overview')"
         >
           Overview
         </gi-side-nav-item-button>
         <gi-side-nav-item-link
-          [selected]="current === 'link'"
-          [ariaCurrent]="current === 'link' ? 'page' : undefined"
-          (itemClick)="selectItem('link')"
+          [ariaCurrent]="current === 'homepage' ? 'page' : undefined"
+          (itemClick)="$event.preventDefault(); selectItem('homepage')"
           href="#"
         >
           Homepage
         </gi-side-nav-item-link>
         <gi-side-nav-item-button
-          [selected]="current === 'reports'"
           [ariaCurrent]="current === 'reports' ? 'page' : undefined"
           (itemClick)="selectItem('reports')"
         >
           Reports
         </gi-side-nav-item-button>
         <gi-side-nav-item-button
-          [selected]="current === 'settings'"
           [ariaCurrent]="current === 'settings' ? 'page' : undefined"
           (itemClick)="selectItem('settings')"
         >
@@ -139,6 +148,15 @@ export const Default: Story = {
 
 export const WithActions: Story = {
   ...stories.WithActions,
+  tags: ['skip-playwright'],
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Trailing actions in the `[actions]` slot of a group, an item and a link. Actions sit beside the navigation control rather than inside it, so activating one runs its own handler without toggling the group or selecting the destination.',
+      },
+    },
+  },
   render: (props) => ({
     props: {
       ...props,
@@ -153,12 +171,10 @@ export const WithActions: Story = {
     },
     template: `
       <gi-side-nav [dataTestId]="dataTestId" [ariaLabel]="ariaLabel" class="gi-max-w-xs">
-        <gi-side-nav-group
-          [(open)]="inboxOpen"
-        >
+        <gi-side-nav-group [(open)]="inboxOpen">
           <gi-box ngProjectAs="[label]" class="gi-flex gi-justify-between gi-items-center">
             <gi-text>Inbox</gi-text>
-            <strong class="gi-tag gi-tag-counter gi-tag-size-default">3</strong>
+            <strong>3</strong>
           </gi-box>
           <gi-icon-button
             ngProjectAs="[actions]"
@@ -169,13 +185,14 @@ export const WithActions: Story = {
           >
             <gi-more-vertical-icon />
           </gi-icon-button>
-          <gi-side-nav-item-button [selected]="current === 'primary'" [ariaCurrent]="current === 'primary' ? 'page' : undefined"
-          (itemClick)="selectItem('primary')">
+          <gi-side-nav-item-button
+            [ariaCurrent]="current === 'primary' ? 'page' : undefined"
+            (itemClick)="selectItem('primary')"
+          >
             Primary
           </gi-side-nav-item-button>
         </gi-side-nav-group>
         <gi-side-nav-item-button
-          [selected]="current === 'overview'"
           [ariaCurrent]="current === 'overview' ? 'page' : undefined"
           (itemClick)="selectItem('overview')"
         >
@@ -191,9 +208,8 @@ export const WithActions: Story = {
           </gi-icon-button>
         </gi-side-nav-item-button>
         <gi-side-nav-item-link
-          [selected]="current === 'homepage'"
           [ariaCurrent]="current === 'homepage' ? 'page' : undefined"
-          (itemClick)="selectItem('homepage')"
+          (itemClick)="$event.preventDefault(); selectItem('homepage')"
           href="#"
         >
           Homepage
@@ -212,85 +228,16 @@ export const WithActions: Story = {
   }),
 };
 
-export const WithRouter: Story = {
-  decorators: [withRouter(['', 'inbox', 'sent', 'drafts', 'promotions'], { initialUrl: 'inbox' })],
-  args: {
-    dataTestId: 'sidenav-with-router',
-    ariaLabel: undefined,
-    ariaLabelledBy: 'sidenav-with-router-label',
-  },
+export const Expandable: Story = {
+  ...stories.Expandable,
+  tags: ['skip-playwright'],
   parameters: {
-    controls: { disable: true },
     docs: {
       description: {
-        story:
-          '`giSideNavLink` works with the native Angular router: put it on the same `a` as `routerLink`, inside an `li` marked with `giSideNavItem`. The recommended way to mark the active page is `routerLinkActive` with `ariaCurrentWhenActive="page"`. The router sets `aria-current="page"` on the active link, which applies the selected style and tells assistive technologies which page the user is on.',
+        story: 'One group starts open and the other closed. Activating a header shows or hides its items.',
       },
     },
   },
-  render: (props) => ({
-    props,
-    moduleMetadata: {
-      imports: [GiSideNav, GiSideNavItemDirective, GiSideNavLinkDirective, RouterLink, RouterLinkActive, GiH2],
-    },
-    template: `
-      <gi-h2 id="sidenav-with-router-label" size="sm">Service navigation</gi-h2>
-      <gi-side-nav [dataTestId]="dataTestId" [ariaLabelledBy]="ariaLabelledBy" class="gi-max-w-xs">
-        <li giSideNavItem>
-          <a giSideNavLink routerLink="/inbox" routerLinkActive ariaCurrentWhenActive="page">Inbox</a>
-        </li>
-        <li giSideNavItem>
-          <a giSideNavLink routerLink="/sent" routerLinkActive ariaCurrentWhenActive="page">Sent</a>
-        </li>
-        <li giSideNavItem>
-          <a giSideNavLink routerLink="/drafts" routerLinkActive ariaCurrentWhenActive="page">Drafts</a>
-        </li>
-        <li giSideNavItem>
-          <a giSideNavLink routerLink="/promotions" routerLinkActive ariaCurrentWhenActive="page">Promotions</a>
-        </li>
-      </gi-side-nav>
-    `,
-  }),
-  play: async ({ canvasElement, step }) => {
-    const canvas = within(canvasElement);
-    await step('URLs from routerLink match', () => {
-      for (const name of ['Inbox', 'Sent', 'Drafts', 'Promotions']) {
-        const link = canvas.getByRole('link', { name });
-        expect(link).toHaveAttribute('href', `#/${name.toLowerCase()}`);
-      }
-    });
-    await step('aria-current set to initial url', async () => {
-      await waitFor(() => expect(canvas.getByRole('link', { current: 'page' })).toHaveAccessibleName('Inbox'));
-    });
-  },
-};
-
-export const TestWithRouter: Story = {
-  ...WithRouter,
-  tags: ['!autodocs', '!dev', 'skip-playwright'],
-  play: async ({ canvasElement, step }) => {
-    const canvas = within(canvasElement);
-    const nav = await canvas.findByRole('navigation', { name: 'Service navigation' });
-    const scoped = within(nav);
-
-    await step('click moves aria-current', async () => {
-      await userEvent.click(scoped.getByRole('link', { name: 'Sent' }));
-      await waitFor(() => expect(scoped.getByRole('link', { name: 'Sent' })).toHaveAttribute('aria-current', 'page'));
-      await expect(scoped.getByRole('link', { name: 'Inbox' })).not.toHaveAttribute('aria-current');
-      await expect(scoped.getAllByRole('link', { current: 'page' })).toHaveLength(1);
-    });
-    await step('keyboard activation', async () => {
-      const promotions = scoped.getByRole('link', { name: 'Promotions' });
-      promotions.focus();
-      await expect(promotions).toHaveFocus();
-      await userEvent.keyboard('{Enter}');
-      await waitFor(() => expect(promotions).toHaveAttribute('aria-current', 'page'));
-    });
-  },
-};
-
-export const Expandable: Story = {
-  ...stories.Expandable,
   render: (props) => ({
     props: {
       ...props,
@@ -305,18 +252,11 @@ export const Expandable: Story = {
     },
     template: `
       <gi-side-nav [dataTestId]="dataTestId" [ariaLabel]="ariaLabel" class="gi-max-w-xs">
-        <gi-side-nav-group
-          label="Inbox"
-          [(open)]="inboxOpen"
-        >
+        <gi-side-nav-group label="Inbox" [(open)]="inboxOpen">
           <gi-side-nav-item-button>Primary</gi-side-nav-item-button>
           <gi-side-nav-item-button>Social</gi-side-nav-item-button>
         </gi-side-nav-group>
-        <gi-side-nav-group
-          label="Projects"
-          [open]="projectsOpen"
-          (openChange)="toggleProjects($event)"
-        >
+        <gi-side-nav-group label="Projects" [open]="projectsOpen" (openChange)="toggleProjects($event)">
           <gi-side-nav-item-button>Active</gi-side-nav-item-button>
           <gi-side-nav-item-button>Archived</gi-side-nav-item-button>
         </gi-side-nav-group>
@@ -343,14 +283,12 @@ export const WithHeadings: Story = {
       <gi-side-nav [dataTestId]="dataTestId" [ariaLabelledBy]="ariaLabelledBy" class="gi-max-w-xs">
         <gi-side-nav-heading>Messages</gi-side-nav-heading>
         <gi-side-nav-item-button
-          [selected]="current === 'inbox'"
           [ariaCurrent]="current === 'inbox' ? 'page' : undefined"
           (itemClick)="selectItem('inbox')"
         >
           Inbox
         </gi-side-nav-item-button>
         <gi-side-nav-item-button
-          [selected]="current === 'sent'"
           [ariaCurrent]="current === 'sent' ? 'page' : undefined"
           (itemClick)="selectItem('sent')"
         >
@@ -358,14 +296,12 @@ export const WithHeadings: Story = {
         </gi-side-nav-item-button>
         <gi-side-nav-heading>Workspace</gi-side-nav-heading>
         <gi-side-nav-item-button
-          [selected]="current === 'overview'"
           [ariaCurrent]="current === 'overview' ? 'page' : undefined"
           (itemClick)="selectItem('overview')"
         >
           Overview
         </gi-side-nav-item-button>
         <gi-side-nav-item-button
-          [selected]="current === 'reports'"
           [ariaCurrent]="current === 'reports' ? 'page' : undefined"
           (itemClick)="selectItem('reports')"
         >
@@ -373,12 +309,166 @@ export const WithHeadings: Story = {
         </gi-side-nav-item-button>
         <gi-side-nav-heading>Account</gi-side-nav-heading>
         <gi-side-nav-item-button
-          [selected]="current === 'settings'"
           [ariaCurrent]="current === 'settings' ? 'page' : undefined"
           (itemClick)="selectItem('settings')"
         >
           Settings
         </gi-side-nav-item-button>
+      </gi-side-nav>
+    `,
+  }),
+};
+
+export const Directive: Story = {
+  args: {
+    dataTestId: 'sidenav-directive',
+  },
+  parameters: {
+    controls: { disable: true },
+    docs: {
+      description: {
+        story:
+          'Directive items built with `giSideNavItem`, `giSideNavLink`, `giSideNavButton` and `giSideNavAction`, mixed with a heading and a group. Each directive is described on the SideNavItemLink and SideNavItemButton pages.',
+      },
+    },
+  },
+  render: (props) => ({
+    props: {
+      ...props,
+      current: 'overview',
+      inboxOpen: true,
+      selectItem(this: SideNavStoryState, value: string) {
+        this.current = value;
+      },
+    },
+    moduleMetadata: {
+      imports: [
+        GiSideNav,
+        GiSideNavHeading,
+        GiSideNavGroup,
+        GiSideNavItemDirective,
+        GiSideNavLinkDirective,
+        GiSideNavButtonDirective,
+        GiSideNavActionDirective,
+        GiIconButtonDirective,
+        MoreVerticalIcon,
+      ],
+    },
+    template: `
+      <gi-side-nav [dataTestId]="dataTestId" ariaLabel="Side navigation" class="gi-max-w-xs">
+        <gi-side-nav-heading>Messages</gi-side-nav-heading>
+        <gi-side-nav-group label="Inbox" [(open)]="inboxOpen">
+          <li giSideNavItem>
+            <button
+              giSideNavButton
+              [attr.aria-current]="current === 'primary' ? 'page' : null"
+              (click)="selectItem('primary')"
+            >
+              Primary
+            </button>
+          </li>
+          <li giSideNavItem>
+            <button giSideNavButton disabled>Promotions</button>
+          </li>
+        </gi-side-nav-group>
+        <gi-side-nav-heading>Utilities</gi-side-nav-heading>
+        <li giSideNavItem>
+          <button
+            giSideNavButton
+            [attr.aria-current]="current === 'overview' ? 'page' : null"
+            (click)="selectItem('overview')"
+          >
+            Overview
+          </button>
+        </li>
+        <li giSideNavItem>
+          <a giSideNavLink href="#" (click)="$event.preventDefault(); selectItem('homepage')" [attr.aria-current]="current === 'homepage' ? 'page' : null">Homepage</a>
+          <div giSideNavAction>
+            <button giIconButton variant="flat" appearance="dark" size="sm" aria-label="Homepage action">
+              <gi-more-vertical-icon />
+            </button>
+          </div>
+        </li>
+      </gi-side-nav>
+    `,
+  }),
+};
+
+export const TestDirective: Story = {
+  ...Directive,
+  tags: ['skip-playwright', '!autodocs', '!dev'],
+  play: async ({ canvasElement, step }) => {
+    const canvas = within(canvasElement);
+    const overview = canvas.getByRole('button', { name: 'Overview' });
+    const homepage = canvas.getByRole('link', { name: 'Homepage' });
+
+    await step('the consumer elements render inside list items', async () => {
+      for (const element of [overview, homepage, canvas.getByRole('button', { name: 'Primary' })]) {
+        expect(element.parentElement?.tagName).toBe('LI');
+      }
+    });
+
+    await step('aria-current marks the initial entry', async () => {
+      expect(overview).toHaveAttribute('aria-current', 'page');
+      expect(canvas.getByRole('button', { name: 'Promotions' })).toBeDisabled();
+    });
+
+    await step('activating a directive item moves aria-current', async () => {
+      await userEvent.click(canvas.getByRole('button', { name: 'Primary' }));
+      await waitFor(() =>
+        expect(canvas.getByRole('button', { name: 'Primary' })).toHaveAttribute('aria-current', 'page'),
+      );
+      expect(overview).not.toHaveAttribute('aria-current');
+      await userEvent.click(homepage);
+      await waitFor(() => expect(homepage).toHaveAttribute('aria-current', 'page'));
+    });
+
+    await step('the action renders beside the link, outside it', async () => {
+      const action = canvas.getByRole('button', { name: 'Homepage action' });
+      expect(homepage).not.toContainElement(action);
+      await userEvent.click(action);
+      expect(homepage).toHaveAttribute('aria-current', 'page');
+    });
+  },
+};
+
+export const WithRouter: Story = {
+  tags: ['skip-playwright'],
+  decorators: [withRouter(['', 'inbox', 'sent', 'drafts', 'promotions'], { initialUrl: 'inbox' })],
+  args: {
+    dataTestId: 'sidenav-with-router',
+    ariaLabel: undefined,
+    ariaLabelledBy: 'sidenav-with-router-label',
+  },
+  parameters: {
+    controls: { disable: true },
+    docs: {
+      description: {
+        story:
+          'A full navigation of router links, labelled by the visible heading above it. The router setup is described in SideNavItemLink › With Router.',
+      },
+    },
+  },
+  render: (props) => ({
+    props,
+    moduleMetadata: {
+      imports: [GiSideNav, GiSideNavItemDirective, GiSideNavLinkDirective, RouterLink, RouterLinkActive, GiH2],
+    },
+    template: `
+      <gi-h2 id="sidenav-with-router-label" size="sm">Service navigation</gi-h2>
+      <gi-side-nav [dataTestId]="dataTestId" [ariaLabelledBy]="ariaLabelledBy" class="gi-max-w-xs">
+        <li giSideNavItem>
+          <a giSideNavLink routerLink="/inbox" routerLinkActive ariaCurrentWhenActive="page">Inbox</a>
+        </li>
+        <li giSideNavItem>
+          <a giSideNavLink routerLink="/sent" routerLinkActive ariaCurrentWhenActive="page">Sent</a>
+        </li>
+        <li giSideNavItem>
+          <a giSideNavLink routerLink="/drafts" routerLinkActive ariaCurrentWhenActive="page">Drafts</a>
+        </li>
+        <li giSideNavItem>
+          <a giSideNavLink routerLink="/promotions" routerLinkActive ariaCurrentWhenActive="page">Promotions</a>
+        </li>
       </gi-side-nav>
     `,
   }),
