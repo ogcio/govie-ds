@@ -5,7 +5,7 @@ import argTypes from './argTypes';
 import { boxMeta } from './Box.meta';
 import { checker } from './utilities';
 
-export const sideNavHeadingMeta = {
+export const meta = {
   title: 'Navigation/SideNav/SideNavHeading',
   args: {
     children: 'Section heading',
@@ -13,22 +13,20 @@ export const sideNavHeadingMeta = {
     dataTestId: 'side-nav-heading',
   },
   argTypes: {
-    className: argTypes.class,
-    id: boxMeta.argTypes.id,
+    id: argTypes.id,
     dataTestId: boxMeta.argTypes.dataTestId,
   } satisfies ArgTypes<Props>,
   parameters: {
     docs: {
       description: {
         component:
-          'Non-interactive heading that labels the items following it in a SideNav list. It is a visual separator between sibling `SideNavItem`, `SideNavItemLink` and `SideNavGroup` entries, not a container: use `SideNavGroup` to nest items.',
+          'Non-interactive heading that labels the items and groups following it in a SideNav. It separates sections visually but does not contain them: to nest items, use a group.',
       },
     },
   },
 };
 
 export const Default = {
-  args: sideNavHeadingMeta.args,
   play: async ({ canvasElement, step, args }: StoryContext<Renderer>) => {
     const canvas = within(canvasElement as HTMLElement);
     const check = checker(args.dataTestId, canvas, step);

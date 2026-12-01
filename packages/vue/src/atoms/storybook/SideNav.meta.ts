@@ -10,16 +10,14 @@ import type { Props } from '../sidenav/SideNav.vue';
 import argTypes from './argTypes';
 import { boxMeta } from './Box.meta';
 import { checker } from './utilities';
-export const sideNavMeta = {
+export const meta = {
   title: 'Navigation/SideNav',
   args: {
     dataTestId: 'basic-nav',
     ariaLabel: 'Side navigation',
   },
   argTypes: {
-    className: argTypes.class,
-    styles: argTypes.style,
-    id: boxMeta.argTypes.id,
+    id: argTypes.id,
     dataTestId: boxMeta.argTypes.dataTestId,
     ariaLabel: {
       control: 'text',
@@ -47,18 +45,17 @@ export const sideNavMeta = {
     docs: {
       description: {
         component:
-          'SideNav is a composable navigation landmark. Nest `SideNavHeading`, `SideNavGroup`, `SideNavItem` and `SideNavItemLink` to build grouped, expandable side navigation.\n\n`SideNav` renders the semantic `<nav>` landmark. Use `SideNavHeading` to label groups of items, `SideNavGroup` for disclosure (expandable) sections, `SideNavItem` for button-style destinations and `SideNavItemLink` for URL destinations.',
+          'SideNav is a `<nav>` landmark built from headings, expandable groups, button items and link items.\n\nUse headings to label the items that follow them, groups for sections the user can expand and collapse, button items for destinations that select in place and link items for destinations that navigate to a URL.',
       },
     },
   },
 };
 export const Default = {
-  args: sideNavMeta.args,
   parameters: {
     docs: {
       description: {
         story:
-          'Full SideNav composition with section headings, an expandable group, button items, a link item, a disabled item and a trailing action.',
+          'Full side navigation with section headings, an expandable group, button items, a link item, a disabled item and a trailing action.',
       },
     },
   },
@@ -87,14 +84,13 @@ export const Default = {
 };
 export const Expandable = {
   args: {
-    ...sideNavMeta.args,
     dataTestId: 'expandable-nav',
   },
   parameters: {
     docs: {
       description: {
         story:
-          'Disclosure pattern using `SideNavGroup`. Each group is controlled: the parent owns `open` and flips it when the header is activated. One group starts open and another starts closed; toggling a header reveals or hides its nested items.',
+          'Expandable groups. Each group is controlled: the parent owns `open` and flips it when the header is activated. One group starts open and another starts closed; toggling a header reveals or hides its nested items.',
       },
     },
   },
@@ -132,7 +128,6 @@ export const Expandable = {
 };
 export const WithActions = {
   args: {
-    ...sideNavMeta.args,
     dataTestId: 'sidenav-with-actions',
   },
   parameters: {
@@ -207,7 +202,6 @@ export const WithActions = {
 };
 export const WithHeadings = {
   args: {
-    ...sideNavMeta.args,
     dataTestId: 'sidenav-with-headings',
     ariaLabel: undefined,
     ariaLabelledBy: 'sidenav-with-headings-label',
@@ -227,7 +221,7 @@ export const WithHeadings = {
     docs: {
       description: {
         story:
-          '`SideNavHeading` entries label the items and groups that follow them. Each heading is a sibling in the same `SideNav` list.\n\nA visible heading sits above the nav, so this story labels the landmark with `ariaLabelledBy` pointing at that heading instead of duplicating the text in `ariaLabel`.',
+          'Headings label the items and groups that follow them. A heading sits alongside those items rather than containing them.\n\nA visible heading sits above the nav, so this story labels the landmark with `ariaLabelledBy` pointing at that heading instead of duplicating the text in `ariaLabel`.',
       },
     },
   },

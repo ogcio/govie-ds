@@ -3,26 +3,30 @@ import SideNav from '@/SideNav/SideNav';
 import SideNavItem from '@/SideNav/SideNavItem';
 import * as buttonStories from '@/atoms/storybook/SideNavItemButton.meta';
 import { importNext } from './helpers';
-import omit from 'lodash/omit';
+import argTypes from '@/atoms/storybook/argTypes';
 
 const meta = {
-  ...buttonStories.sideNavItemButtonMeta,
+  ...buttonStories.meta,
   title: 'Navigation/SideNav/SideNavItem',
   component: SideNavItem,
   argTypes: {
-    ...omit(buttonStories.sideNavItemButtonMeta.argTypes, 'styles'),
-    style: buttonStories.sideNavItemButtonMeta.argTypes.styles,
+    ...buttonStories.meta.argTypes,
+    className: argTypes.class,
+    style: {
+      ...argTypes.style,
+      table: { type: { summary: 'React.CSSProperties' } },
+    },
     actions: {
-      ...buttonStories.sideNavItemButtonMeta.argTypes.actions,
+      ...buttonStories.meta.argTypes.actions,
       table: { type: { summary: 'React.ReactNode' } },
     },
   },
   parameters: {
-    ...buttonStories.sideNavItemButtonMeta.parameters,
+    ...buttonStories.meta.parameters,
     docs: {
-      ...buttonStories.sideNavItemButtonMeta.parameters.docs,
+      ...buttonStories.meta.parameters.docs,
       description: {
-        component: `${buttonStories.sideNavItemButtonMeta.parameters.docs.description.component}${importNext('SideNavItem')}`,
+        component: `${buttonStories.meta.parameters.docs.description.component}${importNext('SideNavItem')}`,
       },
     },
   },

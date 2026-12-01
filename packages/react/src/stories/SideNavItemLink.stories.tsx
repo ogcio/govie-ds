@@ -5,13 +5,17 @@ import SideNav from '@/SideNav/SideNav';
 import SideNavItemLink from '@/SideNav/SideNavItemLink';
 import * as stories from '@/atoms/storybook/SideNavItemLink.meta';
 import { importNext } from './helpers';
-import omit from 'lodash/omit';
+import argTypes from '@/atoms/storybook/argTypes';
 
 const meta = {
-  ...stories.sideNavItemLinkMeta,
+  ...stories.meta,
   argTypes: {
-    ...omit(stories.sideNavItemLinkMeta.argTypes, 'styles'),
-    style: stories.sideNavItemLinkMeta.argTypes.styles,
+    ...stories.meta.argTypes,
+    className: argTypes.class,
+    style: {
+      ...argTypes.style,
+      table: { type: { summary: 'React.CSSProperties' } },
+    },
     asChild: {
       control: false,
       description:
@@ -22,18 +26,18 @@ const meta = {
       },
     },
     actions: {
-      ...stories.sideNavItemLinkMeta.argTypes.actions,
+      ...stories.meta.argTypes.actions,
       table: { type: { summary: 'React.ReactNode' } },
     },
   },
   title: 'Navigation/SideNav/SideNavItemLink',
   component: SideNavItemLink,
   parameters: {
-    ...stories.sideNavItemLinkMeta.parameters,
+    ...stories.meta.parameters,
     docs: {
-      ...stories.sideNavItemLinkMeta.parameters.docs,
+      ...stories.meta.parameters.docs,
       description: {
-        component: `${stories.sideNavItemLinkMeta.parameters.docs.description.component}${importNext('SideNavItemLink')}`,
+        component: `${stories.meta.parameters.docs.description.component}${importNext('SideNavItemLink')}`,
       },
     },
   },
