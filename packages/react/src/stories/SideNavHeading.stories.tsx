@@ -3,18 +3,23 @@ import SideNav from '@/SideNav/SideNav';
 import SideNavHeading from '@/SideNav/SideNavHeading';
 import SideNavItem from '@/SideNav/SideNavItem';
 import * as stories from '@/atoms/storybook/SideNavHeading.meta';
+import argTypes from '@/atoms/storybook/argTypes';
 import { importNext } from './helpers';
 
 const meta = {
-  ...stories.sideNavHeadingMeta,
+  ...stories.meta,
   title: 'Navigation/SideNav/SideNavHeading',
   component: SideNavHeading,
+  argTypes: {
+    ...stories.meta.argTypes,
+    className: argTypes.class,
+  },
   parameters: {
-    ...stories.sideNavHeadingMeta.parameters,
+    ...stories.meta.parameters,
     docs: {
-      ...stories.sideNavHeadingMeta.parameters.docs,
+      ...stories.meta.parameters.docs,
       description: {
-        component: `${stories.sideNavHeadingMeta.parameters.docs.description.component}${importNext('SideNavHeading')}`,
+        component: `${stories.meta.parameters.docs.description.component}${importNext('SideNavHeading')}`,
       },
     },
   },

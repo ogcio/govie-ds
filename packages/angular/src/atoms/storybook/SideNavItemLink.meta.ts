@@ -10,9 +10,9 @@ import type { Props } from '../sidenav/SideNavItemLink';
 import argTypes from './argTypes';
 import { linkMeta } from './Link.meta';
 import { checker } from './utilities';
-import { sideNavItemButtonMeta } from './SideNavItemButton.meta';
+import { meta as sideNavItemButtonMeta } from './SideNavItemButton.meta';
 import type { Meta, Story } from './types';
-export const sideNavItemLinkMeta = {
+export const meta = {
   title: 'Navigation/SideNav/SideNavItemLink',
   args: {
     href: '#',
@@ -23,9 +23,8 @@ export const sideNavItemLinkMeta = {
   argTypes: {
     selected: sideNavItemButtonMeta.argTypes.selected,
     actions: sideNavItemButtonMeta.argTypes.actions,
-    id: linkMeta.argTypes.id,
+    id: argTypes.id,
     href: linkMeta.argTypes.href,
-    className: argTypes.class,
     external: linkMeta.argTypes.external,
     target: linkMeta.argTypes.target,
     rel: linkMeta.argTypes.rel,
@@ -46,14 +45,13 @@ export const sideNavItemLinkMeta = {
     },
     tabIndex: linkMeta.argTypes.tabIndex,
     lang: linkMeta.argTypes.lang,
-    styles: argTypes.style,
     dataTestId: linkMeta.argTypes.dataTestId,
   },
   parameters: {
     docs: {
       description: {
         component:
-          'Link-style navigation item for SideNav. Renders an anchor in a list item with SideNav item styling. Use for destinations that navigate to a URL.',
+          'Link-style item for SideNav, for destinations that navigate to a URL. It can sit at the top level or inside a group.',
       },
     },
   },
@@ -63,7 +61,6 @@ export const sideNavItemLinkMeta = {
   }
 >;
 export const Default = {
-  args: sideNavItemLinkMeta.args,
   play: async ({ canvasElement, step, args }: StoryContext<Renderer>) => {
     const canvas = within(canvasElement as HTMLElement);
     const check = checker(args.dataTestId, canvas, step);

@@ -12,7 +12,7 @@ import { checker } from './utilities';
 import { meta as buttonMeta } from './Button.meta';
 import type { Meta, Story } from './types';
 import argTypes from './argTypes';
-export const sideNavItemButtonMeta = {
+export const meta = {
   title: 'Navigation/SideNav/SideNavItemButton',
   args: {
     selected: false,
@@ -24,7 +24,7 @@ export const sideNavItemButtonMeta = {
     selected: {
       control: 'boolean',
       description:
-        'Applies an accent bar on the left and a selected background to visually distinguish the active item. Acts as a manual alternative for `ariaCurrent` styling.',
+        'Shows the item as selected, with an accent bar on the left and a selected background. This is visual only: assistive technologies are not told the item is current. To mark the page the user is on, set `ariaCurrent` to `"page"` instead, which applies the same style and announces the item as the current page.',
       table: {
         type: {
           summary: 'boolean',
@@ -47,8 +47,6 @@ export const sideNavItemButtonMeta = {
       },
     },
     disabled: buttonMeta.argTypes.disabled,
-    className: argTypes.class,
-    styles: argTypes.style,
     id: argTypes.id,
     ariaLabel: {
       control: 'text',
@@ -100,7 +98,7 @@ export const sideNavItemButtonMeta = {
     docs: {
       description: {
         component:
-          'Button-style navigation item for SideNav. Use for destinations that select in place rather than navigating to a URL. Nest inside `SideNav` or `SideNavGroup`.',
+          'Button-style item for SideNav, for destinations that select in place rather than navigating to a URL. It can sit at the top level or inside a group.',
       },
     },
   },
@@ -110,7 +108,6 @@ export const sideNavItemButtonMeta = {
   }
 >;
 export const Default = {
-  args: sideNavItemButtonMeta.args,
   play: async ({ canvasElement, step, args }: StoryContext<Renderer>) => {
     const canvas = within(canvasElement as HTMLElement);
     const check = checker(args.dataTestId, canvas, step);
@@ -123,11 +120,18 @@ export const Default = {
 } satisfies Story<Props>;
 export const Selected = {
   args: {
-    ...sideNavItemButtonMeta.args,
     selected: true,
     ariaCurrent: 'page' as const,
     dataTestId: 'side-nav-item-selected',
     id: 'side-nav-item-selected-id',
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'The selected appearance, which applies both to a selected item and to the item marked as the current page.',
+      },
+    },
   },
   play: async ({ canvasElement, step, args }: StoryContext<Renderer>) => {
     const canvas = within(canvasElement as HTMLElement);

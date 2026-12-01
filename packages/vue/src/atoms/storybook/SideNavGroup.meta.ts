@@ -21,15 +21,13 @@ type SideNavGroupArgs = {
   actions?: any;
   open?: boolean;
   disabled?: ItemButtonProps['disabled'];
-  className?: ItemButtonProps['className'];
-  styles?: ItemButtonProps['styles'];
   ariaLabel?: ItemButtonProps['ariaLabel'];
   ariaControls?: ItemButtonProps['ariaControls'];
   ariaHidden?: ItemButtonProps['ariaHidden'];
   tabIndex?: ItemButtonProps['tabIndex'];
   dataTestId?: ItemButtonProps['dataTestId'];
 };
-export const sideNavGroupMeta = {
+export const meta = {
   title: 'Navigation/SideNav/SideNavGroup',
   args: {
     label: 'Inbox',
@@ -81,9 +79,7 @@ export const sideNavGroupMeta = {
         },
       },
     },
-    className: argTypes.class,
-    styles: argTypes.style,
-    id: boxMeta.argTypes.id,
+    id: argTypes.id,
     ariaLabel: {
       control: 'text',
       description: 'Accessible label for the group header button. Maps to `aria-label`.',
@@ -134,13 +130,12 @@ export const sideNavGroupMeta = {
     docs: {
       description: {
         component:
-          'Expandable section within a SideNav. Renders a disclosure header with a chevron and a nested list of `SideNavItem` or `SideNavItemLink` children. Open state is fully controlled: the group never toggles itself, it reports header activation and the parent updates `open`.',
+          'Expandable section of a SideNav. Its header button, marked with a chevron, shows and hides the button and link items nested inside it. Open state is fully controlled: the group never toggles itself, it reports header activation and the parent updates `open`.',
       },
     },
   },
 };
 export const Default = {
-  args: sideNavGroupMeta.args,
   play: async ({ canvasElement, step, args }: StoryContext<Renderer>) => {
     const canvas = within(canvasElement as HTMLElement);
     const check = checker(args.dataTestId, canvas, step);
@@ -166,7 +161,6 @@ export const Default = {
 };
 export const ControlledOpen = {
   args: {
-    ...sideNavGroupMeta.args,
     open: true,
     dataTestId: 'side-nav-group-open',
     id: 'side-nav-group-open-id',

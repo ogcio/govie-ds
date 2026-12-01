@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import * as stories from '@/atoms/storybook/SideNav.meta';
+import argTypes from '@/atoms/storybook/argTypes';
 import GiBox from '@/atoms/Box';
 import MailIcon from '@/atoms/icons/Mail';
 import H2 from '@/atoms/heading/H2';
@@ -17,11 +18,12 @@ import { extractRenderBody } from '@/test-utilities';
 import { importNext } from './helpers';
 
 const meta = {
-  ...stories.sideNavMeta,
+  ...stories.meta,
   title: 'Navigation/SideNav/SideNav',
   component: SideNav,
   argTypes: {
-    ...stories.sideNavMeta.argTypes,
+    ...stories.meta.argTypes,
+    className: argTypes.class,
     style: {
       control: false,
       description: 'Inline styles. Prefer className with gi-* Tailwind utilities.',
@@ -29,11 +31,11 @@ const meta = {
     },
   },
   parameters: {
-    ...stories.sideNavMeta.parameters,
+    ...stories.meta.parameters,
     docs: {
-      ...stories.sideNavMeta.parameters.docs,
+      ...stories.meta.parameters.docs,
       description: {
-        component: `${stories.sideNavMeta.parameters.docs.description.component}${importNext('SideNav')}`,
+        component: `${stories.meta.parameters.docs.description.component}${importNext('SideNav')}`,
       },
       source: {
         type: 'code',

@@ -16,7 +16,7 @@ import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { withRouter } from './router';
 
 const meta = {
-  ...stories.sideNavMeta,
+  ...stories.meta,
   title: 'Navigation/SideNav',
   tags: ['!dev', '!autodocs', 'skip-playwright'], // exclude story until Storybook examples complete
 };
