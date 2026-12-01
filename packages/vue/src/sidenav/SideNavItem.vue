@@ -4,7 +4,6 @@
       v-bind="coreAttrs"
       :aria-hidden="ariaHidden"
       :selected="selected"
-      :disabled="disabled"
       :on-click="(event: MouseEvent) => emit('click', event)"
       :on-focus="(event: FocusEvent) => emit('focus', event)"
       :on-blur="(event: FocusEvent) => emit('blur', event)"
@@ -20,6 +19,7 @@
 </template>
 
 <script setup lang="ts">
+import type { ButtonHTMLAttributes } from 'vue';
 import CoreSideNavItem from '../atoms/sidenav/SideNavItem.vue';
 import CoreSideNavItemAction from '../atoms/sidenav/SideNavItemAction.vue';
 import CoreSideNavItemButton from '../atoms/sidenav/SideNavItemButton.vue';
@@ -28,15 +28,13 @@ import { useCoreAttrs } from '../attrs';
 
 defineOptions({ inheritAttrs: false });
 
-export type Props = {
-  selected?: boolean;
-  disabled?: boolean;
+export type Props = /* @vue-ignore */ ButtonHTMLAttributes & {
+  selected?: ItemButtonProps['selected'];
   ariaHidden?: ItemButtonProps['ariaHidden'];
 };
 
 withDefaults(defineProps<Props>(), {
   selected: false,
-  disabled: false,
   ariaHidden: undefined,
 });
 
