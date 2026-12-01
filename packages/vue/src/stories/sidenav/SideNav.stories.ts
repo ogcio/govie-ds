@@ -197,6 +197,7 @@ export const WithActions: Story = {
 };
 
 export const WithRouter: Story = {
+  tags: ['skip-playwright'],
   parameters: {
     controls: { disable: true },
     docs: {
@@ -272,7 +273,6 @@ export const TestWithRouter: Story = {
 
 export const Expandable: Story = {
   ...stories.Expandable,
-  tags: ['skip-playwright'],
   render: () => ({
     components: {
       SideNav,
