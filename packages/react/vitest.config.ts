@@ -18,12 +18,12 @@ export default mergeConfig(
         clean: true,
         exclude: [
           ...coverageConfigDefaults.exclude,
-          '**/{postcss,tailwind}.config.*',
-          '**/.storybook/**',
-          // 👇 This pattern must align with the `stories` property of your `.storybook/main.ts` config
-          '../src/**/*.stories.*',
-          // 👇 This pattern must align with the output directory of `storybook build`
-          '**/storybook-static/**',
+          // Stories, the Storybook config and the shared Storybook metas are test code.
+          '.storybook/**',
+          'src/**/*.stories.tsx',
+          'src/**/storybook/**',
+          'src/stories/**',
+          // Generated SVG icon components.
           'src/atoms/icons/**',
         ],
       },

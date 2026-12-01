@@ -13,7 +13,14 @@ export default defineConfig({
       reporter: ['lcov', 'cobertura'],
       clean: true,
       include: ['src/**/*.{ts,vue}'],
-      exclude: [...coverageConfigDefaults.exclude, 'src/**/*.stories.ts', 'src/**/storybook/**', 'src/atoms/icons/**'],
+      exclude: [
+        ...coverageConfigDefaults.exclude,
+        // Stories and the shared Storybook metas are test code.
+        'src/**/*.stories.ts',
+        'src/**/storybook/**',
+        // Generated SVG icon components.
+        'src/atoms/icons/**',
+      ],
     },
     projects: [
       {
