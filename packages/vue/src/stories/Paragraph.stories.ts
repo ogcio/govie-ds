@@ -62,7 +62,6 @@ export const AllParagraphSizes: Story = {
 
 export const AllWhitespaces: Story = {
   ...stories.AllWhitespaces,
-  tags: ['skip-playwright'],
   render: () => ({
     components: { Paragraph, Stack, Text },
     setup: () => ({ whitespaces: Object.values(Whitespace), content: stories.paragraphMeta.loremIpsum }),
@@ -79,7 +78,6 @@ export const AllWhitespaces: Story = {
 
 export const AllAlignments: Story = {
   ...stories.AllAlignments,
-  tags: ['skip-playwright'],
   render: () => ({
     components: { Paragraph, Stack, Text },
     setup: () => ({ alignments: Object.values(Align), content: stories.paragraphMeta.loremIpsum }),
