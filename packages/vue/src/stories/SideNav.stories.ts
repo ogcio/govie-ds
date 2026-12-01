@@ -15,6 +15,7 @@ import {
   SideNavItemLink,
 } from '../index';
 import { MailIcon, MoreVerticalIcon } from '../icons';
+import type { Props as CoreProps } from '../atoms/sidenav/SideNav.vue';
 
 const meta = {
   ...stories.meta,
@@ -37,7 +38,7 @@ const meta = {
 };
 
 export default meta;
-type Story = StoryObj<typeof SideNav>;
+type Story = StoryObj<CoreProps>;
 
 /**
  * This is a DRAFT Storybook for the SideNav component. The stories mirror the React set but are not yet validated for this framework.

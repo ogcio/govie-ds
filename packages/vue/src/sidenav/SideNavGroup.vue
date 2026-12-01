@@ -4,7 +4,6 @@
       <CoreSideNavItemButton
         v-bind="coreAttrs"
         :aria-hidden="ariaHidden"
-        :disabled="disabled"
         :aria-expanded="!!open"
         :aria-controls="ariaControls"
         :on-click="toggle"
@@ -24,6 +23,7 @@
 </template>
 
 <script setup lang="ts">
+import type { ButtonHTMLAttributes } from 'vue';
 import CoreSideNavGroup from '../atoms/sidenav/SideNavGroup.vue';
 import CoreSideNavItemButton from '../atoms/sidenav/SideNavItemButton.vue';
 import type { Props as ItemButtonProps } from '../atoms/sidenav/SideNavItemButton.vue';
@@ -31,18 +31,16 @@ import { useCoreAttrs } from '../attrs';
 
 defineOptions({ inheritAttrs: false });
 
-export type Props = {
+export type Props = /* @vue-ignore */ ButtonHTMLAttributes & {
   /** Whether the nested list is shown. Use `v-model:open`, or leave it out to let the group manage itself. */
   open?: boolean;
-  disabled?: boolean;
   /** Also used as the `id` of the nested list. */
-  ariaControls?: string;
+  ariaControls?: ItemButtonProps['ariaControls'];
   ariaHidden?: ItemButtonProps['ariaHidden'];
 };
 
 // `open` is declared by `defineModel` below, so it is left out here to avoid declaring it twice.
 withDefaults(defineProps<Omit<Props, 'open'>>(), {
-  disabled: false,
   ariaControls: undefined,
   ariaHidden: undefined,
 });
