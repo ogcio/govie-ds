@@ -38,8 +38,9 @@ description:
       - assets/docs/fig_cover.png
     features:
       - React component library
-      - HTML component library
       - Angular component library
+      - Vue component library
+      - HTML component library
       - Tailwind CSS styling and theming
       - Design tokens for consistent styling
       - Theme packages
