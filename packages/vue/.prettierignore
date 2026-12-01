@@ -1,4 +1,6 @@
 dist
 storybook-static
+playwright-report
+test-results
 CHANGELOG.md
 coverage
