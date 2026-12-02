@@ -90,7 +90,7 @@ export const Expandable = {
     docs: {
       description: {
         story:
-          'Expandable groups. Each group is controlled: the parent owns `open` and flips it when the header is activated. One group starts open and another starts closed; toggling a header reveals or hides its nested items.',
+          'One SideNavGroup starts open and the other closed. Toggling a header reveals or hides its nested items.',
       },
     },
   },
@@ -221,7 +221,7 @@ export const WithHeadings = {
     docs: {
       description: {
         story:
-          'Headings label the items and groups that follow them. A heading sits alongside those items rather than containing them.\n\nA visible heading sits above the nav, so this story labels the landmark with `ariaLabelledBy` pointing at that heading instead of duplicating the text in `ariaLabel`.',
+          'Headings label the items and groups that follow them. A heading sits alongside those items rather than containing them.\n\nA visible heading sits above the nav, so this story labels the landmark with that heading instead of duplicating its text.',
       },
     },
   },

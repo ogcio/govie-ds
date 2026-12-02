@@ -24,7 +24,7 @@ export const meta = {
     selected: {
       control: 'boolean',
       description:
-        'Shows the item as selected, with an accent bar on the left and a selected background. This is visual only: assistive technologies are not told the item is current. To mark the page the user is on, set `ariaCurrent` to `"page"` instead, which applies the same style and announces the item as the current page.',
+        'Shows the item as selected, with an accent bar on the left and a selected background. This is visual only: assistive technologies are not told the item is current. The current page state applies the same style and also announces the item as the current page.',
       table: {
         type: {
           summary: 'boolean',
@@ -34,7 +34,10 @@ export const meta = {
         },
       },
     },
-    disabled: buttonMeta.argTypes.disabled,
+    disabled: {
+      ...buttonMeta.argTypes.disabled,
+      control: 'boolean',
+    },
     id: argTypes.id,
     ariaLabel: {
       control: 'text',

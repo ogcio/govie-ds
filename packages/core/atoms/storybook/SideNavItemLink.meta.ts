@@ -57,3 +57,28 @@ export const Default = {
     await check.children();
   },
 } satisfies Story<Props>;
+
+export const Selected = {
+  args: {
+    selected: true,
+    ariaCurrent: 'page',
+    dataTestId: 'side-nav-item-link-selected',
+    id: 'side-nav-item-link-selected-id',
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'The selected appearance, which applies both to a selected link and to the link marked as the current page.',
+      },
+    },
+  },
+  play: async ({ canvasElement, step, args }: StoryContext<Renderer>) => {
+    const canvas = within(canvasElement as HTMLElement);
+    const check = checker(args.dataTestId, canvas, step);
+
+    await check.is('a');
+    await check.attributes({ 'aria-current': 'page' });
+    await check.children();
+  },
+} satisfies Story<Props>;
