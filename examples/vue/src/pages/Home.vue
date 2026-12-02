@@ -63,16 +63,41 @@
           </Stack>
 
           <Grid container :columns="{ base: 4, md: 8, lg: 12 }" :gap="6">
-            <Grid v-for="benefit in benefits" :key="benefit.id" :size="{ base: 4, md: 4, lg: 4 }">
-              <article class="h-full p-6 border-xs border-color-border-system-neutral-subtle rounded">
-                <Stack direction="column" :gap="3" align="stretch" class="h-full">
-                  <span class="text-color-icon-tone-primary-flat-default" aria-hidden="true">
-                    <component :is="benefit.icon" :size="32" />
-                  </span>
-                  <H3 size="sm">{{ benefit.title }}</H3>
-                  <Paragraph class="flex-1">{{ benefit.text }}</Paragraph>
-                </Stack>
-              </article>
+            <Grid :size="{ base: 4, md: 4, lg: 4 }">
+              <BenefitCard title="Efficiency">
+                <template #icon><SpaceDashboardIcon :size="32" /></template>
+                Start from a complete suite of components, patterns and guidelines instead of rebuilding the basics.
+              </BenefitCard>
+            </Grid>
+            <Grid :size="{ base: 4, md: 4, lg: 4 }">
+              <BenefitCard title="Consistency">
+                <template #icon><AppsIcon :size="32" /></template>
+                Give people the same experience on every government website, so what they learn once works everywhere.
+              </BenefitCard>
+            </Grid>
+            <Grid :size="{ base: 4, md: 4, lg: 4 }">
+              <BenefitCard title="Accessibility">
+                <template #icon><AccessibilityIcon :size="32" /></template>
+                Meet WCAG 2.1 AA with components that are built and tested for people of all abilities.
+              </BenefitCard>
+            </Grid>
+            <Grid :size="{ base: 4, md: 4, lg: 4 }">
+              <BenefitCard title="Performance">
+                <template #icon><CandlestickChartIcon :size="32" /></template>
+                Deliver fast pages with optimised components and assets, even on slower connections.
+              </BenefitCard>
+            </Grid>
+            <Grid :size="{ base: 4, md: 4, lg: 4 }">
+              <BenefitCard title="Responsive">
+                <template #icon><SwapVerticalIcon :size="32" /></template>
+                Serve people on phones, tablets and desktops with layouts that adapt to every screen.
+              </BenefitCard>
+            </Grid>
+            <Grid :size="{ base: 4, md: 4, lg: 4 }">
+              <BenefitCard title="Compliance">
+                <template #icon><CheckCircleIcon :size="32" /></template>
+                Stay aligned with government standards on identity and accessibility.
+              </BenefitCard>
             </Grid>
           </Grid>
 
@@ -243,48 +268,10 @@ import {
   SpaceDashboardIcon,
   SwapVerticalIcon,
 } from '@ogcio/design-system-vue/icons';
+import BenefitCard from '../components/BenefitCard.vue';
 import { news, newsDateFormat } from './news/news';
 
 const latestNews = news.slice(0, 3);
-
-const benefits = [
-  {
-    id: 'efficiency',
-    icon: SpaceDashboardIcon,
-    title: 'Efficiency',
-    text: 'Start from a complete suite of components, patterns and guidelines instead of rebuilding the basics.',
-  },
-  {
-    id: 'consistency',
-    icon: AppsIcon,
-    title: 'Consistency',
-    text: 'Give people the same experience on every government website, so what they learn once works everywhere.',
-  },
-  {
-    id: 'accessibility',
-    icon: AccessibilityIcon,
-    title: 'Accessibility',
-    text: 'Meet WCAG 2.1 AA with components that are built and tested for people of all abilities.',
-  },
-  {
-    id: 'performance',
-    icon: CandlestickChartIcon,
-    title: 'Performance',
-    text: 'Deliver fast pages with optimised components and assets, even on slower connections.',
-  },
-  {
-    id: 'responsive',
-    icon: SwapVerticalIcon,
-    title: 'Responsive',
-    text: 'Serve people on phones, tablets and desktops with layouts that adapt to every screen.',
-  },
-  {
-    id: 'compliance',
-    icon: CheckCircleIcon,
-    title: 'Compliance',
-    text: 'Stay aligned with government standards on identity and accessibility.',
-  },
-];
 
 const facts = [
   { value: '1', label: 'shared identity for government websites' },
