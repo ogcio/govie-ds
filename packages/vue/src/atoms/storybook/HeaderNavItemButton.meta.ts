@@ -7,7 +7,6 @@
 import type { StoryContext, Renderer } from 'storybook/internal/types';
 import { within } from 'storybook/test';
 import argTypes from './argTypes';
-import { boxMeta } from './Box.meta';
 import { checker } from './utilities';
 export const meta = {
   title: 'Layout/Header/HeaderNavItemButton',
@@ -60,7 +59,7 @@ export const meta = {
         },
       },
     },
-    dataTestId: boxMeta.argTypes.dataTestId,
+    dataTestId: argTypes.dataTestId,
   },
   parameters: {
     docs: {

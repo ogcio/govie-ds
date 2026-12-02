@@ -7,7 +7,6 @@
 import type { StoryContext, Renderer } from 'storybook/internal/types';
 import { within, expect } from 'storybook/test';
 import argTypes from './argTypes';
-import { boxMeta } from './Box.meta';
 export const meta = {
   title: 'Layout/Header/HeaderTitle',
   args: {
@@ -17,7 +16,7 @@ export const meta = {
   },
   argTypes: {
     id: argTypes.id,
-    dataTestId: boxMeta.argTypes.dataTestId,
+    dataTestId: argTypes.dataTestId,
   },
   parameters: {
     docs: {

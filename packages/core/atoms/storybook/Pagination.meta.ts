@@ -1,6 +1,6 @@
 import { within, expect } from 'storybook/test';
 import type { Props } from '../pagination/Pagination.lite';
-import { boxMeta } from './Box.meta';
+import argTypes from './argTypes';
 import { checker } from './utilities';
 import type { Meta, Story } from './types';
 
@@ -14,8 +14,8 @@ export const meta = {
     dataTestId: PAGINATION_TESTID,
   },
   argTypes: {
-    id: boxMeta.argTypes.id,
-    dataTestId: boxMeta.argTypes.dataTestId,
+    id: argTypes.id,
+    dataTestId: argTypes.dataTestId,
     ariaLabel: {
       control: 'text',
       description: 'Accessible name for the `nav` landmark, for example "Pagination". Maps to `aria-label`.',

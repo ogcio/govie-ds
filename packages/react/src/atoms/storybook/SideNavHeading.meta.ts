@@ -8,7 +8,6 @@ import type { ArgTypes, StoryContext, Renderer } from 'storybook/internal/types'
 import { within } from 'storybook/test';
 import type { Props } from '../sidenav/SideNavHeading';
 import argTypes from './argTypes';
-import { boxMeta } from './Box.meta';
 import { checker } from './utilities';
 export const meta = {
   title: 'Navigation/SideNav/SideNavHeading',
@@ -18,7 +17,7 @@ export const meta = {
   },
   argTypes: {
     id: argTypes.id,
-    dataTestId: boxMeta.argTypes.dataTestId,
+    dataTestId: argTypes.dataTestId,
   } satisfies ArgTypes<Props>,
   parameters: {
     docs: {

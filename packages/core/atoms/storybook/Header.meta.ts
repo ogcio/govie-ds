@@ -2,7 +2,6 @@ import type { ArgTypes, StoryContext, Renderer } from 'storybook/internal/types'
 import { within } from 'storybook/test';
 import type { Props } from '../header/Header.lite';
 import argTypes from './argTypes';
-import { boxMeta } from './Box.meta';
 import { checker } from './utilities';
 
 export const meta = {
@@ -16,7 +15,7 @@ export const meta = {
   },
   argTypes: {
     id: argTypes.id,
-    dataTestId: boxMeta.argTypes.dataTestId,
+    dataTestId: argTypes.dataTestId,
     ariaLabel: {
       control: 'text',
       description: 'Accessible label for the header landmark. Maps to `aria-label`.',

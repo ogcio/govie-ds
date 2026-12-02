@@ -1,21 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import _ from 'lodash';
 import { Grid } from '@/Grid';
-import {
-  gridMeta,
-  Default as gridDefault,
-  ResponsiveGap as gridResponsiveGap,
-  ResponsiveColumns as gridResponsiveColumns,
-  ResponsiveSize as gridResponsiveSize,
-  Nested as gridNested,
-} from '@/atoms/storybook/Grid.meta';
+import * as stories from '@/atoms/storybook/Grid.meta';
 import argTypes from '@/atoms/storybook/argTypes';
 
 const meta: Meta<typeof Grid> = {
-  ...gridMeta,
+  ...stories.meta,
   title: 'Layout/Grid',
   argTypes: {
-    ...gridMeta.argTypes,
+    ...stories.meta.argTypes,
     className: argTypes.class,
     style: {
       control: { disable: true },
@@ -31,7 +24,7 @@ type Story = StoryObj<typeof meta>;
 const itemClasses = 'gi-bg-gray-300 gi-p-1 gi-flex gi-items-center gi-justify-center gi-font-primary gi-rounded';
 
 export const Default: Story = {
-  ...gridDefault,
+  ...stories.Default,
   render: ({ size, ...props }) => (
     <Grid {...props}>
       {_.map(_.range(1, 13), (index) => (
@@ -44,7 +37,7 @@ export const Default: Story = {
 };
 
 export const ResponsiveGap: Story = {
-  ...gridResponsiveGap,
+  ...stories.ResponsiveGap,
   render: (props) => (
     <Grid {...props}>
       {_.map(_.range(1, 9), (index) => (
@@ -57,7 +50,7 @@ export const ResponsiveGap: Story = {
 };
 
 export const ResponsiveColumns: Story = {
-  ...gridResponsiveColumns,
+  ...stories.ResponsiveColumns,
   render: (props) => (
     <Grid {...props}>
       {_.map(_.range(1, 13), (index) => (
@@ -70,7 +63,7 @@ export const ResponsiveColumns: Story = {
 };
 
 export const ResponsiveSize: Story = {
-  ...gridResponsiveSize,
+  ...stories.ResponsiveSize,
   render: (props) => (
     <Grid {...props}>
       <Grid size={{ base: 4, xs: 4, sm: 4, md: 6, lg: 8 }} className={itemClasses} dataTestId="grid-rsize-content">
@@ -87,7 +80,7 @@ export const ResponsiveSize: Story = {
 };
 
 export const Nested: Story = {
-  ...gridNested,
+  ...stories.Nested,
   render: (props) => (
     <Grid {...props}>
       <Grid container size={{ base: 4, lg: 8 }} gap={2 as const} dataTestId="grid-nested-inner">

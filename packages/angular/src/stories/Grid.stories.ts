@@ -1,20 +1,13 @@
 import type { StoryObj } from '@storybook/angular-vite';
 import { GiGrid, GiGridDirective } from '@/Grid';
-import {
-  gridMeta,
-  Default as gridDefault,
-  ResponsiveGap as gridResponsiveGap,
-  ResponsiveColumns as gridResponsiveColumns,
-  ResponsiveSize as gridResponsiveSize,
-  Nested as gridNested,
-} from '../atoms/storybook/Grid.meta';
+import * as stories from '../atoms/storybook/Grid.meta';
 import argTypes from '@/atoms/storybook/argTypes';
 
 const meta = {
-  ...gridMeta,
+  ...stories.meta,
   title: 'Layout/Grid',
   argTypes: {
-    ...gridMeta.argTypes,
+    ...stories.meta.argTypes,
     class: argTypes.class,
     style: {
       control: false,
@@ -29,7 +22,7 @@ export default meta;
 const ITEM_CLASSES = 'gi-bg-gray-300 gi-p-1 gi-flex gi-items-center gi-justify-center gi-font-primary gi-rounded';
 
 export const Default: StoryObj = {
-  ...gridDefault,
+  ...stories.Default,
   tags: ['skip-playwright'],
   render: (props) => ({
     props,
@@ -54,7 +47,7 @@ export const Default: StoryObj = {
 };
 
 export const ResponsiveGap: StoryObj = {
-  ...gridResponsiveGap,
+  ...stories.ResponsiveGap,
   tags: ['skip-playwright'],
   render: (props) => ({
     props,
@@ -75,7 +68,7 @@ export const ResponsiveGap: StoryObj = {
 };
 
 export const ResponsiveColumns: StoryObj = {
-  ...gridResponsiveColumns,
+  ...stories.ResponsiveColumns,
   render: (props) => ({
     props,
     moduleMetadata: { imports: [GiGrid] },
@@ -99,7 +92,7 @@ export const ResponsiveColumns: StoryObj = {
 };
 
 export const ResponsiveSize: StoryObj = {
-  ...gridResponsiveSize,
+  ...stories.ResponsiveSize,
   render: (props) => ({
     props: {
       ...props,
@@ -119,7 +112,7 @@ export const ResponsiveSize: StoryObj = {
 };
 
 export const Nested: StoryObj = {
-  ...gridNested,
+  ...stories.Nested,
   tags: ['skip-playwright'],
   render: (props) => ({
     props: {

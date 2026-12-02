@@ -2,20 +2,14 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { MaxWidth } from '@/atoms/constants';
 import { Container } from '@/container/container.js';
 import { map } from 'lodash';
-import {
-  containerMeta,
-  Default as defaultStory,
-  WithInset as withInset,
-  GuttersOnAndOff as guttersOnAndOff,
-  AllMaxWidths as allMaxWidths,
-} from '@/atoms/storybook/Container.meta';
+import * as stories from '@/atoms/storybook/Container.meta';
 import argTypes from '@/atoms/storybook/argTypes';
 
 const meta: Meta<typeof Container> = {
-  ...containerMeta,
+  ...stories.meta,
   title: 'Layout/Container',
   argTypes: {
-    ...containerMeta.argTypes,
+    ...stories.meta.argTypes,
     className: argTypes.class,
     style: {
       control: { disable: true },
@@ -30,17 +24,17 @@ export default meta;
 type Story = StoryObj<typeof Container>;
 
 export const Default: Story = {
-  ...defaultStory,
+  ...stories.Default,
   render: (props) => <Container {...props} />,
 };
 
 export const WithInset: Story = {
-  ...withInset,
+  ...stories.WithInset,
   render: (props) => <Container {...props} />,
 };
 
 export const GuttersOnAndOff: Story = {
-  ...guttersOnAndOff,
+  ...stories.GuttersOnAndOff,
   render: () => (
     <div className="gi-flex gi-flex-col gi-gap-8">
       <p>Try scaling the viewport to see the responsive gutters in action.</p>
@@ -57,7 +51,7 @@ export const GuttersOnAndOff: Story = {
 };
 
 export const AllMaxWidths: Story = {
-  ...allMaxWidths,
+  ...stories.AllMaxWidths,
   render: () => (
     <div className="gi-flex gi-flex-col gi-gap-8">
       {map(MaxWidth, (maxWidth) => (

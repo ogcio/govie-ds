@@ -2,7 +2,6 @@ import type { StoryContext, Renderer } from 'storybook/internal/types';
 import { within } from 'storybook/test';
 import { Orientation, Size } from '../constants';
 import argTypes from './argTypes';
-import { boxMeta } from './Box.meta';
 import { checker, enumType } from './utilities';
 
 export const meta = {
@@ -21,7 +20,7 @@ export const meta = {
       control: 'select' as const,
     },
     id: argTypes.id,
-    dataTestId: boxMeta.argTypes.dataTestId,
+    dataTestId: argTypes.dataTestId,
   },
   parameters: {
     docs: {
