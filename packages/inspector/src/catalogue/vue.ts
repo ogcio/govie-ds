@@ -203,5 +203,5 @@ export const VUE_SKIPPED_TAGS: string[] = [];
 
 /** A docs page of the Vue Storybook, served from the same host as the demo. */
 function toStorybook(id: string): string {
-  return `/storybook-vue/?path=/docs/${id}--docs`;
+  return `/storybook/vue/?path=/docs/${id}--docs`;
 }
