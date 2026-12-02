@@ -1,5 +1,5 @@
 import { within, expect } from 'storybook/test';
-import { boxMeta } from './Box.meta';
+import argTypes from './argTypes';
 import type { Props } from '../breadcrumbs/BreadcrumbEllipsis.lite';
 import type { Meta, Story } from './types';
 import { iconsMeta } from './Icons.meta';
@@ -10,10 +10,10 @@ export const meta = {
     id: 'ellipsis-example',
   },
   argTypes: {
-    id: boxMeta.argTypes.id,
+    id: argTypes.id,
     color: iconsMeta.argTypes.color,
     size: iconsMeta.argTypes.size,
-    dataTestId: boxMeta.argTypes.dataTestId,
+    dataTestId: argTypes.dataTestId,
     label: iconsMeta.argTypes.label,
   },
   parameters: {

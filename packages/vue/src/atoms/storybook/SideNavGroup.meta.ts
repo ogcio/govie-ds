@@ -8,7 +8,6 @@ import type { ArgTypes, StoryContext, Renderer } from 'storybook/internal/types'
 import { within, expect, userEvent } from 'storybook/test';
 import type { Props as ItemButtonProps } from '../sidenav/SideNavItemButton.vue';
 import argTypes from './argTypes';
-import { boxMeta } from './Box.meta';
 import { checker } from './utilities';
 
 /**
@@ -102,7 +101,7 @@ export const meta = {
         },
       },
     },
-    dataTestId: boxMeta.argTypes.dataTestId,
+    dataTestId: argTypes.dataTestId,
   } satisfies ArgTypes<SideNavGroupArgs>,
   parameters: {
     docs: {

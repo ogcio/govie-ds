@@ -6,7 +6,7 @@
 
 import { within, expect } from 'storybook/test';
 import type { Props } from '../pagination/PaginationEllipsis.vue';
-import { boxMeta } from './Box.meta';
+import argTypes from './argTypes';
 import { iconsMeta } from './Icons.meta';
 import type { Meta, Story } from './types';
 export const ELLIPSIS_TESTID = 'pagination-ellipsis';
@@ -17,11 +17,11 @@ export const meta = {
     dataTestId: ELLIPSIS_TESTID,
   },
   argTypes: {
-    id: boxMeta.argTypes.id,
+    id: argTypes.id,
     size: iconsMeta.argTypes.size,
     color: iconsMeta.argTypes.color,
     label: iconsMeta.argTypes.label,
-    dataTestId: boxMeta.argTypes.dataTestId,
+    dataTestId: argTypes.dataTestId,
   },
   parameters: {
     docs: {

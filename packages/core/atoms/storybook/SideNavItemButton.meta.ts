@@ -1,7 +1,6 @@
 import type { StoryContext, Renderer } from 'storybook/internal/types';
 import { within } from 'storybook/test';
 import type { Props } from '../sidenav/SideNavItemButton.lite';
-import { boxMeta } from './Box.meta';
 import { checker } from './utilities';
 import { meta as buttonMeta } from './Button.meta';
 import type { Meta, Story } from './types';
@@ -48,7 +47,7 @@ export const meta = {
       description: 'Overrides the default tab order. Automatically set to `-1` when `ariaHidden` is true.',
       table: { type: { summary: 'number' } },
     },
-    dataTestId: boxMeta.argTypes.dataTestId,
+    dataTestId: argTypes.dataTestId,
   },
   parameters: {
     docs: {

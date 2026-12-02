@@ -1,7 +1,6 @@
 import type { StoryContext, Renderer } from 'storybook/internal/types';
 import { within } from 'storybook/test';
 import argTypes from './argTypes';
-import { boxMeta } from './Box.meta';
 import { checker } from './utilities';
 
 export const meta = {
@@ -21,7 +20,7 @@ export const meta = {
         'Accessible name of the navigation landmark, rendered as `aria-label`.\n\nRequired: a page usually has several navigation landmarks, and screen reader users tell them apart by name. Give each navigation on the page a unique label.',
       table: { type: { summary: 'string' } },
     },
-    dataTestId: boxMeta.argTypes.dataTestId,
+    dataTestId: argTypes.dataTestId,
   },
   parameters: {
     docs: {

@@ -7,9 +7,9 @@
 import type { ArgTypes, StoryContext, Renderer } from 'storybook/internal/types';
 import { within } from 'storybook/test';
 import type { Props } from '../Grid.vue';
-import { boxMeta } from './Box.meta';
+import { meta as box } from './Box.meta';
 import { checker } from './utilities';
-export const gridMeta = {
+export const meta = {
   title: 'Layout/Grid',
   args: {
     container: true,
@@ -17,7 +17,7 @@ export const gridMeta = {
     dataTestId: 'grid-test',
   },
   argTypes: {
-    ...boxMeta.argTypes,
+    ...box.argTypes,
     container: {
       control: false,
       description:
@@ -84,7 +84,6 @@ export const gridMeta = {
 export const Default = {
   tags: ['skip-playwright'],
   args: {
-    ...gridMeta.args,
     gap: 1 as const,
     columns: 4 as const,
     role: 'region' as const,
@@ -109,7 +108,6 @@ export const Default = {
 };
 export const ResponsiveGap = {
   args: {
-    ...gridMeta.args,
     gap: {
       base: 1,
       xs: 2,
@@ -133,7 +131,6 @@ export const ResponsiveGap = {
 };
 export const ResponsiveColumns = {
   args: {
-    ...gridMeta.args,
     columns: {
       base: 1,
       xs: 2,
@@ -159,7 +156,6 @@ export const ResponsiveColumns = {
 };
 export const ResponsiveSize = {
   args: {
-    ...gridMeta.args,
     gap: 2 as const,
     dataTestId: 'grid-responsive-size',
   },
@@ -176,7 +172,6 @@ export const ResponsiveSize = {
 };
 export const Nested = {
   args: {
-    ...gridMeta.args,
     gap: 4 as const,
     dataTestId: 'grid-nested',
   },

@@ -3,23 +3,14 @@ import _ from 'lodash';
 import { Stack } from '@/stack/stack';
 import { Direction, AlignItems, Justify } from '@/atoms/constants';
 import type { SpacingScale } from '@/atoms/constants';
-import {
-  stackMeta,
-  Default as stackDefault,
-  Directions as stackDirections,
-  Alignments as stackAlignments,
-  Justifications as stackJustifications,
-  GapScale as stackGapScale,
-  Responsive as stackResponsive,
-  Wrapped as stackWrapped,
-} from '@/atoms/storybook/Stack.meta';
+import * as stories from '@/atoms/storybook/Stack.meta';
 import argTypes from '@/atoms/storybook/argTypes';
 
 const meta: Meta<typeof Stack> = {
-  ...stackMeta,
+  ...stories.meta,
   title: 'Layout/Stack',
   argTypes: {
-    ...stackMeta.argTypes,
+    ...stories.meta.argTypes,
     className: argTypes.class,
     style: {
       control: { disable: true },
@@ -35,7 +26,7 @@ type Story = StoryObj<typeof meta>;
 const itemClasses = 'gi-bg-gray-300 gi-p-2 gi-h-[50px] gi-w-[100px] gi-flex gi-items-center gi-justify-center';
 
 export const Default: Story = {
-  ...stackDefault,
+  ...stories.Default,
   tags: ['skip-playwright'],
   render: (props) => (
     <Stack {...props}>
@@ -47,7 +38,7 @@ export const Default: Story = {
 };
 
 export const Directions: Story = {
-  ...stackDirections,
+  ...stories.Directions,
   render: () => (
     <div className="gi-flex gi-flex-col gi-gap-6">
       {_.map(Direction, (direction) => (
@@ -65,7 +56,7 @@ export const Directions: Story = {
 };
 
 export const Alignments: Story = {
-  ...stackAlignments,
+  ...stories.Alignments,
   render: () => (
     <div className="gi-flex gi-flex-col gi-gap-6">
       {_.map(AlignItems, (alignment) => (
@@ -91,7 +82,7 @@ export const Alignments: Story = {
 };
 
 export const Justifications: Story = {
-  ...stackJustifications,
+  ...stories.Justifications,
   render: () => (
     <div className="gi-flex gi-flex-col gi-gap-6">
       {_.map(Justify, (justification) => (
@@ -109,7 +100,7 @@ export const Justifications: Story = {
 };
 
 export const GapScale: Story = {
-  ...stackGapScale,
+  ...stories.GapScale,
   render: () => (
     <div className="gi-flex gi-flex-col gi-gap-6">
       {_.map([0, 1, 2, 4, 6, 8] as SpacingScale[], (gap) => (
@@ -127,7 +118,7 @@ export const GapScale: Story = {
 };
 
 export const Responsive: Story = {
-  ...stackResponsive,
+  ...stories.Responsive,
   render: (props) => (
     <Stack {...props}>
       <div className={itemClasses}>Item 1</div>
@@ -138,7 +129,7 @@ export const Responsive: Story = {
 };
 
 export const Wrapped: Story = {
-  ...stackWrapped,
+  ...stories.Wrapped,
   render: () => (
     <Stack dataTestId="stack-wrap-test" direction="row" gap={2} wrap>
       {_.map(_.range(1, 13), (index) => (

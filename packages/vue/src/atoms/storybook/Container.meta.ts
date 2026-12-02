@@ -9,8 +9,8 @@ import { within } from 'storybook/test';
 import type { Props } from '../Container.vue';
 import { MaxWidth } from '../constants';
 import { checker, enumType } from './utilities';
-import { boxMeta } from './Box.meta';
-export const containerMeta = {
+import { meta as box } from './Box.meta';
+export const meta = {
   title: 'Layout/Container',
   args: {
     children: 'Paragraph',
@@ -20,7 +20,7 @@ export const containerMeta = {
     dataTestId: 'container',
   },
   argTypes: {
-    ...boxMeta.argTypes,
+    ...box.argTypes,
     inset: {
       control: 'boolean',
       description: 'When `true`, applies default vertical inset padding (responsive `py` scale). Default is `false`.',
@@ -63,7 +63,6 @@ export const containerMeta = {
 };
 export const Default = {
   args: {
-    ...containerMeta.args,
     role: 'region' as const,
     ariaLabel: 'Main content',
     id: 'container-id',

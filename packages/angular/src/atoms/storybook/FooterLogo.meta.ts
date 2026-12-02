@@ -8,7 +8,6 @@ import { within } from 'storybook/test';
 import type { Props } from '../footer/FooterLogo';
 import { checker } from './utilities';
 import argTypes from './argTypes';
-import { boxMeta } from './Box.meta';
 import type { Meta, Story } from './types';
 const FOOTER_LOGO_TESTID = 'footer-logo';
 export const meta = {
@@ -19,7 +18,7 @@ export const meta = {
   },
   argTypes: {
     id: argTypes.id,
-    dataTestId: boxMeta.argTypes.dataTestId,
+    dataTestId: argTypes.dataTestId,
   },
   parameters: {
     docs: {
