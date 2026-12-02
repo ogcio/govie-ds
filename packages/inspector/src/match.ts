@@ -1,4 +1,4 @@
-import { CATALOGUE, SKIPPED_TAGS, describeTag } from './catalogue';
+import { CATALOGUE, SKIPPED_TAGS, describe } from './catalogue';
 import type { CatalogueEntry, ComponentDescription } from './catalogue';
 import { measure } from './utils';
 
@@ -26,11 +26,11 @@ export function componentAncestors(element: Element): Element[] {
   return ancestors;
 }
 
-/** The catalogue entry the element matches, or a name derived from its tag. */
+/** The catalogue entry the element matches, or a name derived from its selector. */
 export function describeComponent(element: Element): ComponentDescription {
   const match = matchCatalogue(element);
   if (!match) {
-    return describeTag(element.localName);
+    return describe(getSelector(element) ?? element.localName);
   }
   const [key, entry] = match;
   // Shown as the library declares it, in its original case.
@@ -38,14 +38,14 @@ export function describeComponent(element: Element): ComponentDescription {
   return { name: entry.name, selector, description: entry.description, docsUrl: entry.docsUrl };
 }
 
-/** A catalogued component, or any other `gi-*` element such as an icon or a logo. */
+/** A catalogued component, or an uncatalogued one such as an icon or a logo. */
 function isComponent(element: Element): boolean {
   if (SKIPPED_TAGS.has(element.localName)) {
     return false;
   }
   const match = matchCatalogue(element);
   if (!match) {
-    return element.localName.startsWith('gi-');
+    return !!getSelector(element);
   }
   const [, { kind, selectors }] = match;
   return kind !== 'layout' || !element.parentElement?.closest(selectors.join(', '));
@@ -63,4 +63,16 @@ function matchCatalogue(element: Element): Match | null {
 function parentOf(element: Element): Element | null {
   const root = element.getRootNode();
   return element.parentElement ?? (root instanceof ShadowRoot ? root.host : null);
+}
+
+/**
+ * The selector of a component missing from the catalogue: any other `gi-*` tag, or the `data-gi-*` attribute
+ * of an icon or a logo. Other `data-gi-*` attributes are left out: the showcase build marks the app's own components too.
+ */
+function getSelector(element: Element): string | undefined {
+  if (element.localName.startsWith('gi-')) {
+    return element.localName;
+  }
+  const marker = element.getAttributeNames().find((name) => /^data-gi-(?:logo-.+|.+-icon)$/.test(name));
+  return marker && `[${marker}]`;
 }
