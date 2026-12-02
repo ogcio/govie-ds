@@ -1,7 +1,7 @@
 export type CatalogueEntry = {
   name: string;
   description: string;
-  /** Selectors exactly as the library declares them: a tag (`gi-header`) or an attribute with or without one (`a[giLink]`, `[giGrid]`). */
+  /** Selectors the inspector recognises the component by: `gi-header` or `a[giLink]` in Angular, `[data-gi-header]` in Vue and React. */
   selectors: string[];
   /** Where "Documentation" leads, such as the framework's Storybook or the Design System website. */
   docsUrl?: string;
@@ -11,7 +11,7 @@ export type CatalogueEntry = {
 
 export type ComponentDescription = {
   name: string;
-  /** How the component is written in a template: `gi-header` or `a[giLink]`. */
+  /** The selector the component was recognised by: `gi-header`, `a[giLink]` or `[data-gi-header]`. */
   selector: string;
   description?: string;
   docsUrl?: string;
@@ -22,21 +22,22 @@ export function toDocs(slug: string): string {
   return `https://ds.services.gov.ie/components/library/${slug}/design/`;
 }
 
-/** Icons, logos and other `gi-*` tags missing from the catalogue, named after the tag itself. */
-export function describeTag(tag: string): ComponentDescription {
+/** Icons, logos and other components missing from the catalogue, named after their selector: `gi-arrow-right-icon` or `[data-gi-arrow-right-icon]`. */
+export function describe(selector: string): ComponentDescription {
+  const tag = selector.replace(/^\[data-(.+)\]$/, '$1');
   if (tag.startsWith('gi-logo-')) {
-    return { name: 'Logo', selector: tag, description: 'An official Government of Ireland logo.' };
+    return { name: 'Logo', selector, description: 'An official Government of Ireland logo.' };
   }
   const name = sentenceCase(tag.replace(/^gi-/, ''));
   if (tag.endsWith('-icon')) {
     return {
       name,
-      selector: tag,
+      selector,
       description: 'An icon from the Design System icon set.',
       docsUrl: toDocs('icon'),
     };
   }
-  return { name, selector: tag };
+  return { name, selector };
 }
 
 /** `arrow-right-icon` → `Arrow right icon`. */

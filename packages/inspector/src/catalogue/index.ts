@@ -4,7 +4,7 @@ import type { CatalogueEntry } from './utils';
 import { VUE_COMPONENTS, VUE_SKIPPED_TAGS } from './vue';
 
 export type { CatalogueEntry, ComponentDescription } from './utils';
-export { describeTag } from './utils';
+export { describe } from './utils';
 
 /**
  * Every framework's components keyed by selector in lower case, as the browser reports tags and attributes,
