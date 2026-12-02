@@ -78,7 +78,7 @@ export const Expandable = {
     docs: {
       description: {
         story:
-          'Expandable groups. Each group is controlled: the parent owns `open` and flips it when the header is activated. One group starts open and another starts closed; toggling a header reveals or hides its nested items.',
+          'One SideNavGroup starts open and the other closed. Toggling a header reveals or hides its nested items.',
       },
     },
   },

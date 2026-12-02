@@ -33,7 +33,7 @@ export const meta = {
   argTypes: {
     open: {
       control: 'boolean',
-      description: 'Whether nested items are visible. The group is fully controlled — the parent owns this state.',
+      description: 'Shows the nested items when true.',
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
     },
     disabled: {
@@ -70,7 +70,7 @@ export const meta = {
     docs: {
       description: {
         component:
-          'Expandable section of a SideNav. Its header button, marked with a chevron, shows and hides the button and link items nested inside it. Open state is fully controlled: the group never toggles itself, it reports header activation and the parent updates `open`.',
+          'Expandable section of a SideNav. Its header button, marked with a chevron, shows and hides the button and link items nested inside it.',
       },
     },
   },

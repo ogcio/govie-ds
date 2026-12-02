@@ -22,7 +22,7 @@ export const meta = {
         'Shows the item as selected, with an accent bar on the left and a selected background. This is visual only: assistive technologies are not told the item is current. To mark the page the user is on, set `ariaCurrent` to `"page"` instead, which applies the same style and announces the item as the current page.',
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
     },
-    disabled: buttonMeta.argTypes.disabled,
+    disabled: { ...buttonMeta.argTypes.disabled, control: 'boolean' },
     id: argTypes.id,
     ariaLabel: {
       control: 'text',

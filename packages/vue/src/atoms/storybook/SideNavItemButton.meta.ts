@@ -34,7 +34,10 @@ export const meta = {
         },
       },
     },
-    disabled: buttonMeta.argTypes.disabled,
+    disabled: {
+      ...buttonMeta.argTypes.disabled,
+      control: 'boolean',
+    },
     id: argTypes.id,
     ariaLabel: {
       control: 'text',
