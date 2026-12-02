@@ -32,7 +32,7 @@ RUN corepack enable pnpm && \
       --filter "@ogcio/examples-vue^..." \
       run build && \
     pnpm --filter @ogcio/examples-angular run build:showcase --base-href /examples/angular/ && \
-    pnpm --filter @ogcio/examples-vue run build --base /examples/vue/ && \
+    pnpm --filter @ogcio/examples-vue run build:showcase --base /examples/vue/ && \
     pnpm --filter @ogcio/design-system-html \
       --filter @ogcio/design-system-react \
       --filter @ogcio/design-system-angular \
