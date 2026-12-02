@@ -95,6 +95,29 @@ export const Default: Story = {
   }),
 };
 
+export const Selected: Story = {
+  ...stories.Selected,
+  tags: ['skip-playwright'],
+  parameters: { ...stories.Selected.parameters, controls: { disable: true } },
+  render: (props) => ({
+    props,
+    moduleMetadata: { imports: [GiSideNav, GiSideNavItemLink] },
+    template: `
+      <gi-side-nav class="gi-max-w-xs" ariaLabel="Side navigation">
+        <gi-side-nav-item-link
+          [href]="href"
+          [id]="id"
+          [selected]="selected"
+          [ariaCurrent]="ariaCurrent"
+          [dataTestId]="dataTestId"
+        >
+          Homepage
+        </gi-side-nav-item-link>
+      </gi-side-nav>
+    `,
+  }),
+};
+
 export const Directive: Story = {
   tags: ['skip-playwright'],
   parameters: {

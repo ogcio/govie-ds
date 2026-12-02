@@ -58,6 +58,17 @@ export const Default: Story = {
   ),
 };
 
+export const Selected: Story = {
+  ...stories.Selected,
+  tags: ['skip-playwright'],
+  parameters: { ...stories.Selected.parameters, controls: { disable: true } },
+  render: (props) => (
+    <SideNav className="gi-max-w-xs" ariaLabel="Side navigation">
+      <SideNavItemLink {...props}>Homepage</SideNavItemLink>
+    </SideNav>
+  ),
+};
+
 // Example custom component for AsChild story
 const CustomLink = (props: React.ComponentProps<'a'> & { 'custom-var'?: string }) => <a {...props}></a>;
 
