@@ -1,51 +1,58 @@
-import type { StoryObj } from '@storybook/vue3-vite';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import { onMounted, ref } from 'vue';
 import { RouterLink, useRouter } from 'vue-router';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import * as stories from '../atoms/storybook/SideNav.meta';
-import {
-  Box,
-  H2,
-  IconButton,
-  Text,
-  SideNav,
-  SideNavGroup,
-  SideNavHeading,
-  SideNavItem,
-  SideNavItemLink,
-} from '../index';
+import argTypes from '../atoms/storybook/argTypes';
+import { Box, H2, IconButton, SideNav, SideNavGroup, SideNavHeading, SideNavItem, SideNavItemLink } from '../index';
 import { MailIcon, MoreVerticalIcon } from '../icons';
+import { withPreventNavigation } from './utils';
 
-const meta = {
+const meta: Meta = {
   ...stories.meta,
-  title: 'Navigation/SideNav',
-  tags: ['!dev', '!autodocs'], // exclude story until Storybook examples complete
+  title: 'Navigation/SideNav/SideNav',
   component: SideNav,
+  decorators: [withPreventNavigation],
   argTypes: {
     ...stories.meta.argTypes,
+    // Native attributes on the `<nav>`, covered by the "HTML attributes" row.
+    id: { table: { disable: true } },
+    ariaLabel: { table: { disable: true } },
+    ariaLabelledBy: { table: { disable: true } },
+    dataTestId: { table: { disable: true } },
     class: {
-      control: false,
-      description: 'Additional CSS classes, merged with the classes of the `<nav>` element.',
+      ...argTypes.class,
       table: { type: { summary: 'string | object | array' } },
     },
     style: {
-      control: false,
-      description: 'Inline CSS styles applied to the `<nav>` element.',
+      ...argTypes.style,
       table: { type: { summary: 'string | object | array' } },
+    },
+    htmlAttributes: {
+      name: 'HTML attributes',
+      control: false,
+      description:
+        'Any other attribute, such as `aria-label`, `id` or `data-testid`, is passed to the `<nav>` element.',
+      table: { type: { summary: 'HTMLAttributes' } },
+    },
+  },
+  parameters: {
+    ...stories.meta.parameters,
+    docs: {
+      ...stories.meta.parameters.docs,
+      description: {
+        component: `${stories.meta.parameters.docs.description.component}\n\nThe navigation takes \`SideNavHeading\`, \`SideNavGroup\`, \`SideNavItem\` and \`SideNavItemLink\` as content. Link items work with Vue Router through \`RouterLink custom\` (see [With Router](#with-router)).`,
+      },
     },
   },
 };
 
 export default meta;
-type Story = StoryObj<typeof SideNav>;
-
-/**
- * This is a DRAFT Storybook for the SideNav component. The stories mirror the React set but are not yet validated for this framework.
- */
+type Story = StoryObj;
 
 export const Default: Story = {
   ...stories.Default,
-  render: (args) => ({
+  render: () => ({
     components: {
       Box,
       IconButton,
@@ -60,13 +67,10 @@ export const Default: Story = {
     setup() {
       const current = ref('overview');
       const inboxOpen = ref(true);
-      const selectItem = (value: string) => {
-        current.value = value;
-      };
-      return { args, current, inboxOpen, selectItem };
+      return { current, inboxOpen };
     },
     template: `
-      <SideNav v-bind="args" class="gi-max-w-xs">
+      <SideNav aria-label="Side navigation" data-testid="basic-nav" class="gi-max-w-xs">
         <SideNavHeading>Messages</SideNavHeading>
         <SideNavGroup v-model:open="inboxOpen">
           <template #label>
@@ -75,60 +79,47 @@ export const Default: Story = {
               Inbox
             </Box>
           </template>
-          <template #actions>
-            <strong class="gi-tag gi-tag-counter gi-tag-size-default">3</strong>
-          </template>
           <SideNavItem
-            :selected="current === 'primary'"
-            :ariaCurrent="current === 'primary' ? 'page' : undefined"
-            @click="selectItem('primary')"
+            :aria-current="current === 'primary' ? 'page' : undefined"
+            @click="current = 'primary'"
           >
             Primary
           </SideNavItem>
           <SideNavItem
-            :selected="current === 'social'"
-            :ariaCurrent="current === 'social' ? 'page' : undefined"
-            @click="selectItem('social')"
+            :aria-current="current === 'social' ? 'page' : undefined"
+            @click="current = 'social'"
           >
             Social
           </SideNavItem>
-          <SideNavItem
-            :disabled="true"
-          >
-            Promotions
-          </SideNavItem>
+          <SideNavItem disabled>Promotions</SideNavItem>
         </SideNavGroup>
         <SideNavHeading>Utilities</SideNavHeading>
         <SideNavItem
-          :selected="current === 'overview'"
-          :ariaCurrent="current === 'overview' ? 'page' : undefined"
-          @click="selectItem('overview')"
+          :aria-current="current === 'overview' ? 'page' : undefined"
+          @click="current = 'overview'"
         >
           Overview
         </SideNavItem>
         <SideNavItemLink
-          :selected="current === 'link'"
-          :ariaCurrent="current === 'link' ? 'page' : undefined"
-          @click="selectItem('link')"
           href="#"
+          :aria-current="current === 'homepage' ? 'page' : undefined"
+          @click="current = 'homepage'"
         >
           Homepage
         </SideNavItemLink>
         <SideNavItem
-          :selected="current === 'reports'"
-          :ariaCurrent="current === 'reports' ? 'page' : undefined"
-          @click="selectItem('reports')"
+          :aria-current="current === 'reports' ? 'page' : undefined"
+          @click="current = 'reports'"
         >
           Reports
         </SideNavItem>
         <SideNavItem
-          :selected="current === 'settings'"
-          :ariaCurrent="current === 'settings' ? 'page' : undefined"
-          @click="selectItem('settings')"
+          :aria-current="current === 'settings' ? 'page' : undefined"
+          @click="current = 'settings'"
         >
           Settings
           <template #actions>
-            <IconButton variant="flat" appearance="dark" size="sm" ariaLabel="Settings action">
+            <IconButton variant="flat" appearance="dark" size="sm" aria-label="Settings action">
               <MoreVerticalIcon />
             </IconButton>
           </template>
@@ -140,80 +131,74 @@ export const Default: Story = {
 
 export const WithActions: Story = {
   ...stories.WithActions,
-  render: (args) => ({
+  tags: ['skip-playwright'],
+  render: () => ({
     components: {
-      Box,
       IconButton,
       MoreVerticalIcon,
       SideNav,
       SideNavGroup,
       SideNavItem,
       SideNavItemLink,
-      Text,
     },
     setup() {
       const current = ref('');
       const inboxOpen = ref(true);
-      const selectItem = (value: string) => {
-        current.value = value;
-      };
-      return { args, current, inboxOpen, selectItem };
+      return { current, inboxOpen };
     },
     template: `
-      <SideNav v-bind="args" class="gi-max-w-xs">
+      <SideNav aria-label="Side navigation" data-testid="sidenav-with-actions" class="gi-max-w-xs">
         <SideNavGroup v-model:open="inboxOpen">
-          <template #label>
-            <Box class="gi-flex gi-justify-between gi-items-center">
-              <Text>Inbox</Text>
-              <strong class="gi-tag gi-tag-counter gi-tag-size-default">3</strong>
-            </Box>
-          </template>
+          <template #label>Inbox</template>
           <template #actions>
             <IconButton
               variant="flat"
               appearance="dark"
               size="sm"
-              ariaLabel="Inbox action"
+              aria-label="Inbox action"
             >
               <MoreVerticalIcon />
             </IconButton>
           </template>
-          <SideNavItem>Primary</SideNavItem>
+          <SideNavItem
+            :aria-current="current === 'primary' ? 'page' : undefined"
+            @click="current = 'primary'"
+          >
+            Primary
+          </SideNavItem>
         </SideNavGroup>
         <SideNavItem
-          :selected="current === 'overview'"
-          :ariaCurrent="current === 'overview' ? 'page' : undefined"
-          @click="selectItem('overview')"
+          :aria-current="current === 'overview' ? 'page' : undefined"
+          @click="current = 'overview'"
         >
+          Overview
           <template #actions>
             <IconButton
               variant="flat"
               appearance="dark"
               size="sm"
-              ariaLabel="Overview action"
+              aria-label="Overview action"
             >
               <MoreVerticalIcon />
             </IconButton>
           </template>
-          Overview
         </SideNavItem>
         <SideNavItemLink
-          :selected="current === 'homepage'"
-          :ariaCurrent="current === 'homepage' ? 'page' : undefined"
-          @click="selectItem('homepage')"
           href="#"
+          :aria-current="current === 'homepage' ? 'page' : undefined"
+          @click="current = 'homepage'"
         >
+          Homepage
           <template #actions>
             <IconButton
               variant="flat"
               appearance="dark"
               size="sm"
-              ariaLabel="Homepage action"
+              aria-label="Homepage action"
             >
               <MoreVerticalIcon />
             </IconButton>
           </template>
-          Homepage
         </SideNavItemLink>
       </SideNav>
     `,
@@ -221,6 +206,7 @@ export const WithActions: Story = {
 };
 
 export const WithRouter: Story = {
+  tags: ['skip-playwright'],
   args: {
     dataTestId: 'sidenav-with-router',
     ariaLabel: undefined,
@@ -231,20 +217,19 @@ export const WithRouter: Story = {
     docs: {
       description: {
         story:
-          '`SideNavItemLink` works with Vue Router through `RouterLink custom`: the slot hands `href`, `navigate` and the active state to the design system item. The recommended way to mark the active page is to bind `aria-current` to `isExactActive ? \'page\' : undefined`. This sets `aria-current="page"` on the active link, which applies the selected style and tells assistive technologies which page the user is on.\n\nAlternatively, you can bind the boolean `selected` prop to `isExactActive`. This only applies the selected style and does not set `aria-current`, so prefer `aria-current` where possible.',
+          'A full navigation of router links, labelled by the visible heading above it. The link for the current route is marked as the current page.',
       },
     },
   },
-  render: (args) => ({
+  render: () => ({
     components: { H2, RouterLink, SideNav, SideNavItemLink },
     setup() {
       const router = useRouter();
       onMounted(() => router.replace('/inbox'));
-      return { args };
     },
     template: `
       <H2 id="sidenav-with-router-label" size="sm">Service navigation</H2>
-      <SideNav v-bind="args" class="gi-max-w-xs">
+      <SideNav aria-labelledby="sidenav-with-router-label" data-testid="sidenav-with-router" class="gi-max-w-xs">
         <RouterLink to="/inbox" custom v-slot="{ href, navigate, isExactActive }">
           <SideNavItemLink :href="href" :aria-current="isExactActive ? 'page' : undefined" @click="navigate">Inbox</SideNavItemLink>
         </RouterLink>
@@ -302,7 +287,8 @@ export const TestWithRouter: Story = {
 
 export const Expandable: Story = {
   ...stories.Expandable,
-  render: (args) => ({
+  tags: ['skip-playwright'],
+  render: () => ({
     components: {
       SideNav,
       SideNavGroup,
@@ -311,10 +297,10 @@ export const Expandable: Story = {
     setup() {
       const inboxOpen = ref(true);
       const projectsOpen = ref(false);
-      return { args, inboxOpen, projectsOpen };
+      return { inboxOpen, projectsOpen };
     },
     template: `
-      <SideNav v-bind="args" class="gi-max-w-xs">
+      <SideNav aria-label="Side navigation" data-testid="expandable-nav" class="gi-max-w-xs">
         <SideNavGroup v-model:open="inboxOpen">
           <template #label>Inbox</template>
           <SideNavItem>Primary</SideNavItem>
@@ -332,7 +318,18 @@ export const Expandable: Story = {
 
 export const WithHeadings: Story = {
   ...stories.WithHeadings,
-  render: (args) => ({
+  parameters: {
+    ...stories.WithHeadings.parameters,
+    docs: {
+      description: {
+        // Vue templates write these as the kebab-case attributes.
+        story: stories.WithHeadings.parameters.docs.description.story
+          .replace('`ariaLabelledBy`', '`aria-labelledby`')
+          .replace('`ariaLabel`', '`aria-label`'),
+      },
+    },
+  },
+  render: () => ({
     components: {
       H2,
       SideNav,
@@ -341,53 +338,103 @@ export const WithHeadings: Story = {
     },
     setup() {
       const current = ref('overview');
-      const selectItem = (value: string) => {
-        current.value = value;
-      };
-      return { args, current, selectItem };
+      return { current };
     },
     template: `
       <H2 id="sidenav-with-headings-label" size="sm">Service navigation</H2>
-      <SideNav v-bind="args" class="gi-max-w-xs">
+      <SideNav aria-labelledby="sidenav-with-headings-label" data-testid="sidenav-with-headings" class="gi-max-w-xs">
         <SideNavHeading>Messages</SideNavHeading>
         <SideNavItem
-          :selected="current === 'inbox'"
-          :ariaCurrent="current === 'inbox' ? 'page' : undefined"
-          @click="selectItem('inbox')"
+          :aria-current="current === 'inbox' ? 'page' : undefined"
+          @click="current = 'inbox'"
         >
           Inbox
         </SideNavItem>
         <SideNavItem
-          :selected="current === 'sent'"
-          :ariaCurrent="current === 'sent' ? 'page' : undefined"
-          @click="selectItem('sent')"
+          :aria-current="current === 'sent' ? 'page' : undefined"
+          @click="current = 'sent'"
         >
           Sent
         </SideNavItem>
         <SideNavHeading>Workspace</SideNavHeading>
         <SideNavItem
-          :selected="current === 'overview'"
-          :ariaCurrent="current === 'overview' ? 'page' : undefined"
-          @click="selectItem('overview')"
+          :aria-current="current === 'overview' ? 'page' : undefined"
+          @click="current = 'overview'"
         >
           Overview
         </SideNavItem>
         <SideNavItem
-          :selected="current === 'reports'"
-          :ariaCurrent="current === 'reports' ? 'page' : undefined"
-          @click="selectItem('reports')"
+          :aria-current="current === 'reports' ? 'page' : undefined"
+          @click="current = 'reports'"
         >
           Reports
         </SideNavItem>
         <SideNavHeading>Account</SideNavHeading>
         <SideNavItem
-          :selected="current === 'settings'"
-          :ariaCurrent="current === 'settings' ? 'page' : undefined"
-          @click="selectItem('settings')"
+          :aria-current="current === 'settings' ? 'page' : undefined"
+          @click="current = 'settings'"
         >
           Settings
         </SideNavItem>
       </SideNav>
     `,
   }),
+};
+
+/**
+ * The Vue wrappers set `inheritAttrs: false` and forward attributes to the interactive element, not its list item.
+ * This checks where `class` and other attributes land on each member of the family.
+ */
+export const TestAttributeFallthrough: Story = {
+  tags: ['!autodocs', '!dev', 'skip-playwright'],
+  render: () => ({
+    components: { SideNav, SideNavGroup, SideNavHeading, SideNavItem, SideNavItemLink },
+    setup: () => ({ open: ref(true) }),
+    template: `
+      <SideNav aria-label="Side navigation" class="consumer-nav" data-testid="nav">
+        <SideNavHeading class="consumer-heading" data-testid="heading">Messages</SideNavHeading>
+        <SideNavGroup v-model:open="open" class="consumer-group" data-testid="group" data-extra="group">
+          <template #label>Inbox</template>
+          <SideNavItem class="consumer-item" data-testid="item" data-extra="item">
+            Primary
+          </SideNavItem>
+        </SideNavGroup>
+        <SideNavItemLink href="#" class="consumer-link" data-testid="link" data-extra="link">
+          Homepage
+        </SideNavItemLink>
+      </SideNav>
+    `,
+  }),
+  play: async ({ canvasElement, step }) => {
+    const canvas = within(canvasElement);
+
+    await step('the class merges onto the nav', async () => {
+      const nav = canvas.getByTestId('nav');
+      expect(nav.tagName).toBe('NAV');
+      expect(nav).toHaveClass('consumer-nav');
+    });
+
+    await step('the heading class lands on the heading, not its list item', async () => {
+      const heading = canvas.getByTestId('heading');
+      expect(heading.tagName).toBe('H5');
+      expect(heading).toHaveClass('consumer-heading');
+      expect(heading.closest('li')).not.toHaveClass('consumer-heading');
+    });
+
+    for (const [testId, tag, className] of [
+      ['group', 'BUTTON', 'consumer-group'],
+      ['item', 'BUTTON', 'consumer-item'],
+      ['link', 'A', 'consumer-link'],
+    ] as const) {
+      await step(`${testId} attributes land on the ${tag.toLowerCase()}, not its list item`, async () => {
+        const element = canvas.getByTestId(testId);
+        const listItem = element.closest('li') as HTMLElement;
+        expect(element.tagName).toBe(tag);
+        expect(element).toHaveClass(className);
+        expect(element).toHaveAttribute('data-extra', testId);
+        expect(listItem).not.toHaveClass(className);
+        expect(listItem).not.toHaveAttribute('data-extra');
+      });
+    }
+  },
 };
