@@ -2,20 +2,14 @@ import { CommonModule } from '@angular/common';
 import type { StoryObj } from '@storybook/angular-vite';
 import { GiContainer, GiContainerDirective } from '@/Container';
 import { MaxWidth } from '@/atoms/constants';
-import {
-  containerMeta,
-  Default as defaultStory,
-  WithInset as withInset,
-  GuttersOnAndOff as guttersOnAndOff,
-  AllMaxWidths as allMaxWidths,
-} from '@/atoms/storybook/Container.meta';
+import * as stories from '@/atoms/storybook/Container.meta';
 import argTypes from '@/atoms/storybook/argTypes';
 
 const meta = {
-  ...containerMeta,
+  ...stories.meta,
   title: 'Layout/Container',
   argTypes: {
-    ...containerMeta.argTypes,
+    ...stories.meta.argTypes,
     class: argTypes.class,
     style: {
       control: false,
@@ -52,18 +46,18 @@ const renderWithProjectedText = (props: Record<string, unknown>) => ({
 });
 
 export const Default: StoryObj = {
-  ...defaultStory,
+  ...stories.Default,
   render: (props) => renderWithProjectedText(props as Record<string, unknown>),
 };
 
 export const WithInset: StoryObj = {
-  ...withInset,
+  ...stories.WithInset,
   tags: ['skip-playwright'],
   render: (props) => renderWithProjectedText(props as Record<string, unknown>),
 };
 
 export const GuttersOnAndOff: StoryObj = {
-  ...guttersOnAndOff,
+  ...stories.GuttersOnAndOff,
   tags: ['skip-playwright'],
   render: (props) => ({
     props,
@@ -91,7 +85,7 @@ export const GuttersOnAndOff: StoryObj = {
 };
 
 export const AllMaxWidths: StoryObj = {
-  ...allMaxWidths,
+  ...stories.AllMaxWidths,
   tags: ['skip-playwright'],
   render: () => ({
     props: {

@@ -7,7 +7,6 @@
 import type { StoryContext, Renderer } from 'storybook/internal/types';
 import { within } from 'storybook/test';
 import type { Props } from '../sidenav/SideNavItemButton';
-import { boxMeta } from './Box.meta';
 import { checker } from './utilities';
 import { meta as buttonMeta } from './Button.meta';
 import type { Meta, Story } from './types';
@@ -80,7 +79,7 @@ export const meta = {
         },
       },
     },
-    dataTestId: boxMeta.argTypes.dataTestId,
+    dataTestId: argTypes.dataTestId,
   },
   parameters: {
     docs: {

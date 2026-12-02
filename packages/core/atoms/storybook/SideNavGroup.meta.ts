@@ -2,7 +2,6 @@ import type { ArgTypes, StoryContext, Renderer } from 'storybook/internal/types'
 import { within, expect, userEvent } from 'storybook/test';
 import type { Props as ItemButtonProps } from '../sidenav/SideNavItemButton.lite';
 import argTypes from './argTypes';
-import { boxMeta } from './Box.meta';
 import { checker } from './utilities';
 
 /**
@@ -64,7 +63,7 @@ export const meta = {
       description: 'Overrides the default tab order. Automatically set to `-1` when `ariaHidden` is true.',
       table: { type: { summary: 'number' } },
     },
-    dataTestId: boxMeta.argTypes.dataTestId,
+    dataTestId: argTypes.dataTestId,
   } satisfies ArgTypes<SideNavGroupArgs>,
   parameters: {
     docs: {

@@ -1,7 +1,6 @@
 import type { StoryContext, Renderer } from 'storybook/internal/types';
 import { within } from 'storybook/test';
 import argTypes from './argTypes';
-import { boxMeta } from './Box.meta';
 import { checker } from './utilities';
 
 export const meta = {
@@ -19,7 +18,7 @@ export const meta = {
       description: 'Accessible label for the navigation landmark. Maps to `aria-label`.',
       table: { type: { summary: 'string' } },
     },
-    dataTestId: boxMeta.argTypes.dataTestId,
+    dataTestId: argTypes.dataTestId,
   },
   parameters: {
     docs: {

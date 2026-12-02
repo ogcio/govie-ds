@@ -7,36 +7,17 @@
 import type { ArgTypes, StoryContext, Renderer } from 'storybook/internal/types';
 import { expect, within } from 'storybook/test';
 import type { Props } from '../Box';
+import argTypes from './argTypes';
 import { checker } from './utilities';
-export const boxMeta = {
+export const meta = {
   title: 'Layout/Box',
   args: {
     children: 'Box content',
     id: 'box-example',
   },
   argTypes: {
-    id: {
-      control: {
-        disable: true,
-      },
-      description: 'Optional id for linking/targeting and aria references.',
-      table: {
-        type: {
-          summary: 'string',
-        },
-      },
-    },
-    dataTestId: {
-      control: {
-        disable: true,
-      },
-      description: 'Test id for targeting the element in automated tests.',
-      table: {
-        type: {
-          summary: 'string',
-        },
-      },
-    },
+    id: argTypes.id,
+    dataTestId: argTypes.dataTestId,
     role: {
       control: {
         disable: true,
@@ -84,7 +65,6 @@ export const boxMeta = {
 };
 export const Default = {
   args: {
-    ...boxMeta.args,
     role: 'region' as const,
     ariaLabel: 'Example region',
     dataTestId: 'box-default',

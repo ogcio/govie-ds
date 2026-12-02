@@ -1,23 +1,14 @@
 import type { StoryObj } from '@storybook/angular-vite';
 import { expect, within } from 'storybook/test';
 import { GiStack, GiStackDirective } from '@/Stack';
-import {
-  stackMeta,
-  Default as stackDefault,
-  Directions as stackDirections,
-  Alignments as stackAlignments,
-  Justifications as stackJustifications,
-  GapScale as stackGapScale,
-  Responsive as stackResponsive,
-  Wrapped as stackWrapped,
-} from '../atoms/storybook/Stack.meta';
+import * as stories from '../atoms/storybook/Stack.meta';
 import argTypes from '@/atoms/storybook/argTypes';
 
 const meta = {
-  ...stackMeta,
+  ...stories.meta,
   title: 'Layout/Stack',
   argTypes: {
-    ...stackMeta.argTypes,
+    ...stories.meta.argTypes,
     class: argTypes.class,
     style: {
       control: false,
@@ -33,7 +24,7 @@ const itemClasses =
   'gi-bg-gray-300 gi-p-2 gi-h-[50px] gi-w-[100px] gi-flex gi-items-center gi-justify-center gi-font-primary';
 
 export const Default: StoryObj = {
-  ...stackDefault,
+  ...stories.Default,
   tags: ['skip-playwright'],
   render: (props) => ({
     props,
@@ -49,7 +40,7 @@ export const Default: StoryObj = {
 };
 
 export const Directions: StoryObj = {
-  ...stackDirections,
+  ...stories.Directions,
   render: () => ({
     moduleMetadata: { imports: [GiStack] },
     template: `
@@ -76,7 +67,7 @@ export const Directions: StoryObj = {
 };
 
 export const Alignments: StoryObj = {
-  ...stackAlignments,
+  ...stories.Alignments,
   tags: ['skip-playwright'],
   render: () => ({
     moduleMetadata: { imports: [GiStack] },
@@ -126,7 +117,7 @@ export const Alignments: StoryObj = {
     `,
   }),
   play: async (context) => {
-    await stackAlignments.play(context);
+    await stories.Alignments.play(context);
 
     await context.step('align does not centre the text inside', async () => {
       const stack = within(context.canvasElement).getByTestId('stack-align-center');
@@ -136,7 +127,7 @@ export const Alignments: StoryObj = {
 };
 
 export const Justifications: StoryObj = {
-  ...stackJustifications,
+  ...stories.Justifications,
   tags: ['skip-playwright'],
   render: () => ({
     moduleMetadata: { imports: [GiStack] },
@@ -196,7 +187,7 @@ export const Justifications: StoryObj = {
 };
 
 export const GapScale: StoryObj = {
-  ...stackGapScale,
+  ...stories.GapScale,
   tags: ['skip-playwright'],
   render: () => ({
     moduleMetadata: { imports: [GiStack] },
@@ -256,7 +247,7 @@ export const GapScale: StoryObj = {
 };
 
 export const Responsive: StoryObj = {
-  ...stackResponsive,
+  ...stories.Responsive,
   render: (props) => ({
     props,
     moduleMetadata: { imports: [GiStack] },
@@ -271,7 +262,7 @@ export const Responsive: StoryObj = {
 };
 
 export const Wrapped: StoryObj = {
-  ...stackWrapped,
+  ...stories.Wrapped,
   tags: ['skip-playwright'],
   render: () => ({
     moduleMetadata: { imports: [GiStack] },
