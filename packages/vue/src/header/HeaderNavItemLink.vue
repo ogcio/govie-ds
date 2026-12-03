@@ -4,6 +4,7 @@
       v-bind="coreAttrs"
       :href="href"
       :external="external"
+      :download="undefined"
       :on-click="(event: MouseEvent) => emit('click', event)"
       :on-key-down="(event: KeyboardEvent) => emit('keydown', event)"
       :on-key-up="(event: KeyboardEvent) => emit('keyup', event)"
@@ -23,7 +24,7 @@ import { useCoreAttrs } from '../attrs';
 
 defineOptions({ inheritAttrs: false });
 
-export type Props = /* @vue-ignore */ AnchorHTMLAttributes & {
+export type Props = /* @vue-ignore */ Omit<AnchorHTMLAttributes, 'download'> & {
   href: CoreProps['href'];
   /** Opens the link in a new tab with `rel="noreferrer noopener"`. */
   external?: CoreProps['external'];
