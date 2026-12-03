@@ -3,6 +3,7 @@ import { setup, type Preview, type StoryContext } from '@storybook/vue3-vite';
 import { createMemoryHistory, createRouter } from 'vue-router';
 import '../fonts.css';
 import '../styles.css';
+import PageTemplate from './PageTemplate.mdx';
 
 const router = createRouter({
   history: createMemoryHistory(),
@@ -16,7 +17,10 @@ setup((app) => {
 const preview: Preview = {
   parameters: {
     a11y: { test: 'error' },
-    docs: { source: { transform: transformSource } },
+    docs: {
+      page: PageTemplate,
+      source: { transform: transformSource },
+    },
   },
 
   tags: ['autodocs'],
