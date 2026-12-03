@@ -2,6 +2,7 @@ import { Heading, Paragraph } from '@ogcio/design-system-react';
 import { Link } from '@ogcio/design-system-react/next';
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import type { ComponentDescription } from './catalogue';
+import { toTag } from './catalogue';
 import { placeCard } from './utils';
 
 type CardProps = {
@@ -45,7 +46,7 @@ export function Card({ rect, component, ancestors, pinned, keyboardPin }: CardPr
       <Heading as="h2" size="xs">
         {component.name}
       </Heading>
-      <code className="selector">{component.selector}</code>
+      <code className="selector">{toTag(component.selector)}</code>
       {component.description && <Paragraph size="sm">{component.description}</Paragraph>}
       {component.docsUrl && (
         <p className="docs">
