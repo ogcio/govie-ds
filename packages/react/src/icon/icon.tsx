@@ -1,7 +1,7 @@
 'use client';
 import type { ComponentPropsWithoutRef, MouseEventHandler } from 'react';
 import { forwardRef } from 'react';
-import _ from 'lodash';
+import keys from 'lodash/keys';
 import clsx from 'clsx';
 import AccessibilityIcon from '@/atoms/icons/Accessibility';
 import AddCircleIcon from '@/atoms/icons/AddCircle';
@@ -259,4 +259,4 @@ export default Icon;
 
 export type IconId = keyof typeof ICON_REGISTRY;
 
-export const Icons = _.keys(ICON_REGISTRY);
+export const Icons = keys(ICON_REGISTRY);

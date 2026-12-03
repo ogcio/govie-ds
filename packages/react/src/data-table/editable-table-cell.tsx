@@ -1,5 +1,5 @@
 'use client';
-import { debounce } from 'lodash';
+import debounce from 'lodash/debounce';
 import type { ChangeEvent, FC, ReactElement } from 'react';
 import { useEffect, useMemo, useState } from 'react';
 import { InputCheckboxTableCell } from '@/input-checkbox/input-checkbox.js';

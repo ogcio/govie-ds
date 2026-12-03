@@ -1,4 +1,4 @@
-import { take } from 'lodash';
+import take from 'lodash/take';
 import { Chip } from '@/chip/chip';
 import { Stack, type StackProps } from '@/stack/stack';
 import Text from '@/atoms/Text';
