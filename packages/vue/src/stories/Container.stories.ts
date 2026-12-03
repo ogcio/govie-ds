@@ -22,6 +22,18 @@ const meta: Meta = {
       description: 'Inline styles applied to the `<div>` element.',
       table: { type: { summary: 'string | object | array' } },
     },
+    attributes: {
+      name: 'Attributes',
+      control: false,
+      description: 'This component also supports all native `<div>` HTML attributes.',
+      table: { type: { summary: 'HTMLAttributes' } },
+    },
+    // Native attributes on the `<div>`, covered by the "Attributes" row.
+    id: { table: { disable: true } },
+    role: { table: { disable: true } },
+    ariaLabel: { table: { disable: true } },
+    ariaLabelledBy: { table: { disable: true } },
+    dataTestId: { table: { disable: true } },
   },
   parameters: {
     ...stories.meta.parameters,
