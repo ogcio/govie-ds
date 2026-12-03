@@ -10,8 +10,6 @@ const meta: Meta = {
   component: Container,
   argTypes: {
     ...stories.meta.argTypes,
-    // Rendered as the default slot.
-    children: { table: { disable: true } },
     class: {
       ...argTypes.class,
       description: 'Additional CSS classes applied to the `<div>` element.',
@@ -22,6 +20,20 @@ const meta: Meta = {
       description: 'Inline styles applied to the `<div>` element.',
       table: { type: { summary: 'string | object | array' } },
     },
+    attributes: {
+      name: 'Attributes',
+      control: false,
+      description: 'This component also supports all native `<div>` HTML attributes.',
+      table: { type: { summary: 'HTMLAttributes' } },
+    },
+    // Native attributes on the `<div>`, covered by the "Attributes" row.
+    id: { table: { disable: true } },
+    role: { table: { disable: true } },
+    ariaLabel: { table: { disable: true } },
+    ariaLabelledBy: { table: { disable: true } },
+    dataTestId: { table: { disable: true } },
+    // Rendered as the default slot.
+    children: { table: { disable: true } },
   },
 };
 

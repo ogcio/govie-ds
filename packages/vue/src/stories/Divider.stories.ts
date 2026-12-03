@@ -21,6 +21,15 @@ const meta: Meta = {
       description: 'Inline styles applied to the `<hr>` element.',
       table: { type: { summary: 'string | object | array' } },
     },
+    attributes: {
+      name: 'Attributes',
+      control: false,
+      description: 'This component also supports all native `<hr>` HTML attributes.',
+      table: { type: { summary: 'HTMLAttributes' } },
+    },
+    // Native attributes on the `<hr>`, covered by the "Attributes" row.
+    id: { table: { disable: true } },
+    dataTestId: { table: { disable: true } },
   },
 };
 
