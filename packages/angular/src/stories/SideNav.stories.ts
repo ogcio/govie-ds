@@ -231,13 +231,6 @@ export const WithActions: Story = {
 export const Expandable: Story = {
   ...stories.Expandable,
   tags: ['skip-playwright'],
-  parameters: {
-    docs: {
-      description: {
-        story: 'One group starts open and the other closed. Activating a header shows or hides its items.',
-      },
-    },
-  },
   render: (props) => ({
     props: {
       ...props,
