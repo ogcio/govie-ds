@@ -4,7 +4,9 @@
   The file source is in `packages/core/atoms/Grid.styles.ts`
  */
 
-import _ from 'lodash';
+import clamp from 'lodash/clamp';
+import compact from 'lodash/compact';
+import isNil from 'lodash/isNil';
 import type { BreakpointKey, ResponsiveValue, SpacingScale } from './constants';
 import { resolveResponsive } from './utilities';
 export default function classes(options: {
@@ -14,8 +16,8 @@ export default function classes(options: {
   size?: ResponsiveValue<SpacingScale>;
   className?: string;
 }): string {
-  const isItem = !options.container || !_.isNil(options.size);
-  return _.compact([
+  const isItem = !options.container || !isNil(options.size);
+  return compact([
     options.container && 'gi-grid-container',
     options.container && getGridClasses(options.columns ?? DEFAULT_COLUMNS, 'gi-grid-columns'),
     options.container && getGridClasses(options.gap, 'gi-grid-gap'),
@@ -31,4 +33,4 @@ const DEFAULT_COLUMNS: Partial<Record<BreakpointKey, SpacingScale>> = {
   lg: 12,
 };
 const getGridClasses = (value: ResponsiveValue<SpacingScale> | undefined, prefix: string): string =>
-  resolveResponsive(value, (v, bp) => `${bp}${prefix}-${_.clamp(v as number, 0, 12)}`);
+  resolveResponsive(value, (v, bp) => `${bp}${prefix}-${clamp(v as number, 0, 12)}`);

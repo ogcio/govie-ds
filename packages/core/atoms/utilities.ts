@@ -1,4 +1,6 @@
-import _ from 'lodash';
+import includes from 'lodash/includes';
+import isPlainObject from 'lodash/isPlainObject';
+import values from 'lodash/values';
 import { Align, AlignItems, Breakpoint, Justify, MaxWidth, Orientation, Size, Whitespace } from './constants';
 import type { BreakpointKey, ResponsiveValue } from './constants';
 
@@ -29,7 +31,7 @@ export function clamp<T extends Record<string, string>>(
   options: T,
   defaultValue: T[keyof T],
 ): T[keyof T] {
-  return _.includes(_.values(options), value) ? (value as T[keyof T]) : defaultValue;
+  return includes(values(options), value) ? (value as T[keyof T]) : defaultValue;
 }
 
 /**
@@ -44,11 +46,11 @@ export const resolveResponsive = <T>(
     return '';
   }
 
-  const entries: Partial<Record<BreakpointKey, T>> = _.isPlainObject(value)
+  const entries: Partial<Record<BreakpointKey, T>> = isPlainObject(value)
     ? (value as Partial<Record<BreakpointKey, T>>)
     : { [Breakpoint.BASE]: value as T };
 
-  return _.values(Breakpoint)
+  return values(Breakpoint)
     .filter((bp) => bp in entries)
     .map((bp) => toClass(entries[bp] as T, bp === Breakpoint.BASE ? '' : `${bp}:`))
     .join(' ');

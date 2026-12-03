@@ -6,7 +6,8 @@
 
 import type { ArgTypes, Renderer, StoryContext } from 'storybook/internal/types';
 import { within, expect } from 'storybook/test';
-import _ from 'lodash';
+import omit from 'lodash/omit';
+import pick from 'lodash/pick';
 import type { Props } from '../LinkButton.vue';
 import { Appearance, ButtonSize, Variant } from '../Button.styles';
 import { checker } from './utilities';
@@ -24,8 +25,8 @@ export const linkButtonMeta = {
     id: 'link-button-example',
   },
   argTypes: {
-    ..._.omit(linkMeta.argTypes, ['variant', 'appearance', 'underline', 'visited']),
-    ..._.pick(buttonMeta.argTypes, ['variant', 'appearance', 'size']),
+    ...omit(linkMeta.argTypes, ['variant', 'appearance', 'underline', 'visited']),
+    ...pick(buttonMeta.argTypes, ['variant', 'appearance', 'size']),
   } satisfies ArgTypes<Props>,
   parameters: {
     docs: {

@@ -1,5 +1,6 @@
 import type { InputType, Renderer, StoryContext } from 'storybook/internal/types';
-import _ from 'lodash';
+import defaultsDeep from 'lodash/defaultsDeep';
+import toPairs from 'lodash/toPairs';
 import { expect, type within } from 'storybook/test';
 
 /**
@@ -39,7 +40,7 @@ export function enumType<const T extends Readonly<Record<string, string>>>(
     },
   };
 
-  return _.defaultsDeep(options?.table ? { table: options.table } : {}, base) satisfies InputType;
+  return defaultsDeep(options?.table ? { table: options.table } : {}, base) satisfies InputType;
 }
 
 /**
@@ -61,7 +62,7 @@ export const checker = (testId: string, canvas: ReturnType<typeof within>, step:
     }),
 
   attributes: async (options: Record<string, unknown>) => {
-    for (const [key, value] of _.toPairs(options)) {
+    for (const [key, value] of toPairs(options)) {
       await step(`renders ${key} attribute`, async () => {
         const element = canvas.getByTestId(testId);
         expect(element).toHaveAttribute(key, value);
