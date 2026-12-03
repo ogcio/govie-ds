@@ -24,7 +24,7 @@ import { useCoreAttrs } from '../attrs';
 
 defineOptions({ inheritAttrs: false });
 
-export type Props = /* @vue-ignore */ AnchorHTMLAttributes & {
+export type Props = /* @vue-ignore */ Omit<AnchorHTMLAttributes, 'download'> & {
   href: CoreProps['href'];
   /** Marks the link as the current page with `aria-current="page"`. */
   current?: CoreProps['current'];
