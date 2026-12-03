@@ -40,6 +40,12 @@ export function describe(selector: string): ComponentDescription {
   return { name, selector };
 }
 
+/** Shows a `data-gi-*` attribute as the tag the template writes, `[data-gi-link-button]` as `<LinkButton>`, and other selectors as they are. */
+export function toTag(selector: string): string {
+  const name = /^\[data-gi-(.+)\]$/.exec(selector)?.[1];
+  return name ? `<${name.replaceAll(/(?:^|-)([a-z0-9])/g, (_, letter: string) => letter.toUpperCase())}>` : selector;
+}
+
 /** `arrow-right-icon` → `Arrow right icon`. */
 function sentenceCase(slug: string): string {
   const words = slug.replaceAll('-', ' ');
