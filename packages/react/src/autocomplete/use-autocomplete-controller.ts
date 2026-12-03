@@ -1,4 +1,4 @@
-import { debounce } from 'lodash';
+import debounce from 'lodash/debounce';
 import { Children, isValidElement, useEffect, useMemo, useReducer, useRef } from 'react';
 import { useScrollHighlightedItem } from '@/hooks/use-scroll-highlighted-item';
 import { safeCloneElement, getTextContent } from '@/utils/utilities';
