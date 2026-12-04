@@ -1,21 +1,23 @@
 <template>
-  <CoreHeaderNav v-bind="coreAttrs">
+  <CoreHeaderNav v-bind="coreAttrs" :label="label">
     <slot />
   </CoreHeaderNav>
 </template>
 
 <script setup lang="ts">
-import type { ComputedRef, HTMLAttributes } from 'vue';
-import CoreHeaderNav, { type Props as CoreProps } from '../atoms/header/HeaderNav.vue';
+import type { HTMLAttributes } from 'vue';
+import CoreHeaderNav from '../atoms/header/HeaderNav.vue';
+import type { Props as CoreProps } from '../atoms/header/HeaderNav.vue';
 import { useCoreAttrs } from '../attrs';
 
 defineOptions({ inheritAttrs: false });
 
-export type Props = /* @vue-ignore */ HTMLAttributes;
+export type Props = /* @vue-ignore */ HTMLAttributes & {
+  /** Accessible name of the navigation landmark, rendered as `aria-label`. */
+  label: CoreProps['label'];
+};
 
 defineProps<Props>();
 
-// The atom requires `ariaLabel`, and vue-tsc does not count the `aria-label` attribute towards it.
-// TODO: replace the cast with a required `label` prop once the atom's `ariaLabel` is optional.
-const coreAttrs = useCoreAttrs() as ComputedRef<CoreProps>;
+const coreAttrs = useCoreAttrs();
 </script>
