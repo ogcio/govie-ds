@@ -9,10 +9,10 @@ import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 export type Props = {
+  label: string;
   className?: string;
   styles?: string | Record<string, string | number | null | undefined>;
   id?: string;
-  ariaLabel: string;
   dataTestId?: string;
 };
 
@@ -35,7 +35,7 @@ const listClasses = tv({
         })
       "
       [style]="styles"
-      [attr.aria-label]="ariaLabel"
+      [attr.aria-label]="label"
       [attr.data-testid]="dataTestId"
     >
       <ul [class]="listClasses()">
@@ -60,6 +60,6 @@ export default class HeaderNav {
   @Input() id!: Props['id'];
   @Input() className!: Props['className'];
   @Input() styles!: Props['styles'];
-  @Input() ariaLabel!: Props['ariaLabel'];
+  @Input() label!: Props['label'];
   @Input() dataTestId!: Props['dataTestId'];
 }
