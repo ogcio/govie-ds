@@ -8,6 +8,10 @@ const meta = {
   ...stories.meta,
   title: 'Layout/Header/HeaderNav',
   component: GiHeaderNav,
+  parameters: {
+    ...stories.meta.parameters,
+    docs: { ...stories.meta.parameters.docs, controls: { sort: 'requiredFirst' } },
+  },
 };
 
 export default meta;
@@ -23,7 +27,7 @@ export const Default: StoryObj = {
     template: `
       <gi-header-section>
         <gi-header-nav
-          [ariaLabel]="ariaLabel"
+          [label]="label"
           [id]="id"
           [dataTestId]="dataTestId"
         >

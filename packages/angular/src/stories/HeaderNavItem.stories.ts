@@ -34,7 +34,7 @@ export const Default: StoryObj = {
     },
     template: `
       <gi-header-section>
-        <gi-header-nav ariaLabel="Primary navigation">
+        <gi-header-nav label="Primary navigation">
           <li giHeaderNavItem [visible]="visible">
             <button giHeaderNavButton type="button">
               {{ children }}

@@ -31,7 +31,7 @@ export const Default: StoryObj = {
     },
     template: `
       <gi-header-section>
-        <gi-header-nav ariaLabel="Primary navigation">
+        <gi-header-nav label="Primary navigation">
           <gi-header-nav-item-link
             [href]="href"
             [visible]="visible"
@@ -68,7 +68,7 @@ export const Directive: StoryObj = {
     },
     template: `
       <gi-header-section>
-        <gi-header-nav ariaLabel="Primary navigation">
+        <gi-header-nav label="Primary navigation">
           <li giHeaderNavItem><a giHeaderNavLink href="#">Departments</a></li>
           <li giHeaderNavItem [visible]="visible"><a giHeaderNavLink href="#" class="gi-italic">Services</a></li>
         </gi-header-nav>
@@ -102,7 +102,7 @@ export const WithRouter: StoryObj<GiHeaderNavLinkDirective> = {
     },
     template: `
       <gi-header-section>
-        <gi-header-nav ariaLabel="Primary navigation">
+        <gi-header-nav label="Primary navigation">
           <li giHeaderNavItem>
             <a giHeaderNavLink routerLink="/" routerLinkActive [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">Home</a>
           </li>

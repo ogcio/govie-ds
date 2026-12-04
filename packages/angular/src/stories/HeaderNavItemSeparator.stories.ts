@@ -23,7 +23,7 @@ export const Default: StoryObj = {
     },
     template: `
       <gi-header-section>
-        <gi-header-nav ariaLabel="Primary navigation">
+        <gi-header-nav label="Primary navigation">
           <gi-header-nav-item-link href="#">Departments</gi-header-nav-item-link>
           <gi-header-nav-item-separator
             [id]="id"
@@ -51,7 +51,7 @@ export const Light: StoryObj = {
     },
     template: `
       <gi-header-section appearance="light">
-        <gi-header-nav ariaLabel="Primary navigation">
+        <gi-header-nav label="Primary navigation">
           <gi-header-nav-item-link href="#">Departments</gi-header-nav-item-link>
           <gi-header-nav-item-separator
             [id]="id"

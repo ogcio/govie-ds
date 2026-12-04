@@ -6,7 +6,7 @@ import CoreHeaderNav, { type Props } from '../atoms/header/HeaderNav';
   standalone: true,
   imports: [CoreHeaderNav],
   template: `
-    <core-header-nav [ariaLabel]="ariaLabel" [className]="class" [styles]="style" [id]="id" [dataTestId]="dataTestId">
+    <core-header-nav [label]="label" [className]="class" [styles]="style" [id]="id" [dataTestId]="dataTestId">
       <ng-content />
     </core-header-nav>
   `,
@@ -15,14 +15,14 @@ import CoreHeaderNav, { type Props } from '../atoms/header/HeaderNav';
     '[attr.id]': 'null',
     '[attr.class]': 'null',
     '[attr.style]': 'null',
-    '[attr.arialabel]': 'null',
+    '[attr.label]': 'null',
     '[attr.datatestid]': 'null',
   },
 })
 export class GiHeaderNav {
   @Input() class = '';
   @Input() style: Props['styles'];
-  @Input({ required: true }) ariaLabel!: Props['ariaLabel'];
+  @Input({ required: true }) label!: Props['label'];
   @Input() id: Props['id'];
   @Input() dataTestId: Props['dataTestId'];
 }
