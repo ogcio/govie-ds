@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import omit from 'lodash/omit';
 import Stack from '../Stack.vue';
 import Text from '../Text.vue';
-import { Size } from '../constants';
+import { Size } from '../atoms/constants';
 import * as stories from '../atoms/storybook/Text.meta';
 import argTypes from '../atoms/storybook/argTypes';
 

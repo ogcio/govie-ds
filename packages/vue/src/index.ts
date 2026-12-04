@@ -15,8 +15,7 @@ export { default as H3 } from './heading/H3.vue';
 export { default as H4 } from './heading/H4.vue';
 export { default as H5 } from './heading/H5.vue';
 export { default as H6 } from './heading/H6.vue';
-export { HeadingSize, type Props as HeadingProps } from './heading/types';
-export { Align, Size, Whitespace } from './constants';
+export { type Props as HeadingProps } from './heading/types';
 
 // Actions
 export { default as Button, type Props as ButtonProps } from './Button.vue';
