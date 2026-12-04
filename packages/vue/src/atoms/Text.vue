@@ -22,13 +22,13 @@
 </template>
 
 <script setup lang="ts">
-import type { Size, ValueOf, Whitespace } from './constants';
+import type { Size, Whitespace } from './constants';
 import { getSize, getWhitespace } from './utilities';
 import classes from './Text.styles';
 
 export type Props = {
-  size?: ValueOf<typeof Size>;
-  whitespace?: ValueOf<typeof Whitespace>;
+  size?: Size;
+  whitespace?: Whitespace;
   className?: string;
   id?: string;
   dataTestId?: string;

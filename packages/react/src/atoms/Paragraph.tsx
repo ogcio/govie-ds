@@ -8,9 +8,9 @@ import * as React from 'react';
 
 export type Props = {
   id?: string;
-  size?: ValueOf<typeof Size>;
-  align?: ValueOf<typeof Align>;
-  whitespace?: ValueOf<typeof Whitespace>;
+  size?: Size;
+  align?: Align;
+  whitespace?: Whitespace;
   children?: any;
   className?: string;
   styles?: Record<string, string>;
@@ -18,7 +18,7 @@ export type Props = {
   ariaHidden?: boolean | 'true' | 'false';
 };
 
-import type { Align, Size, ValueOf, Whitespace } from './constants';
+import type { Align, Size, Whitespace } from './constants';
 import { getSize, getAlign, getWhitespace } from './utilities';
 import classes from './Paragraph.styles';
 

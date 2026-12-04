@@ -29,7 +29,7 @@
 <script setup lang="ts">
 import { tv } from 'tailwind-variants';
 import { SurfaceVariant } from '../constants';
-import type { MaxWidth, ValueOf } from '../constants';
+import type { MaxWidth } from '../constants';
 import { clamp } from '../utilities';
 import CoreBox from '../Box.vue';
 import CoreContainer from '../Container.vue';
@@ -60,8 +60,8 @@ const contentClasses = tv({
 });
 
 export type Props = {
-  variant?: ValueOf<typeof SurfaceVariant>;
-  maxWidth?: ValueOf<typeof MaxWidth>;
+  variant?: SurfaceVariant;
+  maxWidth?: MaxWidth;
   className?: string;
   styles?: Record<string, string>;
   id?: string;
