@@ -1,3 +1,4 @@
+import { within, expect } from 'storybook/test';
 import { boxMeta } from './Box.meta';
 import type { Props } from '../breadcrumbs/BreadcrumbEllipsis.lite';
 import type { Meta, Story } from './types';
@@ -25,4 +26,17 @@ export const meta = {
   },
 } satisfies Meta<Props>;
 
-export const Default = {} satisfies Story<Props>;
+export const Default = {
+  args: {
+    label: 'Show hidden levels',
+  },
+  play: async ({ canvasElement, step, args }) => {
+    const canvas = within(canvasElement as HTMLElement);
+
+    await step('names the icon from its label', async () => {
+      const icon = canvas.getByRole('img', { name: args.label });
+      expect(icon).toHaveAttribute('aria-label', args.label);
+      expect(icon.closest('li')).not.toHaveAttribute('aria-hidden');
+    });
+  },
+} satisfies Story<Props>;
