@@ -35,4 +35,15 @@ export default {
       },
     },
   },
+  dataTestId: {
+    control: {
+      disable: true,
+    },
+    description: 'Test id for targeting the element in automated tests.',
+    table: {
+      type: {
+        summary: 'string',
+      },
+    },
+  },
 } satisfies Record<string, InputType>;

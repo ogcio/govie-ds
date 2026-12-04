@@ -16,4 +16,9 @@ export default {
     description: 'Optional id for linking/targeting and aria references.',
     table: { type: { summary: 'string' } },
   },
+  dataTestId: {
+    control: { disable: true },
+    description: 'Test id for targeting the element in automated tests.',
+    table: { type: { summary: 'string' } },
+  },
 } satisfies Record<string, InputType>;
