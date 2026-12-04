@@ -26,7 +26,6 @@ const meta: Meta = {
   component: Header,
   args: omit(stories.meta.args, ['children', 'dataTestId']),
   argTypes: {
-    ...stories.meta.argTypes,
     class: {
       ...argTypes.class,
       table: { type: { summary: 'string | object | array' } },
@@ -35,7 +34,16 @@ const meta: Meta = {
       ...argTypes.style,
       table: { type: { summary: 'string | object | array' } },
     },
-    // The shared play reads `dataTestId` from the story args; the template binds it as `data-testid`.
+    attributes: {
+      name: 'Attributes',
+      control: false,
+      description: 'This component also supports all native `<header>` HTML attributes.',
+      table: { type: { summary: 'HTMLAttributes' } },
+    },
+    // Native attributes on the `<header>`, covered by the "Attributes" row.
+    id: { table: { disable: true } },
+    ariaLabel: { table: { disable: true } },
+    ariaLabelledBy: { table: { disable: true } },
     dataTestId: { table: { disable: true } },
   },
   parameters: {
@@ -92,7 +100,7 @@ export const Default: Story = {
         :data-testid="args.dataTestId"
       >
         <HeaderSection variant="utility" appearance="default">
-          <HeaderNav aria-label="Utility navigation" class="gi-text-sm">
+          <HeaderNav label="Utility navigation" class="gi-text-sm">
             <HeaderNavItemLink aria-label="Switch to Gaeilge" href="#">Gaeilge</HeaderNavItemLink>
             <HeaderNavItemLink aria-label="Switch to English" href="#">English</HeaderNavItemLink>
           </HeaderNav>
@@ -117,7 +125,7 @@ export const Default: Story = {
             </Link>
           </HeaderLogo>
           <HeaderTitle>Title</HeaderTitle>
-          <HeaderNav aria-label="Primary navigation">
+          <HeaderNav label="Primary navigation">
             <HeaderNavItemLink visible="lg" href="#">Departments</HeaderNavItemLink>
             <HeaderNavItemLink visible="lg" href="#">Services</HeaderNavItemLink>
             <HeaderNavItemSeparator visible="md" />
@@ -159,7 +167,7 @@ export const Light: Story = {
         :data-testid="args.dataTestId"
       >
         <HeaderSection variant="utility" appearance="light">
-          <HeaderNav aria-label="Utility navigation" class="gi-text-sm">
+          <HeaderNav label="Utility navigation" class="gi-text-sm">
             <HeaderNavItemLink aria-label="Switch to Gaeilge" href="#">Gaeilge</HeaderNavItemLink>
             <HeaderNavItemLink aria-label="Switch to English" href="#">English</HeaderNavItemLink>
           </HeaderNav>
@@ -183,7 +191,7 @@ export const Light: Story = {
             </Link>
           </HeaderLogo>
           <HeaderTitle>Light Mode Title</HeaderTitle>
-          <HeaderNav aria-label="Primary navigation">
+          <HeaderNav label="Primary navigation">
             <HeaderNavItemLink visible="lg" href="#">Departments</HeaderNavItemLink>
             <HeaderNavItemLink visible="lg" href="#">Services</HeaderNavItemLink>
             <HeaderNavItemSeparator visible="md" />

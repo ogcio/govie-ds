@@ -1,7 +1,7 @@
 <template>
   <Header aria-label="Site header">
     <HeaderSection variant="utility">
-      <HeaderNav aria-label="Language">
+      <HeaderNav label="Language">
         <RouterLink v-slot="{ href, navigate }" to="/gaeilge" custom>
           <HeaderNavItemLink
             lang="ga"
@@ -33,7 +33,7 @@
           <Link appearance="light" underline="none" :href="href" @click="navigate">Department of Engagement</Link>
         </RouterLink>
       </HeaderTitle>
-      <HeaderNav aria-label="Primary navigation">
+      <HeaderNav label="Primary navigation">
         <RouterLink v-for="item in navigation" :key="item.url" v-slot="{ href, navigate }" :to="item.url" custom>
           <HeaderNavItemLink
             visible="lg"
