@@ -25,17 +25,17 @@
 </template>
 
 <script setup lang="ts">
-import type { AlignItems, Direction, Justify, ResponsiveValue, SpacingScale, ValueOf } from './constants';
+import type { AlignItems, Direction, Justify, ResponsiveValue, SpacingScale } from './constants';
 import type { Props as BoxProps } from './Box.vue';
 import { getAlignItems, getJustify } from './utilities';
 import classes, { getDirectionClasses, getGapClasses } from './Stack.styles';
 import CoreBox from './Box.vue';
 
 export type Props = {
-  direction?: ResponsiveValue<ValueOf<typeof Direction>>;
+  direction?: ResponsiveValue<Direction>;
   gap?: ResponsiveValue<SpacingScale>;
-  align?: ValueOf<typeof AlignItems>;
-  justify?: ValueOf<typeof Justify>;
+  align?: AlignItems;
+  justify?: Justify;
   wrap?: boolean;
 } & BoxProps;
 

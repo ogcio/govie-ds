@@ -9,9 +9,9 @@ import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 export type Props = {
-  variant?: ValueOf<typeof SurfaceVariant>;
-  appearance?: ValueOf<typeof SurfaceAppearance>;
-  maxWidth?: ValueOf<typeof MaxWidth>;
+  variant?: SurfaceVariant;
+  appearance?: SurfaceAppearance;
+  maxWidth?: MaxWidth;
   className?: string;
   styles?: string | Record<string, string | number | null | undefined>;
   id?: string;
@@ -23,7 +23,7 @@ export type Props = {
 import { tv } from 'tailwind-variants';
 import { clamp } from '../utilities';
 import { SurfaceVariant, SurfaceAppearance } from '../constants';
-import type { MaxWidth, ValueOf } from '../constants';
+import type { MaxWidth } from '../constants';
 import CoreBox from '../Box';
 import CoreContainer from '../Container';
 const getVariant = (x: Props['variant']) => clamp(x, SurfaceVariant, SurfaceVariant.PRIMARY);

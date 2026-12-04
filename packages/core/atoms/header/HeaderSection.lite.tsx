@@ -2,7 +2,7 @@ import { useMetadata } from '@builder.io/mitosis';
 import { tv } from 'tailwind-variants';
 import { clamp } from '../utilities';
 import { SurfaceVariant, SurfaceAppearance } from '../constants';
-import type { MaxWidth, ValueOf } from '../constants';
+import type { MaxWidth } from '../constants';
 import CoreBox from '../Box.lite';
 import CoreContainer from '../Container.lite';
 
@@ -10,9 +10,9 @@ useMetadata({ angular: { selector: 'core-header-section' } });
 
 export type Props = {
   children?: any;
-  variant?: ValueOf<typeof SurfaceVariant>;
-  appearance?: ValueOf<typeof SurfaceAppearance>;
-  maxWidth?: ValueOf<typeof MaxWidth>;
+  variant?: SurfaceVariant;
+  appearance?: SurfaceAppearance;
+  maxWidth?: MaxWidth;
   className?: string;
   styles?: Record<string, string>;
   id?: string;

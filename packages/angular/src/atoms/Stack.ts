@@ -9,14 +9,14 @@ import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 export type Props = {
-  direction?: ResponsiveValue<ValueOf<typeof Direction>>;
+  direction?: ResponsiveValue<Direction>;
   gap?: ResponsiveValue<SpacingScale>;
-  align?: ValueOf<typeof AlignItems>;
-  justify?: ValueOf<typeof Justify>;
+  align?: AlignItems;
+  justify?: Justify;
   wrap?: boolean;
 } & BoxProps;
 
-import type { AlignItems, Direction, Justify, ResponsiveValue, SpacingScale, ValueOf } from './constants';
+import type { AlignItems, Direction, Justify, ResponsiveValue, SpacingScale } from './constants';
 import type { Props as BoxProps } from './Box';
 import { getAlignItems, getJustify } from './utilities';
 import classes, { getDirectionClasses, getGapClasses } from './Stack.styles';

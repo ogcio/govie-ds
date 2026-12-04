@@ -4,7 +4,7 @@
   The file source is in `packages/core/atoms/heading/types.ts`
  */
 
-import type { ValueOf } from '../constants';
+export type Size = 'xl' | 'lg' | 'md' | 'sm' | 'xs' | '2xs';
 export const Size = {
   XL: 'xl',
   LG: 'lg',
@@ -12,10 +12,10 @@ export const Size = {
   SM: 'sm',
   XS: 'xs',
   XXS: '2xs',
-} as const;
+} as const satisfies Record<string, Size>;
 export type Props = {
   id?: string;
-  size?: ValueOf<typeof Size>;
+  size?: Size;
   className?: string;
   children?: any;
   dataTestId?: string;

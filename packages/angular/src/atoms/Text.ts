@@ -9,8 +9,8 @@ import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 export type Props = {
-  size?: ValueOf<typeof Size>;
-  whitespace?: ValueOf<typeof Whitespace>;
+  size?: Size;
+  whitespace?: Whitespace;
   className?: string;
   id?: string;
   dataTestId?: string;
@@ -19,7 +19,7 @@ export type Props = {
 };
 const defaultProps: any = { ariaHidden: undefined };
 
-import type { Size, ValueOf, Whitespace } from './constants';
+import type { Size, Whitespace } from './constants';
 import { getSize, getWhitespace } from './utilities';
 import classes from './Text.styles';
 

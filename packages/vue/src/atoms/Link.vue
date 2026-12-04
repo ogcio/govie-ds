@@ -41,17 +41,16 @@
 <script setup lang="ts">
 import classes from './Link.styles';
 import type { Appearance, Underline, Variant, Visited } from './Link.styles';
-import type { ValueOf } from './constants';
 import { getDownload, isAriaHidden } from './utilities';
 
 export type Props = {
   id?: string;
   href: string;
   className?: string;
-  variant?: ValueOf<typeof Variant>;
-  underline?: ValueOf<typeof Underline>;
-  appearance?: ValueOf<typeof Appearance>;
-  visited?: ValueOf<typeof Visited>;
+  variant?: Variant;
+  underline?: Underline;
+  appearance?: Appearance;
+  visited?: Visited;
   external?: boolean;
   target?: '_self' | '_blank' | '_parent' | '_top';
   rel?: string;
