@@ -3,18 +3,14 @@ import { expect, within } from 'storybook/test';
 import { GiBox } from '@/Box';
 import { GiContainer } from '@/Container';
 import { GiStack } from '@/Stack';
-import {
-  boxMeta,
-  Default as boxDefault,
-  WithContainerAndStack as boxWithContainerAndStack,
-} from '../atoms/storybook/Box.meta';
+import * as stories from '../atoms/storybook/Box.meta';
 import argTypes from '@/atoms/storybook/argTypes';
 
 const meta = {
-  ...boxMeta,
+  ...stories.meta,
   title: 'Layout/Box',
   argTypes: {
-    ...boxMeta.argTypes,
+    ...stories.meta.argTypes,
     class: argTypes.class,
     style: {
       control: false,
@@ -27,7 +23,7 @@ const meta = {
 export default meta;
 
 export const Default: StoryObj = {
-  ...boxDefault,
+  ...stories.Default,
   render: (props) => ({
     props,
     moduleMetadata: { imports: [GiBox] },
@@ -47,7 +43,7 @@ export const Default: StoryObj = {
 };
 
 export const WithContainerAndStack: StoryObj = {
-  ...boxWithContainerAndStack,
+  ...stories.WithContainerAndStack,
   tags: ['skip-playwright'],
   render: () => ({
     moduleMetadata: { imports: [GiBox, GiContainer, GiStack] },

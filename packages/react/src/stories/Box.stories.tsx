@@ -2,18 +2,14 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Box } from '@/Box';
 import { Container } from '@/container/container';
 import { Stack } from '@/stack/stack';
-import {
-  boxMeta,
-  Default as boxDefault,
-  WithContainerAndStack as boxWithContainerAndStack,
-} from '@/atoms/storybook/Box.meta';
+import * as stories from '@/atoms/storybook/Box.meta';
 import argTypes from '@/atoms/storybook/argTypes';
 
 const meta: Meta<typeof Box> = {
-  ...boxMeta,
+  ...stories.meta,
   title: 'Layout/Box',
   argTypes: {
-    ...boxMeta.argTypes,
+    ...stories.meta.argTypes,
     className: argTypes.class,
     style: {
       control: { disable: true },
@@ -27,12 +23,12 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  ...boxDefault,
+  ...stories.Default,
   render: (props) => <Box className="gi-p-4" {...props} />,
 };
 
 export const WithContainerAndStack: Story = {
-  ...boxWithContainerAndStack,
+  ...stories.WithContainerAndStack,
   render: () => (
     <Container>
       <Stack direction="row" gap={4}>

@@ -8,7 +8,7 @@ import { within } from 'storybook/test';
 import type { Props } from '../footer/FooterSection.vue';
 import { SurfaceVariant } from '../constants';
 import { checker, enumType } from './utilities';
-import { containerMeta } from './Container.meta';
+import { meta as container } from './Container.meta';
 import type { Meta, Story } from './types';
 import argTypes from './argTypes';
 const FOOTER_SECTION_TESTID = 'footer-section';
@@ -24,7 +24,7 @@ export const meta = {
       description: 'Section background/spacing variant.',
       defaultValue: SurfaceVariant.PRIMARY,
     }),
-    maxWidth: containerMeta.argTypes.maxWidth,
+    maxWidth: container.argTypes.maxWidth,
     id: argTypes.id,
     dataTestId: {
       control: {

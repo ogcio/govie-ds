@@ -1,5 +1,5 @@
 import { within, expect } from 'storybook/test';
-import { boxMeta } from './Box.meta';
+import argTypes from './argTypes';
 import { checker } from './utilities';
 import type { Props } from '../breadcrumbs/Breadcrumbs.lite';
 import type { Meta, Story } from './types';
@@ -14,8 +14,8 @@ export const meta = {
     dataTestId: BREADCRUMBS_TEST_ID,
   },
   argTypes: {
-    id: boxMeta.argTypes.id,
-    dataTestId: boxMeta.argTypes.dataTestId,
+    id: argTypes.id,
+    dataTestId: argTypes.dataTestId,
     ariaLabel: {
       control: 'text',
       description: 'Accessible label for the nav landmark. Maps to `aria-label`.',

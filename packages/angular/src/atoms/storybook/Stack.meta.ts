@@ -9,8 +9,8 @@ import { within } from 'storybook/test';
 import type { Props } from '../Stack';
 import { Direction, AlignItems, Justify } from '../constants';
 import { checker, enumType } from './utilities';
-import { boxMeta } from './Box.meta';
-export const stackMeta = {
+import { meta as box } from './Box.meta';
+export const meta = {
   title: 'Layout/Stack',
   args: {
     direction: Direction.COLUMN,
@@ -22,7 +22,7 @@ export const stackMeta = {
     children: 'Stack content',
   },
   argTypes: {
-    ...boxMeta.argTypes,
+    ...box.argTypes,
     direction: enumType(Direction, {
       description:
         'Flex direction. Accepts a string or a responsive breakpoint object `{ base?, xs?, sm?, md?, lg?, xl?, 2xl? }`.',
@@ -78,7 +78,6 @@ export const stackMeta = {
 export const Default = {
   tags: ['skip-playwright'],
   args: {
-    ...stackMeta.args,
     role: 'region' as const,
     ariaLabel: 'Stack region',
     id: 'stack-default',
@@ -136,7 +135,6 @@ export const GapScale = {
 };
 export const Responsive = {
   args: {
-    ...stackMeta.args,
     direction: {
       base: 'column',
       xs: 'row',

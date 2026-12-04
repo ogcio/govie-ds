@@ -2,8 +2,8 @@ import type { StoryContext, Renderer } from 'storybook/internal/types';
 import { within, expect } from 'storybook/test';
 import { SurfaceVariant, SurfaceAppearance } from '../constants';
 import argTypes from './argTypes';
-import { boxMeta } from './Box.meta';
-import { containerMeta } from './Container.meta';
+import { meta as box } from './Box.meta';
+import { meta as container } from './Container.meta';
 import { enumType } from './utilities';
 
 export const meta = {
@@ -27,15 +27,15 @@ export const meta = {
       description: 'Theme appearance for the section surface.',
       defaultValue: SurfaceAppearance.DEFAULT,
     }),
-    maxWidth: containerMeta.argTypes.maxWidth,
+    maxWidth: container.argTypes.maxWidth,
     id: argTypes.id,
     role: {
       control: { disable: true },
       description: 'Optional landmark role for the section wrapper. Maps to `role`.',
       table: { type: { summary: "'region' | 'group'" } },
     },
-    ariaLabel: boxMeta.argTypes.ariaLabel,
-    dataTestId: boxMeta.argTypes.dataTestId,
+    ariaLabel: box.argTypes.ariaLabel,
+    dataTestId: argTypes.dataTestId,
   },
   parameters: {
     docs: {
