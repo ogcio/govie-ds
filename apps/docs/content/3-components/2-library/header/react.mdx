@@ -134,17 +134,17 @@ component:
           ofType: 'string'
           description: 'Custom class name for styling the nav.'
           required: false
-        - name: 'styles'
-          ofType: 'Record<string, string>'
-          description: 'Control the `style` attribute of the `<nav>`.'
+        - name: 'style'
+          ofType: 'React.CSSProperties'
+          description: 'Inline styles applied to the `<nav>`.'
           required: false
         - name: 'id'
           ofType: 'string'
           description: 'Optional id for linking, targeting, and aria references.'
           required: false
-        - name: 'ariaLabel'
+        - name: 'label'
           ofType: 'string'
-          description: 'Accessible name for the navigation landmark. Required.'
+          description: 'Accessible name of the navigation landmark, rendered as `aria-label`. Required: a page usually has several navigation landmarks, and screen reader users tell them apart by name. Give each navigation on the page a unique label.'
           required: true
         - name: 'dataTestId'
           ofType: 'string'
@@ -320,7 +320,7 @@ Compose the header from these primitives:
 - `HeaderSection` - full-width band with a built-in content container (`variant="primary"` | `"utility"`, optional `appearance`)
 - `HeaderLogo` - brand mark container
 - `HeaderTitle` - service or application name
-- `HeaderNav` - navigation list (`ariaLabel` required)
+- `HeaderNav` - navigation list (`label` required)
 - `HeaderNavItemLink` - navigational link
 - `HeaderNavItem` - action button (search, menu, tools)
 - `HeaderNavItemSeparator` - vertical divider between nav items
@@ -346,7 +346,7 @@ import { SearchIcon } from '@ogcio/design-system-react/icons';
 
 <Header ariaLabel="Site header">
   <HeaderSection variant="utility">
-    <HeaderNav ariaLabel="Utility navigation">
+    <HeaderNav label="Utility navigation">
       <HeaderNavItemLink href="#">Gaeilge</HeaderNavItemLink>
       <HeaderNavItemLink href="#">English</HeaderNavItemLink>
     </HeaderNav>
@@ -357,7 +357,7 @@ import { SearchIcon } from '@ogcio/design-system-react/icons';
       <LogoWhite />
     </HeaderLogo>
     <HeaderTitle>Application Title</HeaderTitle>
-    <HeaderNav ariaLabel="Primary navigation">
+    <HeaderNav label="Primary navigation">
       <HeaderNavItemLink href="#">News</HeaderNavItemLink>
       <HeaderNavItemLink href="#">Departments</HeaderNavItemLink>
       <HeaderNavItemLink href="#">Services</HeaderNavItemLink>
@@ -411,7 +411,7 @@ Pass the same `appearance` to each `HeaderSection` so utility and primary bands 
 ## Do
 
 - Use one header per page.
-- Give every `<HeaderNav>` a distinct `ariaLabel` (for example `"Primary navigation"` and `"Utility navigation"`).
+- Give every `<HeaderNav>` a distinct `label` (for example `"Primary navigation"` and `"Utility navigation"`).
 - Identify the service with a logo and/or concise title.
 - Keep primary navigation to a small set of top-level destinations.
 - Use `HeaderNavItem` for interactive tools such as search, drawer, and toggling languages.
@@ -440,7 +440,7 @@ The composable Header does not inject landmark labels or translations. You own t
 ### Landmarks
 
 - Set `ariaLabel` on `<Header>` so the banner is distinguishable in the landmark list.
-- Give every `<HeaderNav>` a distinct `ariaLabel` (for example `"Primary navigation"` and `"Utility navigation"`). `ariaLabel` is required on `HeaderNav`.
+- Give every `<HeaderNav>` a distinct `label` (for example `"Primary navigation"` and `"Utility navigation"`). `label` is required on `HeaderNav`.
 - Use one `<Header>` per page. Do not nest extra banner landmarks inside it.
 
 ### Logo and title
@@ -462,7 +462,7 @@ The composable Header does not inject landmark labels or translations. You own t
 ```jsx
 <Header ariaLabel="Site header">
   <HeaderSection variant="utility">
-    <HeaderNav ariaLabel="Utility navigation">
+    <HeaderNav label="Utility navigation">
       <HeaderNavItemLink href="/ga" lang="ga">
         Gaeilge
       </HeaderNavItemLink>
@@ -478,7 +478,7 @@ The composable Header does not inject landmark labels or translations. You own t
         <LogoWhite />
       </Link>
     </HeaderLogo>
-    <HeaderNav ariaLabel="Primary navigation">
+    <HeaderNav label="Primary navigation">
       <HeaderNavItemLink href="/news" ariaCurrent="page">
         News
       </HeaderNavItemLink>
@@ -834,7 +834,7 @@ import { SearchIcon } from '@ogcio/design-system-react/icons';
 <Header ariaLabel="Site header" dataTestId="header">
   <HeaderSection variant="utility">
     {/* former secondaryLinks / HeaderSecondaryMenu */}
-    <HeaderNav ariaLabel="Utility navigation">
+    <HeaderNav label="Utility navigation">
       <HeaderNavItemLink href="#">Gaeilge</HeaderNavItemLink>
       <HeaderNavItemLink href="#">English</HeaderNavItemLink>
     </HeaderNav>
@@ -847,7 +847,7 @@ import { SearchIcon } from '@ogcio/design-system-react/icons';
       </Link>
     </HeaderLogo>
     <HeaderTitle>Application Title</HeaderTitle>
-    <HeaderNav ariaLabel="Primary navigation">
+    <HeaderNav label="Primary navigation">
       {/* former items / HeaderPrimaryMenu */}
       <HeaderNavItemLink visible="lg" href="#">
         News
@@ -874,7 +874,7 @@ Key differences when transforming:
 2. **Navigation is explicit** - replace `items` or `<HeaderPrimaryMenu>` with `<HeaderNav>` children: `HeaderNavItemLink` for links, `HeaderNavItemSeparator` for dividers, and `HeaderNavItem` for actions.
 3. **Appearance lives on sections** - Header (Deprecated) `appearance` and Header (Legacy) `variant` become `appearance` on each `HeaderSection`. Pass the same value to every section.
 4. **Logo and title are children** - place `<HeaderLogo>` next to `<HeaderTitle>`. Neither accepts `href`; place a `<Link>` inside.
-5. **Accessibility is explicit** - set `ariaLabel` on `<Header>` and a distinct `ariaLabel` on every `<HeaderNav>`. Both deprecated forms applied a default header label.
+5. **Accessibility is explicit** - set `ariaLabel` on `<Header>` and a distinct `label` on every `<HeaderNav>`. Both deprecated forms applied a default header label.
 6. **Slots and panels are your own** - Header (Deprecated) `itemType: 'slot'` drawers, Header (Legacy) `<HeaderMenuItemButton>` panels, and `<HeaderSlotContainer>` are not built in. Use `<HeaderNavItem>` with `onClick` / `ariaExpanded` / `ariaControls` and render the panel yourself.
 7. **Mobile menu is composed** - `addDefaultMobileMenu` is gone. Add a `<HeaderNavItem>` that opens your own drawer. Use `visible` to match former `showItemMode` values (see the table above).
 8. **Navigation item spacing** - the composable API uses a 16 pixel gap between items in every section.

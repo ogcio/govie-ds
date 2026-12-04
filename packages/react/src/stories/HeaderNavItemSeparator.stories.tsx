@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import HeaderNav from '@/atoms/header/HeaderNav';
+import HeaderNav from '@/HeaderNav';
 import HeaderNavItemLink from '@/HeaderNavItemLink';
 import HeaderNavItemSeparator from '@/atoms/header/HeaderNavItemSeparator';
 import HeaderSection from '@/atoms/header/HeaderSection';
@@ -41,7 +41,7 @@ export const Default: Story = {
   tags: ['skip-playwright'],
   render: (props) => (
     <HeaderSection>
-      <HeaderNav ariaLabel="Primary navigation">
+      <HeaderNav label="Primary navigation">
         <HeaderNavItemLink href="#">Departments</HeaderNavItemLink>
         <HeaderNavItemSeparator {...props} />
         <HeaderNavItemLink href="#">Services</HeaderNavItemLink>
@@ -59,7 +59,7 @@ export const Light: Story = {
   },
   render: (props) => (
     <HeaderSection appearance="light">
-      <HeaderNav ariaLabel="Primary navigation">
+      <HeaderNav label="Primary navigation">
         <HeaderNavItemLink href="#">Departments</HeaderNavItemLink>
         <HeaderNavItemSeparator {...props} />
         <HeaderNavItemLink href="#">Services</HeaderNavItemLink>

@@ -26,7 +26,7 @@ import HeaderNext from '@/atoms/header/Header';
 import HeaderLogoNext from '@/atoms/header/HeaderLogo';
 import HeaderSection from '@/atoms/header/HeaderSection';
 import HeaderTitleNext from '@/atoms/header/HeaderTitle';
-import HeaderNav from '@/atoms/header/HeaderNav';
+import HeaderNav from '@/HeaderNav';
 import HeaderNavItem from '@/HeaderNavItem';
 import HeaderNavItemLink from '@/HeaderNavItemLink';
 import HeaderNavItemSeparator from '@/atoms/header/HeaderNavItemSeparator';
@@ -367,7 +367,7 @@ export const MigrationComparison: StoryObj = {
 
         <HeaderNext ariaLabel="Site header (composable)" dataTestId="header-composable">
           <HeaderSection variant="utility">
-            <HeaderNav ariaLabel="Utility navigation" className="gi-text-sm">
+            <HeaderNav label="Utility navigation" className="gi-text-sm">
               <HeaderNavItemLink ariaLabel="Switch to Gaeilge" href="#">
                 Gaeilge
               </HeaderNavItemLink>
@@ -398,7 +398,7 @@ export const MigrationComparison: StoryObj = {
               </HeaderLogoNext>
             </LinkAtom>
             <HeaderTitleNext>Title</HeaderTitleNext>
-            <HeaderNav ariaLabel="Primary navigation">
+            <HeaderNav label="Primary navigation">
               <HeaderNavItemLink visible="lg" href="#">
                 Departments
               </HeaderNavItemLink>
@@ -501,7 +501,7 @@ export const LightMigrationComparison: StoryObj = {
 
         <HeaderNext ariaLabel="Site header (composable)" dataTestId="header-composable-light">
           <HeaderSection variant="utility" appearance="light">
-            <HeaderNav ariaLabel="Utility navigation" className="gi-text-sm">
+            <HeaderNav label="Utility navigation" className="gi-text-sm">
               <HeaderNavItemLink ariaLabel="Switch to Gaeilge" href="#">
                 Gaeilge
               </HeaderNavItemLink>
@@ -531,7 +531,7 @@ export const LightMigrationComparison: StoryObj = {
               </HeaderLogoNext>
             </LinkAtom>
             <HeaderTitleNext>Title</HeaderTitleNext>
-            <HeaderNav ariaLabel="Primary navigation">
+            <HeaderNav label="Primary navigation">
               <HeaderNavItemLink visible="lg" href="#">
                 Departments
               </HeaderNavItemLink>

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import HeaderNav from '@/atoms/header/HeaderNav';
+import HeaderNav from '@/HeaderNav';
 import HeaderNavItem from '@/HeaderNavItem';
 import HeaderSection from '@/atoms/header/HeaderSection';
 import { SearchIcon } from '@/icons';
@@ -45,7 +45,7 @@ export const Default: Story = {
   tags: ['skip-playwright'],
   render: (props) => (
     <HeaderSection>
-      <HeaderNav ariaLabel="Primary navigation">
+      <HeaderNav label="Primary navigation">
         <HeaderNavItem {...props}>
           {props.children}
           <SearchIcon />

@@ -46,7 +46,7 @@ export const DocsHeader = () => {
             </Link>
           </HeaderLogo>
           <HeaderTitle>Design System</HeaderTitle>
-          <HeaderNav ariaLabel="Primary navigation">
+          <HeaderNav label="Primary navigation">
             {links.map(({ label, href }) => (
               <HeaderNavItemLink asChild key={href} visible="xl">
                 <NextLink href={href}>{label}</NextLink>

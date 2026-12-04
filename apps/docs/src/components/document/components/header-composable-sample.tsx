@@ -59,7 +59,7 @@ export const HeaderComposableDontSample = () => {
 
       <HeaderTitle>Here is a long text title</HeaderTitle>
 
-      <HeaderNav ariaLabel="Primary navigation">
+      <HeaderNav label="Primary navigation">
         <HeaderNavItemLink href="#">Item 1</HeaderNavItemLink>
         <HeaderNavItemLink href="#">Item 2</HeaderNavItemLink>
         <HeaderNavItemLink href="#">News</HeaderNavItemLink>
@@ -81,7 +81,7 @@ export const HeaderComposableSample = ({
 }) => (
   <Header>
     <HeaderSection appearance={appearance} variant="utility">
-      <HeaderNav ariaLabel="utility navigation">
+      <HeaderNav label="utility navigation">
         <HeaderNavItem>Gaeilge</HeaderNavItem>
         <HeaderNavItem>English</HeaderNavItem>
       </HeaderNav>
@@ -93,7 +93,7 @@ export const HeaderComposableSample = ({
         </HeaderLogo>
       )}
       <HeaderTitle>Application Title</HeaderTitle>
-      <HeaderNav ariaLabel="primary navigation">
+      <HeaderNav label="primary navigation">
         <HeaderNavItemLink href="#">News</HeaderNavItemLink>
         <HeaderNavItemLink href="#">Departments</HeaderNavItemLink>
         <HeaderNavItemLink href="#">Services</HeaderNavItemLink>
@@ -114,7 +114,7 @@ export const HeaderComposableGovieSample = () => {
         <HeaderLogo>
           <LogoBlack />
         </HeaderLogo>
-        <HeaderNav ariaLabel="primary navigation">
+        <HeaderNav label="primary navigation">
           <HeaderNavItemLink href="#">News</HeaderNavItemLink>
           <HeaderNavItemLink href="#">Departments</HeaderNavItemLink>
           <HeaderNavItemLink href="#">Services</HeaderNavItemLink>
