@@ -11,11 +11,11 @@ import { CommonModule } from '@angular/common';
 export type Props = {
   inset?: boolean;
   gutters?: boolean;
-  maxWidth?: ValueOf<typeof MaxWidth>;
+  maxWidth?: MaxWidth;
 } & BoxProps;
 const defaultProps: any = { gutters: true };
 
-import type { MaxWidth, ValueOf } from './constants';
+import type { MaxWidth } from './constants';
 import { getMaxWidth } from './utilities';
 import classes from './Container.styles';
 import type { Props as BoxProps } from './Box';

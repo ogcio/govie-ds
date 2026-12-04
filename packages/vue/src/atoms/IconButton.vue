@@ -44,14 +44,14 @@
 import { getAppearance, getVariant } from './Button.styles';
 import classes from './IconButton.styles';
 import type { Appearance, Variant } from './Button.styles';
-import type { Size, ValueOf } from './constants';
+import type { Size } from './constants';
 import { getSize } from './utilities';
 
 export type Props = {
   id?: string;
-  variant?: ValueOf<typeof Variant>;
-  appearance?: ValueOf<typeof Appearance>;
-  size?: ValueOf<typeof Size>;
+  variant?: Variant;
+  appearance?: Appearance;
+  size?: Size;
   disabled?: boolean;
   className?: string;
   onClick?: (event: any) => void;

@@ -4,23 +4,19 @@ import values from 'lodash/values';
 import { Align, AlignItems, Breakpoint, Justify, MaxWidth, Orientation, Size, Whitespace } from './constants';
 import type { BreakpointKey, ResponsiveValue } from './constants';
 
-export const getSize = (x: (typeof Size)[keyof typeof Size] | undefined) => clamp(x, Size, Size.MD);
+export const getSize = (x: Size | undefined) => clamp(x, Size, Size.MD);
 
-export const getWhitespace = (x: (typeof Whitespace)[keyof typeof Whitespace] | undefined) =>
-  clamp(x, Whitespace, Whitespace.NORMAL);
+export const getWhitespace = (x: Whitespace | undefined) => clamp(x, Whitespace, Whitespace.NORMAL);
 
-export const getAlign = (x: (typeof Align)[keyof typeof Align] | undefined) => clamp(x, Align, Align.START);
+export const getAlign = (x: Align | undefined) => clamp(x, Align, Align.START);
 
-export const getAlignItems = (x: (typeof AlignItems)[keyof typeof AlignItems] | undefined) =>
-  clamp(x, AlignItems, AlignItems.START);
+export const getAlignItems = (x: AlignItems | undefined) => clamp(x, AlignItems, AlignItems.START);
 
-export const getJustify = (x: (typeof Justify)[keyof typeof Justify] | undefined) => clamp(x, Justify, Justify.START);
+export const getJustify = (x: Justify | undefined) => clamp(x, Justify, Justify.START);
 
-export const getOrientation = (x: (typeof Orientation)[keyof typeof Orientation] | undefined) =>
-  clamp(x, Orientation, Orientation.HORIZONTAL);
+export const getOrientation = (x: Orientation | undefined) => clamp(x, Orientation, Orientation.HORIZONTAL);
 
-export const getMaxWidth = (x: (typeof MaxWidth)[keyof typeof MaxWidth] | undefined) =>
-  clamp(x, MaxWidth, MaxWidth.DEFAULT);
+export const getMaxWidth = (x: MaxWidth | undefined) => clamp(x, MaxWidth, MaxWidth.DEFAULT);
 
 /**
  * Validates a string value against an `as const` enum object.

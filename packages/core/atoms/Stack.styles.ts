@@ -1,9 +1,9 @@
 import { tv } from 'tailwind-variants';
 import { Direction } from './constants';
-import type { ResponsiveValue, SpacingScale, ValueOf } from './constants';
+import type { ResponsiveValue, SpacingScale } from './constants';
 import { resolveResponsive } from './utilities';
 
-export const getDirectionClasses = (direction: ResponsiveValue<ValueOf<typeof Direction>> | undefined): string =>
+export const getDirectionClasses = (direction: ResponsiveValue<Direction> | undefined): string =>
   resolveResponsive(direction ?? Direction.COLUMN, directionToClass);
 
 export const getGapClasses = (gap: ResponsiveValue<SpacingScale> | undefined): string =>

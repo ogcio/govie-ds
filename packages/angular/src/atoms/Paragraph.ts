@@ -10,9 +10,9 @@ import { CommonModule } from '@angular/common';
 
 export type Props = {
   id?: string;
-  size?: ValueOf<typeof Size>;
-  align?: ValueOf<typeof Align>;
-  whitespace?: ValueOf<typeof Whitespace>;
+  size?: Size;
+  align?: Align;
+  whitespace?: Whitespace;
   className?: string;
   styles?: string | Record<string, string | number | null | undefined>;
   dataTestId?: string;
@@ -20,7 +20,7 @@ export type Props = {
 };
 const defaultProps: any = { ariaHidden: undefined };
 
-import type { Align, Size, ValueOf, Whitespace } from './constants';
+import type { Align, Size, Whitespace } from './constants';
 import { getSize, getAlign, getWhitespace } from './utilities';
 import classes from './Paragraph.styles';
 

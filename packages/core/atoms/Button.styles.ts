@@ -1,25 +1,27 @@
 import { tv } from 'tailwind-variants';
 import { Size } from './constants';
-import type { ValueOf } from './constants';
 import { clamp } from './utilities';
 
+export type Variant = 'primary' | 'secondary' | 'flat';
 export const Variant = {
   PRIMARY: 'primary',
   SECONDARY: 'secondary',
   FLAT: 'flat',
-} as const;
+} as const satisfies Record<string, Variant>;
 
+export type Appearance = 'default' | 'dark' | 'light';
 export const Appearance = {
   DEFAULT: 'default',
   DARK: 'dark',
   LIGHT: 'light',
-} as const;
+} as const satisfies Record<string, Appearance>;
 
+export type ButtonSize = 'sm' | 'md' | 'lg';
 export const ButtonSize = {
   SM: Size.SM,
   MD: Size.MD,
   LG: Size.LG,
-} as const;
+} as const satisfies Record<string, ButtonSize>;
 
 export const baseClasses = tv({
   base: [
@@ -277,12 +279,11 @@ export const sizeVariants = {
   lg: 'gi-h-12 gi-px-4 gi-py-3 gi-text-2md',
 } as const;
 
-export const getSize = (x: ValueOf<typeof ButtonSize> | undefined = ButtonSize.MD) =>
-  clamp(x, ButtonSize, ButtonSize.MD);
+export const getSize = (x: ButtonSize | undefined = ButtonSize.MD) => clamp(x, ButtonSize, ButtonSize.MD);
 
-export const getVariant = (x: ValueOf<typeof Variant> | undefined) => clamp(x, Variant, Variant.PRIMARY);
+export const getVariant = (x: Variant | undefined) => clamp(x, Variant, Variant.PRIMARY);
 
-export const getAppearance = (x: ValueOf<typeof Appearance> | undefined) => clamp(x, Appearance, Appearance.DEFAULT);
+export const getAppearance = (x: Appearance | undefined) => clamp(x, Appearance, Appearance.DEFAULT);
 
 export default tv({
   extend: baseClasses,

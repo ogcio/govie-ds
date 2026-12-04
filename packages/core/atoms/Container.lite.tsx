@@ -1,5 +1,5 @@
 import { useDefaultProps, useMetadata } from '@builder.io/mitosis';
-import type { MaxWidth, ValueOf } from './constants';
+import type { MaxWidth } from './constants';
 import { getMaxWidth } from './utilities';
 import classes from './Container.styles';
 import type { Props as BoxProps } from './Box.lite';
@@ -8,7 +8,7 @@ import CoreBox from './Box.lite';
 export type Props = {
   inset?: boolean;
   gutters?: boolean;
-  maxWidth?: ValueOf<typeof MaxWidth>;
+  maxWidth?: MaxWidth;
 } & BoxProps;
 
 useMetadata({ angular: { selector: 'core-container' } });

@@ -1,8 +1,8 @@
 import { tv } from 'tailwind-variants';
-import type { Size, ResponsiveValue, ValueOf } from '../constants';
+import type { Size, ResponsiveValue } from '../constants';
 import { resolveResponsive } from '../utilities';
 
-export type VisibleValue = ValueOf<typeof Size> | ResponsiveValue<boolean>;
+export type VisibleValue = ResponsiveValue<boolean> | Size;
 
 const base = tv({
   base: [

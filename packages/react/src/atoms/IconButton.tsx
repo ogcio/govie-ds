@@ -11,9 +11,9 @@ import { forwardRef } from 'react';
 
 export type Props = {
   id?: string;
-  variant?: ValueOf<typeof Variant>;
-  appearance?: ValueOf<typeof Appearance>;
-  size?: ValueOf<typeof Size>;
+  variant?: Variant;
+  appearance?: Appearance;
+  size?: Size;
   children?: any;
   disabled?: boolean;
   className?: string;
@@ -41,7 +41,7 @@ export type Props = {
 import { getAppearance, getVariant } from './Button.styles';
 import classes from './IconButton.styles';
 import type { Appearance, Variant } from './Button.styles';
-import type { Size, ValueOf } from './constants';
+import type { Size } from './constants';
 import { getSize } from './utilities';
 
 const IconButton = forwardRef<Props['ref'], Props>(function IconButton(props: Props, ref) {

@@ -8,9 +8,9 @@ import * as React from 'react';
 
 export type Props = {
   children?: any;
-  variant?: ValueOf<typeof SurfaceVariant>;
-  appearance?: ValueOf<typeof SurfaceAppearance>;
-  maxWidth?: ValueOf<typeof MaxWidth>;
+  variant?: SurfaceVariant;
+  appearance?: SurfaceAppearance;
+  maxWidth?: MaxWidth;
   className?: string;
   styles?: Record<string, string>;
   id?: string;
@@ -22,7 +22,7 @@ export type Props = {
 import { tv } from 'tailwind-variants';
 import { clamp } from '../utilities';
 import { SurfaceVariant, SurfaceAppearance } from '../constants';
-import type { MaxWidth, ValueOf } from '../constants';
+import type { MaxWidth } from '../constants';
 import CoreBox from '../Box';
 import CoreContainer from '../Container';
 const getVariant = (x: Props['variant']) => clamp(x, SurfaceVariant, SurfaceVariant.PRIMARY);
