@@ -13,7 +13,7 @@
       })
     "
     :style="styles"
-    :aria-label="ariaLabel"
+    :aria-label="label"
     :data-testid="dataTestId"
   >
     <ul :class="listClasses()">
@@ -32,10 +32,10 @@ const listClasses = tv({
 });
 
 export type Props = {
+  label: string;
   className?: string;
   styles?: Record<string, string>;
   id?: string;
-  ariaLabel: string;
   dataTestId?: string;
 };
 

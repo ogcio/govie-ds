@@ -4,11 +4,11 @@ import { tv } from 'tailwind-variants';
 useMetadata({ angular: { selector: 'core-header-nav' } });
 
 export type Props = {
+  label: string;
   children?: any;
   className?: string;
   styles?: Record<string, string>;
   id?: string;
-  ariaLabel: string;
   dataTestId?: string;
 };
 
@@ -18,7 +18,7 @@ export default function HeaderNav(props: Props) {
       id={props.id}
       class={classes({ className: props.className })}
       style={props.styles}
-      aria-label={props.ariaLabel}
+      aria-label={props.label}
       data-testid={props.dataTestId}
     >
       <ul class={listClasses()}>{props.children}</ul>

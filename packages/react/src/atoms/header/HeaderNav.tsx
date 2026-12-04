@@ -7,11 +7,11 @@
 import * as React from 'react';
 
 export type Props = {
+  label: string;
   children?: any;
   className?: string;
   styles?: Record<string, string>;
   id?: string;
-  ariaLabel: string;
   dataTestId?: string;
 };
 
@@ -31,7 +31,7 @@ function HeaderNav(props: Props) {
         className: props.className,
       })}
       style={props.styles}
-      aria-label={props.ariaLabel}
+      aria-label={props.label}
       data-testid={props.dataTestId}
     >
       <ul className={listClasses()}>{props.children}</ul>
