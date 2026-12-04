@@ -1,10 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import { RouterLink } from 'vue-router';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
-import * as stories from '../atoms/storybook/Breadcrumbs.meta';
-import argTypes from '../atoms/storybook/argTypes';
-import { BreadcrumbEllipsis, BreadcrumbLink, Breadcrumbs } from '../index';
-import { HomeIcon } from '../icons';
+import * as stories from '../../atoms/storybook/Breadcrumbs.meta';
+import argTypes from '../../atoms/storybook/argTypes';
+import BreadcrumbEllipsis from '../../breadcrumbs/BreadcrumbEllipsis.vue';
+import BreadcrumbLink from '../../breadcrumbs/BreadcrumbLink.vue';
+import Breadcrumbs from '../../breadcrumbs/Breadcrumbs.vue';
+import { HomeIcon } from '../../icons';
+import { withPreventNavigation } from '../utils';
 
 const meta: Meta = {
   ...stories.meta,
@@ -20,7 +23,16 @@ const meta: Meta = {
       ...argTypes.style,
       table: { type: { summary: 'string | object | array' } },
     },
-    // The shared play reads `dataTestId` from the story args; the template binds it as `data-testid`.
+    attributes: {
+      name: 'Attributes',
+      control: false,
+      description: 'This component also supports all native `<nav>` HTML attributes.',
+      table: { type: { summary: 'HTMLAttributes' } },
+    },
+    // Native attributes on the `<nav>`, covered by the "Attributes" row.
+    id: { table: { disable: true } },
+    ariaLabel: { table: { disable: true } },
+    ariaLabelledBy: { table: { disable: true } },
     dataTestId: { table: { disable: true } },
   },
 };
@@ -32,6 +44,7 @@ const components = { BreadcrumbEllipsis, BreadcrumbLink, Breadcrumbs, HomeIcon, 
 
 export const Default: Story = {
   ...stories.Default,
+  decorators: [withPreventNavigation],
   render: (args) => ({
     components,
     setup: () => ({ args }),
@@ -82,9 +95,9 @@ export const WithRouter: Story = {
   }),
 };
 
-export const TestWithRouter: Story = {
-  ...WithRouter,
+export const Tests: Story = {
   tags: ['!autodocs', '!dev', 'skip-playwright'],
+  render: WithRouter.render,
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
     const home = canvas.getByRole('link', { name: 'Home' });
