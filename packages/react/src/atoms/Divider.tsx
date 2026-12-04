@@ -7,14 +7,14 @@
 import * as React from 'react';
 
 export type Props = {
-  orientation?: ValueOf<typeof Orientation>;
+  orientation?: Orientation;
   className?: string;
   styles?: Record<string, string>;
   id?: string;
   dataTestId?: string;
 };
 
-import type { Orientation, ValueOf } from './constants';
+import type { Orientation } from './constants';
 import { getOrientation } from './utilities';
 import classes from './Divider.styles';
 

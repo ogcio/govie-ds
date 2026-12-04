@@ -9,14 +9,14 @@ import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 export type Props = {
-  orientation?: ValueOf<typeof Orientation>;
+  orientation?: Orientation;
   className?: string;
   styles?: string | Record<string, string | number | null | undefined>;
   id?: string;
   dataTestId?: string;
 };
 
-import type { Orientation, ValueOf } from './constants';
+import type { Orientation } from './constants';
 import { getOrientation } from './utilities';
 import classes from './Divider.styles';
 

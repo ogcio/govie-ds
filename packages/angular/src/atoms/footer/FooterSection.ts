@@ -9,8 +9,8 @@ import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 export type Props = {
-  variant?: ValueOf<typeof SurfaceVariant>;
-  maxWidth?: ValueOf<typeof MaxWidth>;
+  variant?: SurfaceVariant;
+  maxWidth?: MaxWidth;
   className?: string;
   styles?: string | Record<string, string | number | null | undefined>;
   id?: string;
@@ -19,7 +19,7 @@ export type Props = {
 
 import { tv } from 'tailwind-variants';
 import { SurfaceVariant } from '../constants';
-import type { MaxWidth, ValueOf } from '../constants';
+import type { MaxWidth } from '../constants';
 import { clamp } from '../utilities';
 import CoreBox from '../Box';
 import CoreContainer from '../Container';

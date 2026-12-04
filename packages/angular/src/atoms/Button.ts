@@ -10,9 +10,9 @@ import { CommonModule } from '@angular/common';
 
 export type Props = {
   id?: string;
-  variant?: ValueOf<typeof Variant>;
-  appearance?: ValueOf<typeof Appearance>;
-  size?: ValueOf<typeof ButtonSize>;
+  variant?: Variant;
+  appearance?: Appearance;
+  size?: ButtonSize;
   disabled?: boolean;
   className?: string;
   onClick?: (event: any) => void;
@@ -48,7 +48,6 @@ const defaultProps: any = {
 
 import classes, { getAppearance, getSize, getVariant } from './Button.styles';
 import type { Appearance, ButtonSize, Variant } from './Button.styles';
-import type { ValueOf } from './constants';
 
 @Component({
   selector: 'core-button',

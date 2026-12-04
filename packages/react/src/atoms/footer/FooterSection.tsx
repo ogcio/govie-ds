@@ -7,8 +7,8 @@
 import * as React from 'react';
 
 export type Props = {
-  variant?: ValueOf<typeof SurfaceVariant>;
-  maxWidth?: ValueOf<typeof MaxWidth>;
+  variant?: SurfaceVariant;
+  maxWidth?: MaxWidth;
   children?: any;
   className?: string;
   styles?: Record<string, string>;
@@ -18,7 +18,7 @@ export type Props = {
 
 import { tv } from 'tailwind-variants';
 import { SurfaceVariant } from '../constants';
-import type { MaxWidth, ValueOf } from '../constants';
+import type { MaxWidth } from '../constants';
 import { clamp } from '../utilities';
 import CoreBox from '../Box';
 import CoreContainer from '../Container';

@@ -1,26 +1,30 @@
 import { tv } from 'tailwind-variants';
 
+export type Variant = 'default' | 'inline';
 export const Variant = {
   DEFAULT: 'default',
   INLINE: 'inline',
-} as const;
+} as const satisfies Record<string, Variant>;
 
+export type Underline = 'always' | 'hover' | 'none';
 export const Underline = {
   ALWAYS: 'always',
   HOVER: 'hover',
   NONE: 'none',
-} as const;
+} as const satisfies Record<string, Underline>;
 
+export type Appearance = 'default' | 'light' | 'inherit';
 export const Appearance = {
   DEFAULT: 'default',
   LIGHT: 'light',
   INHERIT: 'inherit',
-} as const;
+} as const satisfies Record<string, Appearance>;
 
+export type Visited = 'default' | 'none';
 export const Visited = {
   DEFAULT: 'default',
   NONE: 'none',
-} as const;
+} as const satisfies Record<string, Visited>;
 
 export default tv({
   base: [
