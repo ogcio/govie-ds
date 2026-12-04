@@ -1,6 +1,6 @@
 <gi-header ariaLabel="Site header">
   <gi-header-section variant="utility">
-    <gi-header-nav ariaLabel="Language">
+    <gi-header-nav label="Language">
       <li giHeaderNavItem>
         <a giHeaderNavLink lang="ga" routerLink="/gaeilge" routerLinkActive ariaCurrentWhenActive="page">Gaeilge</a>
       </li>
@@ -20,7 +20,7 @@
     <gi-header-title>
       <a giLink appearance="light" underline="none" routerLink="/">Department of Engagement</a>
     </gi-header-title>
-    <gi-header-nav ariaLabel="Primary navigation">
+    <gi-header-nav label="Primary navigation">
       @for (item of navigation; track item.url) {
         <li giHeaderNavItem visible="lg">
           <a giHeaderNavLink [routerLink]="item.url" routerLinkActive [ariaCurrentWhenActive]="true">

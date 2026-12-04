@@ -30,7 +30,7 @@ export const Default: StoryObj = {
     },
     template: `
       <gi-header-section>
-        <gi-header-nav ariaLabel="Primary navigation">
+        <gi-header-nav label="Primary navigation">
           <gi-header-nav-item-button
             [visible]="visible"
             [id]="id"
@@ -68,7 +68,7 @@ export const Directive: StoryObj = {
     },
     template: `
       <gi-header-section>
-        <gi-header-nav ariaLabel="Primary navigation">
+        <gi-header-nav label="Primary navigation">
           <li giHeaderNavItem [visible]="visible">
             <button giHeaderNavButton type="button" aria-expanded="false" (click)="onClick($event)">
               Search <gi-search-icon />

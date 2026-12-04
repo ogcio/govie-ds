@@ -78,7 +78,7 @@ export const Default: StoryObj = {
         [dataTestId]="dataTestId"
       >
         <gi-header-section variant="utility">
-          <gi-header-nav ariaLabel="Utility navigation" class="gi-text-sm">
+          <gi-header-nav label="Utility navigation" class="gi-text-sm">
             <gi-header-nav-item-link href="#" ariaLabel="Switch to Gaeilge">Gaeilge</gi-header-nav-item-link>
             <gi-header-nav-item-link href="#" ariaLabel="Switch to English">English</gi-header-nav-item-link>
           </gi-header-nav>
@@ -103,7 +103,7 @@ export const Default: StoryObj = {
             </gi-link>
           </gi-header-logo>
           <gi-header-title>Title</gi-header-title>
-          <gi-header-nav ariaLabel="Primary navigation">
+          <gi-header-nav label="Primary navigation">
             <gi-header-nav-item-link visible="lg" href="#">Departments</gi-header-nav-item-link>
             <gi-header-nav-item-link visible="lg" href="#">Services</gi-header-nav-item-link>
             <gi-header-nav-item-separator visible="md" />
@@ -148,7 +148,7 @@ export const Light: StoryObj = {
         [dataTestId]="dataTestId"
       >
         <gi-header-section variant="utility" appearance="light">
-          <gi-header-nav ariaLabel="Utility navigation" class="gi-text-sm">
+          <gi-header-nav label="Utility navigation" class="gi-text-sm">
             <gi-header-nav-item-link href="#" ariaLabel="Switch to Gaeilge">Gaeilge</gi-header-nav-item-link>
             <gi-header-nav-item-link href="#" ariaLabel="Switch to English">English</gi-header-nav-item-link>
           </gi-header-nav>
@@ -172,7 +172,7 @@ export const Light: StoryObj = {
             </gi-link>
           </gi-header-logo>
           <gi-header-title>Light Mode Title</gi-header-title>
-          <gi-header-nav ariaLabel="Primary navigation">
+          <gi-header-nav label="Primary navigation">
             <gi-header-nav-item-link visible="lg" href="#">Departments</gi-header-nav-item-link>
             <gi-header-nav-item-link visible="lg" href="#">Services</gi-header-nav-item-link>
             <gi-header-nav-item-separator visible="md" />
@@ -290,7 +290,7 @@ export const Desktop: StoryObj = {
         [dataTestId]="dataTestId"
       >
         <gi-header-section variant="utility">
-          <gi-header-nav ariaLabel="Utility navigation" class="gi-text-sm">
+          <gi-header-nav label="Utility navigation" class="gi-text-sm">
             <gi-header-nav-item-link href="#" ariaLabel="Switch to Gaeilge">Gaeilge</gi-header-nav-item-link>
             <gi-header-nav-item-link href="#" ariaLabel="Switch to English">English</gi-header-nav-item-link>
           </gi-header-nav>
@@ -314,7 +314,7 @@ export const Desktop: StoryObj = {
             </gi-link>
           </gi-header-logo>
           <gi-header-title>Title</gi-header-title>
-          <gi-header-nav ariaLabel="Primary navigation">
+          <gi-header-nav label="Primary navigation">
             <gi-header-nav-item-link href="#">Departments</gi-header-nav-item-link>
             <gi-header-nav-item-link href="#">Services</gi-header-nav-item-link>
             <gi-header-nav-item-separator />
@@ -387,7 +387,7 @@ export const MobileView: StoryObj = {
         [dataTestId]="dataTestId"
       >
         <gi-header-section variant="utility">
-          <gi-header-nav ariaLabel="Utility navigation" class="gi-text-sm">
+          <gi-header-nav label="Utility navigation" class="gi-text-sm">
             <gi-header-nav-item-link href="#" ariaLabel="Switch to Gaeilge">Gaeilge</gi-header-nav-item-link>
             <gi-header-nav-item-link href="#" ariaLabel="Switch to English">English</gi-header-nav-item-link>
           </gi-header-nav>
@@ -411,7 +411,7 @@ export const MobileView: StoryObj = {
             </gi-link>
           </gi-header-logo>
           <gi-header-title>Title</gi-header-title>
-          <gi-header-nav ariaLabel="Primary navigation">
+          <gi-header-nav label="Primary navigation">
             <gi-header-nav-item-button>
               Menu <gi-menu-icon />
             </gi-header-nav-item-button>
@@ -473,7 +473,7 @@ export const WithRouter: StoryObj = {
           [dataTestId]="dataTestId"
         >
           <gi-header-section variant="utility">
-            <gi-header-nav ariaLabel="Utility navigation" class="gi-text-sm">
+            <gi-header-nav label="Utility navigation" class="gi-text-sm">
               <li giHeaderNavItem>
                 <a giHeaderNavLink routerLink="." [queryParams]="{ lang: 'ga' }" aria-label="Switch to Gaeilge">Gaeilge</a>
               </li>
@@ -489,7 +489,7 @@ export const WithRouter: StoryObj = {
               </a>
             </gi-header-logo>
             <gi-header-title>Title</gi-header-title>
-            <gi-header-nav ariaLabel="Primary navigation">
+            <gi-header-nav label="Primary navigation">
               <li giHeaderNavItem>
                 <a giHeaderNavLink routerLink="/departments" routerLinkActive ariaCurrentWhenActive="page">Departments</a>
               </li>
