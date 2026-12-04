@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
-import HeaderNav from '@/atoms/header/HeaderNav';
+import HeaderNav from '@/HeaderNav';
 import HeaderNavItemLink from '@/HeaderNavItemLink';
 import HeaderSection from '@/atoms/header/HeaderSection';
 import * as itemStories from '@/atoms/storybook/HeaderNavItem.meta';
@@ -55,7 +55,7 @@ export const Default: Story = {
   tags: ['skip-playwright'],
   render: (props) => (
     <HeaderSection>
-      <HeaderNav ariaLabel="Primary navigation">
+      <HeaderNav label="Primary navigation">
         <HeaderNavItemLink {...props}>{props.children}</HeaderNavItemLink>
       </HeaderNav>
     </HeaderSection>
@@ -82,7 +82,7 @@ export const AsChild: Story = {
   },
   render: (props) => (
     <HeaderSection>
-      <HeaderNav ariaLabel="Primary Navigation">
+      <HeaderNav label="Primary Navigation">
         <HeaderNavItemLink {...props}>
           <CustomLink data-testid="custom-link" custom-var="some-other-var" href="/custom">
             Custom Link

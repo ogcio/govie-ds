@@ -6,7 +6,7 @@ import Header from '@/atoms/header/Header';
 import HeaderLogo from '@/atoms/header/HeaderLogo';
 import HeaderSection from '@/atoms/header/HeaderSection';
 import HeaderTitle from '@/atoms/header/HeaderTitle';
-import HeaderNav from '@/atoms/header/HeaderNav';
+import HeaderNav from '@/HeaderNav';
 import HeaderNavItem from '@/HeaderNavItem';
 import HeaderNavItemLink from '@/HeaderNavItemLink';
 import HeaderNavItemSeparator from '@/atoms/header/HeaderNavItemSeparator';
@@ -60,7 +60,7 @@ export const Default: Story = {
   render: (_props) => (
     <Header {..._props}>
       <HeaderSection variant="utility">
-        <HeaderNav ariaLabel="Utility navigation" className="gi-text-sm">
+        <HeaderNav label="Utility navigation" className="gi-text-sm">
           <HeaderNavItemLink ariaLabel="Switch to Gaeilge" href="#">
             Gaeilge
           </HeaderNavItemLink>
@@ -91,7 +91,7 @@ export const Default: Story = {
           </Link>
         </HeaderLogo>
         <HeaderTitle>Title</HeaderTitle>
-        <HeaderNav ariaLabel="Primary navigation">
+        <HeaderNav label="Primary navigation">
           <HeaderNavItemLink visible="lg" href="#">
             Departments
           </HeaderNavItemLink>
@@ -133,7 +133,7 @@ export const Light: Story = {
   render: (_props) => (
     <Header {..._props}>
       <HeaderSection variant="utility" appearance="light">
-        <HeaderNav ariaLabel="Utility navigation" className="gi-text-sm">
+        <HeaderNav label="Utility navigation" className="gi-text-sm">
           <HeaderNavItemLink ariaLabel="Switch to Gaeilge" href="#">
             Gaeilge
           </HeaderNavItemLink>
@@ -159,7 +159,7 @@ export const Light: Story = {
           </Link>
         </HeaderLogo>
         <HeaderTitle>Light Mode Title</HeaderTitle>
-        <HeaderNav ariaLabel="Primary navigation">
+        <HeaderNav label="Primary navigation">
           <HeaderNavItemLink visible="lg" href="#">
             Departments
           </HeaderNavItemLink>
@@ -256,7 +256,7 @@ export const Desktop: Story = {
   render: (_props) => (
     <Header {..._props}>
       <HeaderSection variant="utility">
-        <HeaderNav ariaLabel="Utility navigation" className="gi-text-sm">
+        <HeaderNav label="Utility navigation" className="gi-text-sm">
           <HeaderNavItemLink ariaLabel="Switch to Gaeilge" href="#">
             Gaeilge
           </HeaderNavItemLink>
@@ -286,7 +286,7 @@ export const Desktop: Story = {
           </Link>
         </HeaderLogo>
         <HeaderTitle>Title</HeaderTitle>
-        <HeaderNav ariaLabel="Primary navigation">
+        <HeaderNav label="Primary navigation">
           <HeaderNavItemLink href="#">Departments</HeaderNavItemLink>
           <HeaderNavItemLink href="#">Services</HeaderNavItemLink>
           <HeaderNavItemSeparator />
@@ -349,7 +349,7 @@ export const MobileView: Story = {
       <>
         <Header {..._props}>
           <HeaderSection variant="utility">
-            <HeaderNav ariaLabel="Utility navigation" className="gi-text-sm">
+            <HeaderNav label="Utility navigation" className="gi-text-sm">
               <HeaderNavItemLink ariaLabel="Switch to Gaeilge" href="#">
                 Gaeilge
               </HeaderNavItemLink>
@@ -379,7 +379,7 @@ export const MobileView: Story = {
               </Link>
             </HeaderLogo>
             <HeaderTitle>Title</HeaderTitle>
-            <HeaderNav ariaLabel="Primary navigation">
+            <HeaderNav label="Primary navigation">
               <HeaderNavItem onClick={() => toggle('drawer')} ariaExpanded={state.drawer}>
                 Menu <MenuIcon />
               </HeaderNavItem>
@@ -451,7 +451,7 @@ export const WithSearchAndDrawer: Story = {
               </Link>
             </HeaderLogo>
             <HeaderTitle>Title</HeaderTitle>
-            <HeaderNav ariaLabel="Primary navigation">
+            <HeaderNav label="Primary navigation">
               <HeaderNavItem
                 onClick={() => toggle('search')}
                 ariaExpanded={state.search}

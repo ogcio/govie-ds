@@ -20,7 +20,7 @@ export const ThemePreview = ({ colors }: ColorsMapProps) => {
       <div className="flex flex-col gap-8">
         <Header>
           <HeaderSection variant="utility">
-            <HeaderNav ariaLabel="Utilities">
+            <HeaderNav label="Utilities">
               <HeaderNavItem>English</HeaderNavItem>
               <HeaderNavItem>Gaeilge</HeaderNavItem>
             </HeaderNav>
@@ -30,7 +30,7 @@ export const ThemePreview = ({ colors }: ColorsMapProps) => {
               <LogoWhite />
             </HeaderLogo>
             <HeaderTitle>Example</HeaderTitle>
-            <HeaderNav ariaLabel="Primary">
+            <HeaderNav label="Primary">
               <HeaderNavItemLink href="#">Link 1</HeaderNavItemLink>
               <HeaderNavItemLink href="#">Link 2</HeaderNavItemLink>
               <HeaderNavItemLink href="#">Link 3</HeaderNavItemLink>
