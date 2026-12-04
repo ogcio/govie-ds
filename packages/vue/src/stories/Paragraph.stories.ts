@@ -4,7 +4,7 @@ import Box from '../Box.vue';
 import Paragraph from '../Paragraph.vue';
 import Stack from '../Stack.vue';
 import Text from '../Text.vue';
-import { Align, Size, Whitespace } from '../constants';
+import { Align, Size, Whitespace } from '../atoms/constants';
 import * as stories from '../atoms/storybook/Paragraph.meta';
 import argTypes from '../atoms/storybook/argTypes';
 
