@@ -1,5 +1,32 @@
 # Changelog
 
+## [0.9.0](https://github.com/ogcio/govie-ds/compare/vue-v0.8.0...vue-v0.9.0) (2026-12-04)
+
+
+### Features
+
+* **AB#46720:** drop download from the vue navigation links ([8da68bd](https://github.com/ogcio/govie-ds/commit/8da68bdf5244708761493353a5004e60413689ff))
+* **AB#46720:** type native attributes on the action wrappers ([a9ebd27](https://github.com/ogcio/govie-ds/commit/a9ebd27629702146eb4871c1631c8d72c39b561c))
+* **AB#46720:** type native attributes on the breadcrumbs wrappers ([6f997d1](https://github.com/ogcio/govie-ds/commit/6f997d106b35652f9bcdbc374383f9b85cdb24cb))
+* **AB#46720:** type native attributes on the footer wrappers ([1dd1469](https://github.com/ogcio/govie-ds/commit/1dd1469948cf8835d7e85aad6893769ae9fa3c45))
+* **AB#46720:** type native attributes on the header wrappers ([1379f69](https://github.com/ogcio/govie-ds/commit/1379f69bd01e5af8964517f7fedc1da94e337fb5))
+* **AB#46720:** type native attributes on the layout wrappers ([e1cf127](https://github.com/ogcio/govie-ds/commit/e1cf12788b92fc05aa1a9cc54f6f4a4b8b7bd221))
+* **AB#46720:** type native attributes on the pagination wrappers ([29bd2ed](https://github.com/ogcio/govie-ds/commit/29bd2ed97325e8cba52692fa1d82662294945197))
+* **AB#46720:** type native attributes on the sidenav wrappers ([f5718f7](https://github.com/ogcio/govie-ds/commit/f5718f7562492417a56747453202230745d46e33))
+* **AB#46720:** type native attributes on the typography wrappers ([bbfeb48](https://github.com/ogcio/govie-ds/commit/bbfeb481e3d022886c9e973022cca631567073af))
+* **AB#47851:** show story templates in the vue show code panel ([a92c4dd](https://github.com/ogcio/govie-ds/commit/a92c4dd9299260809911d026c09a0cb8b0c44a95))
+
+
+### Bug Fixes
+
+* **AB#45795:** clamp the page query in the vue pagination router story ([9e96a4c](https://github.com/ogcio/govie-ds/commit/9e96a4c354990d77b53f0ac88ed4d0dbd41a3a39))
+
+
+### Miscellaneous Chores
+
+* **AB#46720:** skip native attribute names in vue prop-name-casing ([814bc96](https://github.com/ogcio/govie-ds/commit/814bc96cb708658fb39deff5c324dcc0dc4315f3))
+* **AB#47976:** import lodash methods one by one in core ([414bc4a](https://github.com/ogcio/govie-ds/commit/414bc4a31b7e20f0c4d839a830a7171aae66d900))
+
 ## [0.8.0](https://github.com/ogcio/govie-ds/compare/vue-v0.7.0...vue-v0.8.0) (2026-12-01)
 
 

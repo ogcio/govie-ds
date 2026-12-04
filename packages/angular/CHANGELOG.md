@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.1](https://github.com/ogcio/govie-ds/compare/angular-v0.8.0...angular-v0.8.1) (2026-12-04)
+
+
+### Miscellaneous Chores
+
+* **AB#47976:** import lodash methods one by one in core ([414bc4a](https://github.com/ogcio/govie-ds/commit/414bc4a31b7e20f0c4d839a830a7171aae66d900))
+
 ## [0.8.0](https://github.com/ogcio/govie-ds/compare/angular-v0.7.0...angular-v0.8.0) (2026-12-01)
 
 

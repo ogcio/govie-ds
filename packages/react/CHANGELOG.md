@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.53.1](https://github.com/ogcio/govie-ds/compare/react-lib-v1.53.0...react-lib-v1.53.1) (2026-12-04)
+
+
+### Miscellaneous Chores
+
+* **AB#47976:** import lodash methods one by one in core ([414bc4a](https://github.com/ogcio/govie-ds/commit/414bc4a31b7e20f0c4d839a830a7171aae66d900))
+* **AB#47976:** import lodash methods one by one in react ([8ef7ccc](https://github.com/ogcio/govie-ds/commit/8ef7ccc47016d0fe5b3d10a5647002df4a01219e))
+
 ## [1.53.0](https://github.com/ogcio/govie-ds/compare/react-lib-v1.52.0...react-lib-v1.53.0) (2026-12-01)
 
 
