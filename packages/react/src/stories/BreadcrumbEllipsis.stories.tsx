@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import * as stories from '@/atoms/storybook/BreadcrumbEllipsis.meta';
 import BreadcrumbEllipsis from '@/breadcrumbs/BreadcrumbEllipsis';
+import Breadcrumbs from '@/breadcrumbs/Breadcrumbs';
 import { importNext } from './helpers';
 
 const meta = {
@@ -38,5 +39,9 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   ...stories.Default,
   tags: ['skip-playwright'],
-  render: (props) => <BreadcrumbEllipsis {...props} />,
+  render: (props) => (
+    <Breadcrumbs>
+      <BreadcrumbEllipsis {...props} />
+    </Breadcrumbs>
+  ),
 };
