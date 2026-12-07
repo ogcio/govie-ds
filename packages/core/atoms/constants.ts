@@ -1,5 +1,3 @@
-export type ValueOf<T> = T[keyof T];
-
 export type BreakpointKey = Breakpoint;
 
 export type ResponsiveValue<T> = T | Partial<Record<BreakpointKey, T>>;
