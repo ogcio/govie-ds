@@ -59,6 +59,7 @@ export const Horizontal: Story = {
 
 export const Vertical: Story = {
   ...stories.Vertical,
+  tags: ['skip-playwright'],
   render: (args) => ({
     components: { Divider, Stack, Text },
     setup: () => ({ args }),

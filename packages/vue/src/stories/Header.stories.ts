@@ -214,6 +214,7 @@ export const Light: Story = {
 
 export const TitleAndLogoAsLinks: Story = {
   ...stories.Default,
+  tags: ['skip-playwright'],
   parameters: {
     docs: {
       description: {

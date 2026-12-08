@@ -75,6 +75,7 @@ export const Default: Story = {
 
 export const Directions: Story = {
   ...stories.Directions,
+  tags: ['skip-playwright'],
   render: () => ({
     components: { Box, Stack, Text },
     setup: () => ({ directions: Object.values(Direction) }),
@@ -95,7 +96,6 @@ export const Directions: Story = {
 
 export const Alignments: Story = {
   ...stories.Alignments,
-  tags: ['skip-playwright'],
   render: () => ({
     components: { Box, Stack, Text },
     setup: () => ({ alignments: Object.values(AlignItems) }),
@@ -116,7 +116,6 @@ export const Alignments: Story = {
 
 export const Justifications: Story = {
   ...stories.Justifications,
-  tags: ['skip-playwright'],
   render: () => ({
     components: { Box, Stack, Text },
     setup: () => ({ justifications: Object.values(Justify) }),

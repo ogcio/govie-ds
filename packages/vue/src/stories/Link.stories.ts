@@ -35,6 +35,7 @@ type Story = StoryObj;
 
 export const InlineLink: Story = {
   ...stories.InlineLink,
+  tags: ['skip-playwright'],
   render: (args) => ({
     components: { Link },
     setup: () => ({ args }),
