@@ -2,11 +2,12 @@ import type { StoryContext, Renderer } from 'storybook/internal/types';
 import { within } from 'storybook/test';
 import argTypes from './argTypes';
 import { checker } from './utilities';
+import type { Props } from '../header/HeaderNav.lite';
+import type { Meta, Story } from './types';
 
 export const meta = {
   title: 'Layout/Header/HeaderNav',
   args: {
-    children: 'Nav items',
     id: 'header-nav-id',
     label: 'Primary navigation',
     dataTestId: 'header-nav',
@@ -30,7 +31,7 @@ export const meta = {
       },
     },
   },
-};
+} satisfies Meta<Props>;
 
 export const Default = {
   play: async ({ canvasElement, step, args }: StoryContext<Renderer>) => {
@@ -41,4 +42,4 @@ export const Default = {
     await check.attributes({ id: args.id, 'aria-label': args.label });
     await check.children();
   },
-};
+} satisfies Story<Props>;
