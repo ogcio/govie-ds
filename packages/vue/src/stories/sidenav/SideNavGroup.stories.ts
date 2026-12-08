@@ -127,55 +127,6 @@ export const ControlledOpen: Story = {
   }),
 };
 
-export const Uncontrolled: Story = {
-  tags: ['skip-playwright'],
-  args: {
-    dataTestId: 'side-nav-group-uncontrolled',
-  },
-  parameters: {
-    controls: { disable: true },
-    docs: {
-      description: {
-        story: 'Group with no `open` binding, starting closed.',
-      },
-    },
-  },
-  render: (args) => ({
-    components,
-    setup: () => ({ args }),
-    template: `
-      <SideNav class="gi-max-w-xs" aria-label="Side navigation">
-        <SideNavGroup :data-testid="args.dataTestId">
-          <template #label>Inbox</template>
-          <SideNavItem>Primary</SideNavItem>
-          <SideNavItem>Social</SideNavItem>
-        </SideNavGroup>
-      </SideNav>
-    `,
-  }),
-  play: async ({ canvasElement, step, args }) => {
-    const canvas = within(canvasElement);
-    const header = canvas.getByTestId(args.dataTestId);
-
-    await step('starts closed', async () => {
-      expect(header).toHaveAttribute('aria-expanded', 'false');
-      expect(canvas.getByText('Primary')).not.toBeVisible();
-    });
-
-    await step('clicking the header opens the group without a parent binding', async () => {
-      await userEvent.click(header);
-      expect(header).toHaveAttribute('aria-expanded', 'true');
-      expect(canvas.getByText('Primary')).toBeVisible();
-    });
-
-    await step('clicking again closes it', async () => {
-      await userEvent.click(header);
-      expect(header).toHaveAttribute('aria-expanded', 'false');
-      expect(canvas.getByText('Primary')).not.toBeVisible();
-    });
-  },
-};
-
 export const TestEvents: TestStory = {
   tags: ['!autodocs', '!dev', 'skip-playwright'],
   args: {
@@ -196,12 +147,21 @@ export const TestEvents: TestStory = {
     `,
   }),
   play: async ({ canvasElement, step, args }) => {
-    const header = within(canvasElement).getByTestId(args.dataTestId);
+    const canvas = within(canvasElement);
+    const header = canvas.getByTestId(args.dataTestId);
 
-    await step('update:open emits the new state on each toggle, even when open is unbound', async () => {
+    await step('the group toggles itself and emits update:open when open is unbound', async () => {
+      expect(header).toHaveAttribute('aria-expanded', 'false');
+      expect(canvas.getByText('Primary')).not.toBeVisible();
+
       await userEvent.click(header);
+      expect(header).toHaveAttribute('aria-expanded', 'true');
+      expect(canvas.getByText('Primary')).toBeVisible();
       expect(args['onUpdate:open']).toHaveBeenLastCalledWith(true);
+
       await userEvent.click(header);
+      expect(header).toHaveAttribute('aria-expanded', 'false');
+      expect(canvas.getByText('Primary')).not.toBeVisible();
       expect(args['onUpdate:open']).toHaveBeenLastCalledWith(false);
     });
 
