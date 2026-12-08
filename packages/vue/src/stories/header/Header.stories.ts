@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import omit from 'lodash/omit';
 import { ref } from 'vue';
-import * as stories from '../atoms/storybook/Header.meta';
-import argTypes from '../atoms/storybook/argTypes';
+import * as stories from '../../atoms/storybook/Header.meta';
+import argTypes from '../../atoms/storybook/argTypes';
 import {
   Divider,
   Header,
@@ -16,9 +16,9 @@ import {
   Link,
   Stack,
   Text,
-} from '../index';
-import { InfoIcon, LogoutIcon, MenuIcon, MicIcon, SearchIcon } from '../icons';
-import { LogoBlack, LogoHarpBlack, LogoHarpWhite, LogoWhite } from '../logos';
+} from '../../index';
+import { InfoIcon, LogoutIcon, MenuIcon, MicIcon, SearchIcon } from '../../icons';
+import { LogoBlack, LogoHarpBlack, LogoHarpWhite, LogoWhite } from '../../logos';
 
 const meta: Meta = {
   ...stories.meta,
