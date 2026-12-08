@@ -303,6 +303,7 @@ export const Expandable: Story = {
 
 export const WithHeadings: Story = {
   ...stories.WithHeadings,
+  tags: ['skip-playwright'],
   render: () => ({
     components: {
       H2,

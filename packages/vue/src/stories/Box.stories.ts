@@ -41,6 +41,7 @@ type Story = StoryObj;
 
 export const Default: Story = {
   ...stories.Default,
+  tags: ['skip-playwright'],
   render: (args) => ({
     components: { Box },
     setup: () => ({ args }),

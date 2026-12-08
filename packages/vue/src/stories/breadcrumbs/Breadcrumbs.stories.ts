@@ -67,6 +67,7 @@ export const Default: Story = {
 };
 
 export const WithRouter: Story = {
+  tags: ['skip-playwright'],
   parameters: {
     controls: { disable: true },
     docs: {

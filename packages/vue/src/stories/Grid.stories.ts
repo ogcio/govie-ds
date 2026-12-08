@@ -66,7 +66,6 @@ export const Default: Story = {
 
 export const ResponsiveGap: Story = {
   ...stories.ResponsiveGap,
-  tags: ['skip-playwright'],
   render: (args) => ({
     components: { Grid },
     setup: () => ({ args }),

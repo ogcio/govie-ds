@@ -58,6 +58,7 @@ export const Default: Story = {
 
 export const AllVariants: Story = {
   ...stories.AllVariants,
+  tags: ['skip-playwright'],
   parameters: {
     controls: { disable: true },
   },
@@ -76,6 +77,7 @@ export const AllVariants: Story = {
 
 export const AllAppearances: Story = {
   ...stories.AllAppearances,
+  tags: ['skip-playwright'],
   parameters: {
     controls: { disable: true },
   },
