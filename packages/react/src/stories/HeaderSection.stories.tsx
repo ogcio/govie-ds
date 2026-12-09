@@ -16,10 +16,18 @@ const meta = {
   },
   title: 'Layout/Header/HeaderSection',
   component: HeaderSection,
+  // Temporary measure: the utility variant is hidden below the `lg` breakpoint, so force every section visible
+  // on small Storybook viewports. Kept in a decorator so the override stays out of the docs code snippet.
+  decorators: (Story) => (
+    <div className="[&_.gi-header-section]:!gi-block">
+      <Story />
+    </div>
+  ),
   parameters: {
     ...stories.meta.parameters,
     docs: {
       ...stories.meta.parameters.docs,
+      source: { excludeDecorators: true },
       description: {
         component: `${stories.meta.parameters.docs.description.component}\n\nThis is the recommended HeaderSection component for new projects. It is available via the \`next\` entry point of the React package:\n\n\`\`\`tsx\nimport { HeaderSection } from "@ogcio/design-system-react/next";\n\`\`\``,
       },
