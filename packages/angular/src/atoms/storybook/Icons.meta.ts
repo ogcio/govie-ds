@@ -411,7 +411,7 @@ export const iconList = {
     },
   ],
 };
-export const iconsMeta = {
+export const meta = {
   title: 'Foundation/Icons',
   args: {
     size: 48,
@@ -448,7 +448,6 @@ export const iconsMeta = {
   },
 };
 export const Default = {
-  args: iconsMeta.args,
   play: async ({ canvasElement, step }: StoryContext<Renderer>) => {
     const canvas = within(canvasElement as HTMLElement);
     const { base, navigation, social } = iconList;

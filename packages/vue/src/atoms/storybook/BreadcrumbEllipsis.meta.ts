@@ -8,7 +8,7 @@ import { within, expect } from 'storybook/test';
 import argTypes from './argTypes';
 import type { Props } from '../breadcrumbs/BreadcrumbEllipsis.vue';
 import type { Meta, Story } from './types';
-import { iconsMeta } from './Icons.meta';
+import { meta as icons } from './Icons.meta';
 export const meta = {
   title: 'Navigation/Breadcrumbs/BreadcrumbEllipsis',
   args: {
@@ -16,10 +16,10 @@ export const meta = {
   },
   argTypes: {
     id: argTypes.id,
-    color: iconsMeta.argTypes.color,
-    size: iconsMeta.argTypes.size,
+    color: icons.argTypes.color,
+    size: icons.argTypes.size,
     dataTestId: argTypes.dataTestId,
-    label: iconsMeta.argTypes.label,
+    label: icons.argTypes.label,
   },
   parameters: {
     docs: {
