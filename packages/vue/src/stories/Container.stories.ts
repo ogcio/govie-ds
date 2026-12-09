@@ -115,8 +115,8 @@ export const AllMaxWidths: Story = {
     components: { Container, Stack, Text },
     setup: () => ({ maxWidths: Object.values(MaxWidth) }),
     template: `
-      <Stack :gap="8">
-        <Stack v-for="maxWidth in maxWidths" :key="maxWidth" :gap="2">
+      <Stack :gap="8" align="stretch">
+        <Stack v-for="maxWidth in maxWidths" :key="maxWidth" :gap="2" align="stretch">
           <Text class="gi-font-bold">{{ maxWidth }}</Text>
           <Container
             :max-width="maxWidth"
