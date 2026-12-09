@@ -1,16 +1,16 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { LogoBlack, LogoGoldGreen, LogoGoldWhite, LogoHarpBlack, LogoHarpWhite, LogoWhite } from '@/logos';
-import { logosMeta, Default as logosDefault } from '../atoms/storybook/Logos.meta';
+import * as stories from '../atoms/storybook/Logos.meta';
 
 const meta: Meta = {
-  ...logosMeta,
+  ...stories.meta,
   title: 'Foundation/Logos',
 };
 
 export default meta;
 
 export const Default: StoryObj = {
-  ...logosDefault,
+  ...stories.Default,
   render: (args) => ({
     props: args,
     moduleMetadata: {
