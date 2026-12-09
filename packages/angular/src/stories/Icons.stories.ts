@@ -1,26 +1,26 @@
 import _ from 'lodash';
 import type { Meta, StoryObj } from '@storybook/angular-vite';
-import { iconsMeta, Default as iconsDefault, iconList } from '../atoms/storybook/Icons.meta';
+import * as stories from '../atoms/storybook/Icons.meta';
 
 const meta: Meta = {
-  ...iconsMeta,
+  ...stories.meta,
   title: 'Foundation/Icons',
 };
 
 export default meta;
 
 export const Default: StoryObj = {
-  ...iconsDefault,
+  ...stories.Default,
   render: (props) => {
     return {
       props,
       moduleMetadata: {
-        imports: _.map(_.flatMap(iconList), 'Component'),
+        imports: _.map(_.flatMap(stories.iconList), 'Component'),
       },
       template: `
         <div class="gi-flex gi-flex-col gi-gap-8">
           ${_.map(
-            iconList,
+            stories.iconList,
             (icons, key) => `
             <div class="gi-flex gi-flex-col gi-gap-8">
               <h2 class="gi-text-lg gi-font-bold gi-mb-8 gi-underline gi-text-center">${_.startCase(key)}</h2>

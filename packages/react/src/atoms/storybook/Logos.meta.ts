@@ -7,7 +7,7 @@
 import type { ArgTypes, StoryContext, Renderer } from 'storybook/internal/types';
 import { within, expect } from 'storybook/test';
 import type { BaseSVGProps } from '../icons/types';
-export const logosMeta = {
+export const meta = {
   title: 'Foundation/Logos',
   args: {
     label: '',
@@ -36,7 +36,6 @@ export const logosMeta = {
   },
 };
 export const Default = {
-  args: logosMeta.args,
   play: async ({ canvasElement, step }: StoryContext<Renderer>) => {
     const canvas = within(canvasElement as HTMLElement);
     await step('renders Logo Black', async () => {
