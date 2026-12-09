@@ -121,8 +121,8 @@ export const Justifications: Story = {
     components: { Box, Stack, Text },
     setup: () => ({ justifications: Object.values(Justify) }),
     template: `
-      <Stack :gap="6">
-        <Stack v-for="justify in justifications" :key="justify" :gap="2">
+      <Stack :gap="6" align="stretch">
+        <Stack v-for="justify in justifications" :key="justify" :gap="2" align="stretch">
           <Text class="gi-font-bold">{{ justify }}</Text>
           <Stack direction="row" :gap="2" :justify="justify" :data-testid="'stack-justify-' + justify">
             <Box class="${ITEM_CLASSES}">Item 1</Box>
