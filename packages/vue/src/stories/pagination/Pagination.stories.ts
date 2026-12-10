@@ -2,10 +2,17 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import clamp from 'lodash/clamp';
 import { computed, ref } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
-import * as stories from '../atoms/storybook/Pagination.meta';
-import argTypes from '../atoms/storybook/argTypes';
-import { Pagination, PaginationButton, PaginationEllipsis, PaginationLink, getPaginationList } from '../index';
-import { ArrowBackwardIcon, ArrowForwardIcon } from '../icons';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
+import * as stories from '../../atoms/storybook/Pagination.meta';
+import argTypes from '../../atoms/storybook/argTypes';
+import Pagination from '../../pagination/Pagination.vue';
+import PaginationButton from '../../pagination/PaginationButton.vue';
+import PaginationEllipsis from '../../pagination/PaginationEllipsis.vue';
+import PaginationLink from '../../pagination/PaginationLink.vue';
+import Stack from '../../Stack.vue';
+import { getPaginationList } from '../../atoms/pagination/utils';
+import { ArrowBackwardIcon, ArrowForwardIcon } from '../../icons';
+import { withPreventNavigation } from '../utils';
 
 const meta: Meta = {
   ...stories.meta,
@@ -21,7 +28,16 @@ const meta: Meta = {
       ...argTypes.style,
       table: { type: { summary: 'string | object | array' } },
     },
-    // The shared play reads `dataTestId` from the story args; the template binds it as `data-testid`.
+    attributes: {
+      name: 'Attributes',
+      control: false,
+      description: 'This component also supports all native `<nav>` HTML attributes.',
+      table: { type: { summary: 'HTMLAttributes' } },
+    },
+    // Native attributes on the `<nav>`, covered by the "Attributes" row.
+    id: { table: { disable: true } },
+    ariaLabel: { table: { disable: true } },
+    ariaLabelledBy: { table: { disable: true } },
     dataTestId: { table: { disable: true } },
   },
 };
@@ -64,7 +80,54 @@ export const Default: Story = {
   }),
 };
 
+export const PaginationList: Story = {
+  ...stories.PaginationList,
+  decorators: [withPreventNavigation],
+  render: () => ({
+    components: {
+      ArrowBackwardIcon,
+      ArrowForwardIcon,
+      Pagination,
+      PaginationButton,
+      PaginationEllipsis,
+      PaginationLink,
+      Stack,
+    },
+    setup() {
+      const lists = [1, 5, TOTAL].map((current) => ({ current, pages: getPaginationList({ current, total: TOTAL }) }));
+      return { lists, total: TOTAL };
+    },
+    template: `
+      <Stack align="center" :gap="2">
+        <Pagination v-for="list in lists" :key="list.current" :aria-label="'Page ' + list.current + ' of ' + total">
+          <PaginationButton v-if="list.current === 1" class="gi-flex gi-gap-2" disabled>
+            <ArrowBackwardIcon />
+            Previous
+          </PaginationButton>
+          <PaginationLink v-else class="gi-flex gi-gap-2" href="#">
+            <ArrowBackwardIcon />
+            Previous
+          </PaginationLink>
+          <template v-for="(page, index) in list.pages" :key="page === -1 ? 'ellipsis-' + index : page">
+            <PaginationEllipsis v-if="page === -1" />
+            <PaginationLink v-else href="#" :current="page === list.current">{{ page }}</PaginationLink>
+          </template>
+          <PaginationButton v-if="list.current === total" class="gi-flex gi-gap-2" disabled>
+            Next
+            <ArrowForwardIcon />
+          </PaginationButton>
+          <PaginationLink v-else class="gi-flex gi-gap-2" href="#">
+            Next
+            <ArrowForwardIcon />
+          </PaginationLink>
+        </Pagination>
+      </Stack>
+    `,
+  }),
+};
+
 export const WithRouter: Story = {
+  tags: ['skip-playwright'],
   parameters: {
     controls: { disable: true },
     docs: {
@@ -124,4 +187,24 @@ export const WithRouter: Story = {
       </Pagination>
     `,
   }),
+};
+
+export const Tests: Story = {
+  tags: ['!autodocs', '!dev', 'skip-playwright'],
+  render: WithRouter.render,
+  play: async ({ canvasElement, step }) => {
+    const canvas = within(canvasElement);
+
+    await step('the design system links carry the router hrefs', async () => {
+      expect(canvas.getByRole('link', { name: '2' }).getAttribute('href')).toBe('/?page=2');
+      expect(canvas.getByRole('link', { name: 'Next' }).getAttribute('href')).toBe('/?page=2');
+    });
+
+    await step('clicking a page link navigates through the router and moves the current page', async () => {
+      await userEvent.click(canvas.getByRole('link', { name: '5' }));
+      await waitFor(() => expect(canvas.getByRole('link', { name: '5' })).toHaveAttribute('aria-current', 'page'));
+      expect(canvas.getByRole('link', { name: '1' })).not.toHaveAttribute('aria-current');
+      expect(canvas.getByRole('link', { name: 'Previous' }).getAttribute('href')).toBe('/?page=4');
+    });
+  },
 };
