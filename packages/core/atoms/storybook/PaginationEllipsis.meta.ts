@@ -4,13 +4,11 @@ import argTypes from './argTypes';
 import { iconsMeta } from './Icons.meta';
 import type { Meta, Story } from './types';
 
-export const ELLIPSIS_TESTID = 'pagination-ellipsis';
-
 export const meta = {
   title: 'Navigation/Pagination/PaginationEllipsis',
   args: {
     id: 'pagination-ellipsis-id',
-    dataTestId: ELLIPSIS_TESTID,
+    dataTestId: 'pagination-ellipsis',
   },
   argTypes: {
     id: argTypes.id,
@@ -30,14 +28,17 @@ export const meta = {
 } satisfies Meta<Props>;
 
 export const Default = {
+  args: {
+    label: 'Pages 6 to 9',
+  },
   play: async ({ canvasElement, step, args }) => {
     const canvas = within(canvasElement);
 
-    await step('renders a decorative icon inside a list item', async () => {
-      const icon = canvas.getByTestId(ELLIPSIS_TESTID);
+    await step('names the icon from its label', async () => {
+      const icon = canvas.getByRole('img', { name: args.label });
       expect(icon).toHaveAttribute('id', args.id);
-      expect(icon).toHaveAttribute('aria-hidden', 'true');
-      expect(icon.closest('li')).toBeInTheDocument();
+      expect(icon).toHaveAttribute('aria-label', args.label);
+      expect(icon.closest('li')).not.toHaveAttribute('aria-hidden');
     });
   },
 } satisfies Story<Props>;
