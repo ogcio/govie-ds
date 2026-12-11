@@ -1,5 +1,26 @@
 # Changelog
 
+## [1.54.0](https://github.com/ogcio/govie-ds/compare/react-lib-v1.53.0...react-lib-v1.54.0) (2026-12-11)
+
+
+### Features
+
+* **AB#42228:** show the primary vue story once on its docs page ([0b9aecd](https://github.com/ogcio/govie-ds/commit/0b9aecd16415963dd32a621d685a63136f184edf))
+* **AB#42228:** update SideNav descriptions and add a SideNavItemLink Selected story ([9f89561](https://github.com/ogcio/govie-ds/commit/9f895618e8ef1c5330a3429924867866483059d2))
+* **AB#42233:** check the labelled breadcrumb ellipsis in the shared stories ([1efccb6](https://github.com/ogcio/govie-ds/commit/1efccb60b38b4f29deca355be1a17063a39d4264))
+* **AB#46057:** require a label on the core header navigation ([7fe6d03](https://github.com/ogcio/govie-ds/commit/7fe6d03d7ee37dc18821c36383bde029011881d3))
+* **AB#46057:** require a label on the React header navigation ([b4d2bc2](https://github.com/ogcio/govie-ds/commit/b4d2bc235aeb47f0ab9affddfa5645916f1fae35))
+
+
+### Miscellaneous Chores
+
+* **AB#42190:** declare scale types as literal unions ([d00a770](https://github.com/ogcio/govie-ds/commit/d00a7701d4d5bb67e73cb47d6a612c3ba96bdb25))
+* **AB#42190:** remove the unused ValueOf type ([7fb1993](https://github.com/ogcio/govie-ds/commit/7fb19933dd6041542cf5bf6d4dc64037ddefc4af))
+* **AB#42190:** use the Size type in the normalizeSize function ([85089c6](https://github.com/ogcio/govie-ds/commit/85089c6b214a1926c323eb1e68764ea3dbbd40eb))
+* **AB#44544:** add a label to the shared pagination ellipsis story ([253efcb](https://github.com/ogcio/govie-ds/commit/253efcbcf254b4cd8b029cbffdaec35d8348370a))
+* **AB#47976:** import lodash methods one by one in core ([414bc4a](https://github.com/ogcio/govie-ds/commit/414bc4a31b7e20f0c4d839a830a7171aae66d900))
+* **AB#47976:** import lodash methods one by one in react ([8ef7ccc](https://github.com/ogcio/govie-ds/commit/8ef7ccc47016d0fe5b3d10a5647002df4a01219e))
+
 ## [1.53.0](https://github.com/ogcio/govie-ds/compare/react-lib-v1.52.0...react-lib-v1.53.0) (2026-12-01)
 
 
