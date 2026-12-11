@@ -1,5 +1,52 @@
 # Changelog
 
+## [0.9.0](https://github.com/ogcio/govie-ds/compare/vue-v0.8.0...vue-v0.9.0) (2026-12-11)
+
+
+### Features
+
+* **AB#41188:** publish the Vue package to npm from CI ([671f826](https://github.com/ogcio/govie-ds/commit/671f8264621390ba5e3e79fb700f5193b5091caf))
+* **AB#42228:** add Vue stories ([e776a7e](https://github.com/ogcio/govie-ds/commit/e776a7e358e989b4e3978a18ff5cfc0c924e6c77))
+* **AB#42228:** drop the vue uncontrolled side nav group story ([c6f8123](https://github.com/ogcio/govie-ds/commit/c6f81233d54b00606fb0ebccecb9e66fc1b08251))
+* **AB#42228:** show the primary vue story once on its docs page ([0b9aecd](https://github.com/ogcio/govie-ds/commit/0b9aecd16415963dd32a621d685a63136f184edf))
+* **AB#42228:** update SideNav descriptions and add a SideNavItemLink Selected story ([9f89561](https://github.com/ogcio/govie-ds/commit/9f895618e8ef1c5330a3429924867866483059d2))
+* **AB#42233:** add the Vue stories for the breadcrumbs family ([5093a3f](https://github.com/ogcio/govie-ds/commit/5093a3fdedf30c0a1b8e2d5ed14ba96ebb7bcaa5))
+* **AB#42233:** check the labelled breadcrumb ellipsis in the shared stories ([1efccb6](https://github.com/ogcio/govie-ds/commit/1efccb60b38b4f29deca355be1a17063a39d4264))
+* **AB#44544:** add the Vue stories for the pagination family ([b28b6c3](https://github.com/ogcio/govie-ds/commit/b28b6c348fb624141740d1f115c7359ab31af4f9))
+* **AB#46057:** require a label on the core header navigation ([7fe6d03](https://github.com/ogcio/govie-ds/commit/7fe6d03d7ee37dc18821c36383bde029011881d3))
+* **AB#46057:** require a label on the Vue header navigation ([f1a3806](https://github.com/ogcio/govie-ds/commit/f1a38062b322abb980a46f417a1cc2477bfe0b8f))
+* **AB#46235:** add the Vue stories for the layout family ([1bc82fb](https://github.com/ogcio/govie-ds/commit/1bc82fb498e800dfeca3a378bb77a291605cc57b))
+* **AB#46235:** document html attributes in the vue layout stories ([1927b28](https://github.com/ogcio/govie-ds/commit/1927b28f1a3f8a732d44ac6456c4eefa29a3bf8b))
+* **AB#46720:** drop download from the vue navigation links ([8da68bd](https://github.com/ogcio/govie-ds/commit/8da68bdf5244708761493353a5004e60413689ff))
+* **AB#46720:** type native attributes on the action wrappers ([a9ebd27](https://github.com/ogcio/govie-ds/commit/a9ebd27629702146eb4871c1631c8d72c39b561c))
+* **AB#46720:** type native attributes on the breadcrumbs wrappers ([6f997d1](https://github.com/ogcio/govie-ds/commit/6f997d106b35652f9bcdbc374383f9b85cdb24cb))
+* **AB#46720:** type native attributes on the footer wrappers ([1dd1469](https://github.com/ogcio/govie-ds/commit/1dd1469948cf8835d7e85aad6893769ae9fa3c45))
+* **AB#46720:** type native attributes on the header wrappers ([1379f69](https://github.com/ogcio/govie-ds/commit/1379f69bd01e5af8964517f7fedc1da94e337fb5))
+* **AB#46720:** type native attributes on the layout wrappers ([e1cf127](https://github.com/ogcio/govie-ds/commit/e1cf12788b92fc05aa1a9cc54f6f4a4b8b7bd221))
+* **AB#46720:** type native attributes on the pagination wrappers ([29bd2ed](https://github.com/ogcio/govie-ds/commit/29bd2ed97325e8cba52692fa1d82662294945197))
+* **AB#46720:** type native attributes on the sidenav wrappers ([f5718f7](https://github.com/ogcio/govie-ds/commit/f5718f7562492417a56747453202230745d46e33))
+* **AB#46720:** type native attributes on the typography wrappers ([bbfeb48](https://github.com/ogcio/govie-ds/commit/bbfeb481e3d022886c9e973022cca631567073af))
+* **AB#47851:** show story templates in the vue show code panel ([a92c4dd](https://github.com/ogcio/govie-ds/commit/a92c4dd9299260809911d026c09a0cb8b0c44a95))
+
+
+### Bug Fixes
+
+* **AB#44668:** stretch the rows of the Vue Stack and Container matrices ([5e00826](https://github.com/ogcio/govie-ds/commit/5e00826144cd99754e18bd3dfc5a392bbbcadf8d))
+* **AB#45795:** clamp the page query in the vue pagination router story ([9e96a4c](https://github.com/ogcio/govie-ds/commit/9e96a4c354990d77b53f0ac88ed4d0dbd41a3a39))
+
+
+### Miscellaneous Chores
+
+* **AB#42190:** declare scale types as literal unions ([d00a770](https://github.com/ogcio/govie-ds/commit/d00a7701d4d5bb67e73cb47d6a612c3ba96bdb25))
+* **AB#42190:** remove excessive exports from the Vue package ([384ffff](https://github.com/ogcio/govie-ds/commit/384ffffcd3ec6109d7a0c63d8366f2f979c078c4))
+* **AB#42190:** remove the unused ValueOf type ([7fb1993](https://github.com/ogcio/govie-ds/commit/7fb19933dd6041542cf5bf6d4dc64037ddefc4af))
+* **AB#44544:** add a label to the shared pagination ellipsis story ([253efcb](https://github.com/ogcio/govie-ds/commit/253efcbcf254b4cd8b029cbffdaec35d8348370a))
+* **AB#44668:** add Playwright visual regression for the Vue Storybook ([f8ba553](https://github.com/ogcio/govie-ds/commit/f8ba5532ff982b5c6b6500f832eabccd6f1f2e55))
+* **AB#44668:** add visual baselines for the Vue stories ([89792d1](https://github.com/ogcio/govie-ds/commit/89792d15090cd15109b07e64a59ef61fe24175b8))
+* **AB#44668:** limit the Vue visual check to stories with unique cases ([625b1c8](https://github.com/ogcio/govie-ds/commit/625b1c806612d29c6bdf1c88bbd24ee95e4947d2))
+* **AB#46720:** skip native attribute names in vue prop-name-casing ([814bc96](https://github.com/ogcio/govie-ds/commit/814bc96cb708658fb39deff5c324dcc0dc4315f3))
+* **AB#47976:** import lodash methods one by one in core ([414bc4a](https://github.com/ogcio/govie-ds/commit/414bc4a31b7e20f0c4d839a830a7171aae66d900))
+
 ## [0.8.0](https://github.com/ogcio/govie-ds/compare/vue-v0.7.0...vue-v0.8.0) (2026-12-01)
 
 

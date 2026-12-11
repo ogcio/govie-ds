@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.51.0](https://github.com/ogcio/govie-ds/compare/docs-v1.50.1...docs-v1.51.0) (2026-12-11)
+
+
+### Features
+
+* **AB#46057:** require a label on the React header navigation ([b4d2bc2](https://github.com/ogcio/govie-ds/commit/b4d2bc235aeb47f0ab9affddfa5645916f1fae35))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @ogcio/design-system-react bumped to 1.54.0
+
 ## [1.50.1](https://github.com/ogcio/govie-ds/compare/docs-v1.50.0...docs-v1.50.1) (2026-12-01)
 
 
