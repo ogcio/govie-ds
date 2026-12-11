@@ -7,7 +7,7 @@
 import { within, expect } from 'storybook/test';
 import type { Props } from '../pagination/PaginationEllipsis';
 import argTypes from './argTypes';
-import { iconsMeta } from './Icons.meta';
+import { meta as icons } from './Icons.meta';
 import type { Meta, Story } from './types';
 export const meta = {
   title: 'Navigation/Pagination/PaginationEllipsis',
@@ -17,9 +17,9 @@ export const meta = {
   },
   argTypes: {
     id: argTypes.id,
-    size: iconsMeta.argTypes.size,
-    color: iconsMeta.argTypes.color,
-    label: iconsMeta.argTypes.label,
+    size: icons.argTypes.size,
+    color: icons.argTypes.color,
+    label: icons.argTypes.label,
     dataTestId: argTypes.dataTestId,
   },
   parameters: {
