@@ -1,11 +1,12 @@
 import type { StoryContext, Renderer } from 'storybook/internal/types';
 import { within, expect } from 'storybook/test';
 import argTypes from './argTypes';
+import type { Props } from '../header/HeaderLogo.lite';
+import type { Meta, Story } from './types';
 
 export const meta = {
   title: 'Layout/Header/HeaderLogo',
   args: {
-    children: undefined,
     id: 'header-logo-id',
     dataTestId: 'header-logo',
   },
@@ -20,7 +21,7 @@ export const meta = {
       },
     },
   },
-};
+} satisfies Meta<Props>;
 
 export const Default = {
   play: async ({ canvasElement, step, args }: StoryContext<Renderer>) => {
@@ -30,4 +31,4 @@ export const Default = {
       expect(canvas.getByTestId(args.dataTestId)).toBeInTheDocument();
     });
   },
-};
+} satisfies Story<Props>;
