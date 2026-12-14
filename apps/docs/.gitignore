@@ -40,4 +40,3 @@ next-env.d.ts
 styles.css
 theme.css
 *.umd.js
-*storybook.log
