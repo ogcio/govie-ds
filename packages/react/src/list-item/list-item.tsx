@@ -2,10 +2,9 @@ import type { AnchorHTMLAttributes } from 'react';
 import { cn } from '@/cn.js';
 import Anchor from '@/primitives/anchor.js';
 
-export type ListItemProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
+export type ListItemProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'slot'> & {
   label?: string;
   action?: () => void;
-  href?: string;
   external?: boolean;
   bold?: boolean;
   slot?: React.ReactNode;
