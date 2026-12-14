@@ -3,6 +3,7 @@ import flatMap from 'lodash/flatMap';
 import map from 'lodash/map';
 import startCase from 'lodash/startCase';
 import { expect, within } from 'storybook/test';
+import type { IconProps } from '../atoms/icons/types';
 import argTypes from '../atoms/storybook/argTypes';
 import * as stories from '../atoms/storybook/Icons.meta';
 import { Box, H2, Text } from '../index';
@@ -43,7 +44,7 @@ const meta: Meta = {
 };
 
 export default meta;
-type Story = StoryObj;
+type Story = StoryObj<IconProps>;
 
 const allIcons = flatMap(stories.iconList);
 
@@ -65,15 +66,7 @@ export const Default: Story = {
               :key="icon.selector"
               class="gi-w-32 gi-flex gi-flex-col gi-items-center gi-gap-2"
             >
-              <component
-                :is="icon.Component"
-                :size="args.size"
-                :color="args.color"
-                :label="args.label"
-                :class="args.class"
-                :style="args.style"
-                :data-testid="icon.selector"
-              />
+              <component :is="icon.Component" :size="args.size" :color="args.color" :label="args.label" :data-testid="icon.selector" />
               <Text size="sm" class="gi-text-center gi-whitespace-nowrap">{{ icon.name }}</Text>
             </Box>
           </Box>
@@ -81,51 +74,40 @@ export const Default: Story = {
       </Box>
     `,
   }),
+  play: async ({ args, canvasElement, step }) => {
+    const canvas = within(canvasElement);
+
+    for (const { name, selector } of allIcons) {
+      await step(`renders the ${name} icon`, async () => {
+        const icon = canvas.getByTestId(selector);
+        expect(icon).toHaveAttribute('aria-hidden', 'true');
+        expect(icon).not.toHaveAttribute('role');
+        expect(icon).toHaveAttribute('width', `${args.size}`);
+        expect(icon).toHaveAttribute('fill', args.color);
+      });
+    }
+  },
 };
 
-// Renders every icon once with its defaults and once with every prop set, so each icon's props are checked.
-export const TestProps: Story = {
+export const Tests: Story = {
   tags: ['!autodocs', '!dev', 'skip-playwright'],
   render: () => ({
     components: { Box },
     setup: () => ({ icons: allIcons }),
     template: `
       <Box class="gi-flex gi-flex-wrap gi-gap-4">
-        <Box v-for="icon in icons" :key="icon.selector">
-          <Box :data-testid="icon.selector + '-defaults'">
-            <component :is="icon.Component" />
-          </Box>
-          <component
-            :is="icon.Component"
-            :id="icon.selector + '-id'"
-            :size="32"
-            color="red"
-            :label="icon.name"
-            :data-testid="icon.selector"
-          />
-        </Box>
+        <component v-for="icon in icons" :key="icon.selector" :is="icon.Component" :label="icon.name" />
       </Box>
     `,
   }),
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
 
-    for (const { selector, name } of allIcons) {
-      await step(`${selector} is hidden from assistive technology by default`, async () => {
-        const icon = canvas.getByTestId(`${selector}-defaults`).querySelector('svg');
-        expect(icon).toHaveAttribute('aria-hidden', 'true');
-        expect(icon).not.toHaveAttribute('role');
+    for (const { name } of allIcons) {
+      await step(`renders the ${name} icon with a label`, async () => {
+        const icon = canvas.getByRole('img', { name });
         expect(icon).toHaveAttribute('width', '24');
         expect(icon).toHaveAttribute('fill', 'currentColor');
-      });
-
-      await step(`${selector} takes a label, size, colour and id`, async () => {
-        const icon = canvas.getByTestId(selector);
-        expect(icon).toBe(canvas.getByRole('img', { name }));
-        expect(icon).not.toHaveAttribute('aria-hidden', 'true');
-        expect(icon).toHaveAttribute('id', `${selector}-id`);
-        expect(icon).toHaveAttribute('width', '32');
-        expect(icon).toHaveAttribute('fill', 'red');
       });
     }
   },

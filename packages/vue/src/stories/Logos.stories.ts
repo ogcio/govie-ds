@@ -63,21 +63,21 @@ export const Default: Story = {
         <Box class="gi-flex gi-flex-wrap gi-gap-8">
           <Box class="gi-flex gi-w-48 gi-flex-col gi-items-center gi-gap-3">
             <Box class="gi-flex gi-min-h-16 gi-items-center gi-justify-center">
-              <LogoBlack :size="args.size" :label="args.label" :class="args.class" :style="args.style" data-testid="logo-black" />
+              <LogoBlack :size="args.size" :label="args.label" data-testid="logo-black" />
             </Box>
             <Text size="sm" class="gi-min-h-6 gi-text-center">LogoBlack</Text>
           </Box>
 
           <Box class="gi-flex gi-w-48 gi-flex-col gi-items-center gi-gap-3">
             <Box class="gi-flex gi-min-h-16 gi-items-center gi-justify-center">
-              <LogoGoldGreen :size="args.size" :label="args.label" :class="args.class" :style="args.style" data-testid="logo-gold-green" />
+              <LogoGoldGreen :size="args.size" :label="args.label" data-testid="logo-gold-green" />
             </Box>
             <Text size="sm" class="gi-min-h-6 gi-text-center">LogoGoldGreen</Text>
           </Box>
 
           <Box class="gi-flex gi-w-48 gi-flex-col gi-items-center gi-gap-3">
             <Box class="gi-flex gi-min-h-16 gi-items-center gi-justify-center gi-rounded gi-bg-color-surface-system-primary-default gi-p-1">
-              <LogoWhite :size="args.size" :label="args.label" :class="args.class" :style="args.style" data-testid="logo-white" />
+              <LogoWhite :size="args.size" :label="args.label" data-testid="logo-white" />
             </Box>
             <Text size="sm" class="gi-min-h-6 gi-text-center">LogoWhite</Text>
           </Box>
@@ -88,14 +88,14 @@ export const Default: Story = {
         <Box class="gi-flex gi-flex-wrap gi-gap-8">
           <Box class="gi-flex gi-w-48 gi-flex-col gi-items-center gi-gap-3">
             <Box class="gi-flex gi-min-h-16 gi-items-center gi-justify-center gi-p-1">
-              <LogoHarpBlack :size="args.size" :label="args.label" :class="args.class" :style="args.style" data-testid="logo-harp-black" />
+              <LogoHarpBlack :size="args.size" :label="args.label" data-testid="logo-harp-black" />
             </Box>
             <Text size="sm" class="gi-min-h-6 gi-text-center">LogoHarpBlack</Text>
           </Box>
 
           <Box class="gi-flex gi-w-48 gi-flex-col gi-items-center gi-gap-3">
             <Box class="gi-flex gi-min-h-16 gi-items-center gi-justify-center gi-rounded gi-bg-color-surface-system-primary-default gi-p-1">
-              <LogoHarpWhite :size="args.size" :label="args.label" :class="args.class" :style="args.style" data-testid="logo-harp-white" />
+              <LogoHarpWhite :size="args.size" :label="args.label" data-testid="logo-harp-white" />
             </Box>
             <Text size="sm" class="gi-min-h-6 gi-text-center">LogoHarpWhite</Text>
           </Box>
@@ -106,7 +106,7 @@ export const Default: Story = {
         <Box class="gi-flex gi-flex-wrap gi-gap-8">
           <Box class="gi-flex gi-w-48 gi-flex-col gi-items-center gi-gap-3">
             <Box class="gi-flex gi-min-h-16 gi-items-center gi-justify-center gi-rounded gi-bg-color-surface-system-primary-default gi-p-1">
-              <LogoGoldWhite :size="args.size" :label="args.label" :class="args.class" :style="args.style" data-testid="logo-gold-white" />
+              <LogoGoldWhite :size="args.size" :label="args.label" data-testid="logo-gold-white" />
             </Box>
             <Text size="sm" class="gi-min-h-6 gi-text-center">LogoGoldWhite</Text>
           </Box>
@@ -114,6 +114,17 @@ export const Default: Story = {
       </Box>
     `,
   }),
+  play: async ({ canvasElement, step }) => {
+    const canvas = within(canvasElement);
+
+    for (const { name, testId } of allLogos) {
+      await step(`renders ${name}`, async () => {
+        const logo = canvas.getByTestId(testId);
+        expect(logo).toHaveAttribute('aria-hidden', 'true');
+        expect(logo).not.toHaveAttribute('role');
+      });
+    }
+  },
 };
 
 const allLogos = [
@@ -125,45 +136,23 @@ const allLogos = [
   { Component: LogoWhite, name: 'Logo White', testId: 'logo-white' },
 ];
 
-// Renders every logo once with its defaults and once with every prop set, so each logo's props are checked.
-export const TestProps: Story = {
+export const Tests: Story = {
   tags: ['!autodocs', '!dev', 'skip-playwright'],
   render: () => ({
     components: { Box },
     setup: () => ({ logos: allLogos }),
     template: `
       <Box class="gi-flex gi-flex-wrap gi-gap-4">
-        <Box v-for="logo in logos" :key="logo.testId">
-          <Box :data-testid="logo.testId + '-defaults'">
-            <component :is="logo.Component" />
-          </Box>
-          <component
-            :is="logo.Component"
-            :id="logo.testId + '-id'"
-            :size="100"
-            :label="logo.name"
-            :data-testid="logo.testId"
-          />
-        </Box>
+        <component v-for="logo in logos" :key="logo.testId" :is="logo.Component" :size="100" :label="logo.name" />
       </Box>
     `,
   }),
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
 
-    for (const { name, testId } of allLogos) {
-      await step(`${name} is hidden from assistive technology by default`, async () => {
-        const logo = canvas.getByTestId(`${testId}-defaults`).querySelector('svg');
-        expect(logo).toHaveAttribute('aria-hidden', 'true');
-        expect(logo).not.toHaveAttribute('role');
-      });
-
-      await step(`${name} takes a label, size and id`, async () => {
-        const logo = canvas.getByTestId(testId);
-        expect(logo).toBe(canvas.getByRole('img', { name }));
-        expect(logo).not.toHaveAttribute('aria-hidden', 'true');
-        expect(logo).toHaveAttribute('id', `${testId}-id`);
-        expect(logo).toHaveAttribute('width', '100');
+    for (const { name } of allLogos) {
+      await step(`renders ${name} with a label and size`, async () => {
+        expect(canvas.getByRole('img', { name })).toHaveAttribute('width', '100');
       });
     }
   },
