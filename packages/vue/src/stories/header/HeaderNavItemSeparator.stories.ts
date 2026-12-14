@@ -32,7 +32,7 @@ const meta: Meta = {
       name: 'Attributes',
       control: false,
       description: 'This component also supports all native `<li>` HTML attributes.',
-      table: { type: { summary: 'HTMLAttributes' } },
+      table: { type: { summary: 'LiHTMLAttributes' } },
     },
     // Native attributes, covered by the "Attributes" row.
     id: { table: { disable: true } },

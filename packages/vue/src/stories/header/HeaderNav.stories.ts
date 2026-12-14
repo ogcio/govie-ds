@@ -28,8 +28,6 @@ const meta: Meta = {
     // Native attributes on the `<nav>`, covered by the "Attributes" row.
     id: { table: { disable: true } },
     dataTestId: { table: { disable: true } },
-    // Rendered as the default slot.
-    children: { table: { disable: true } },
   },
 };
 
