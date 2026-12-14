@@ -11,7 +11,7 @@ const meta: Meta = {
     ...stories.meta.argTypes,
     class: {
       ...argTypes.class,
-      description: 'Additional CSS classes applied to the inner container that lays out the section content.',
+      description: 'Additional CSS classes, merged with the classes of the inner content container.',
       table: { type: { summary: 'string | object | array' } },
     },
     style: {
