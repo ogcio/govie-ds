@@ -90,7 +90,8 @@
   },
   "pnpm": {
     "overrides": {
-      "apisauce>axios": "~1.16.0"
+      "apisauce>axios": "~1.16.0",
+      "@angular/build@21>vite": "7.3.8"
     }
   }
 }
