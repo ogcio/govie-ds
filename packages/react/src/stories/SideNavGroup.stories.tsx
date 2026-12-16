@@ -22,6 +22,7 @@ const meta = {
       control: 'text',
       description: 'Content of the expandable group header button.',
       table: { type: { summary: 'React.ReactNode' } },
+      required: true,
     },
     actions: {
       control: { disable: true },

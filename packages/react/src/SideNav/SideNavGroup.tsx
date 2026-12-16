@@ -6,7 +6,7 @@ export type SideNavGroupProps = Omit<
   'children' | 'selected' | 'ariaCurrent' | 'ariaExpanded' | 'styles'
 > & {
   children?: React.ReactNode;
-  label?: React.ReactNode;
+  label: React.ReactNode;
   actions?: React.ReactNode;
   open?: boolean;
   style?: React.CSSProperties;
