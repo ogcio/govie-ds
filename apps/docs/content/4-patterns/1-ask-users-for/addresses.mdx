@@ -19,108 +19,114 @@ This guidance is for government teams creating online address forms for digital 
     <TabItem value="tab31" checked>HTML</TabItem>
     <TabItem value="tab32">React</TabItem>
   </TabList>
-  <TabPanel value="tab31">        
+  <TabPanel value="tab31">
   ```html
-  <div class="md:gi-w-2/3 gi-w-full">
-    <div class="gi-flex gi-w-full gi-justify-start gi-items-start gi-flex-col gi-gap-3 gi-flex-nowrap" role="region"
-        aria-label="Items Stacked" data-testid="govie-stack" style="height: 100%;">
-        <div class="gi-flex gi-w-full gi-justify-start gi-items-start gi-flex-col md:gi-flex-row gi-gap-3 gi-flex-nowrap"
-            role="region" aria-label="Items Stacked" data-testid="govie-stack" style="height: 100%;">
-            <fieldset class="" data-testid="govie-stack-item-0"><label class="gi-text-md gi-label gi-mb-1"
-                    aria-label="Address Line 1">Address Line 1</label>
-                <div class="gi-hint-text-md gi-hint-text gi-mb-1"
-                    aria-label="Street address, P.O. box, company name, c/o">Street address, P.O. box, company name, c/o
-                </div>
-                <div class="gi-input-text-container"><input class="gi-input-text" id="address-line-1"></div>
-            </fieldset>
+  <div class="lg:gi-w-1/2 gi-w-full">
+    <div class="gi-flex gi-flex-col gi-gap-3">
+      <fieldset>
+        <div class="gi-flex gi-flex-col gi-gap-1 gi-pb-3">
+          <label class="gi-label gi-text-md gi-font-bold" for="address-line-1">Address Line 1</label>
+          <div class="gi-hint-text gi-hint-text-md">Street address, P.O. box, company name, c/o</div>
         </div>
-        <div class="gi-flex gi-w-full gi-justify-start gi-items-start gi-flex-col md:gi-flex-row gi-gap-3 gi-flex-nowrap"
-            role="region" aria-label="Items Stacked" data-testid="govie-stack" style="height: 100%;">
-            <fieldset class="" data-testid="govie-stack-item-0"><label class="gi-text-md gi-label gi-mb-1"
-                    aria-label="Address Line 2">Address Line 2</label>
-                <div class="gi-hint-text-md gi-hint-text gi-mb-1"
-                    aria-label="Apartment, suite, unit, building, floor, etc. (optional)">Apartment, suite, unit,
-                    building, floor, etc. (optional)</div>
-                <div class="gi-input-text-container"><input class="gi-input-text" id="address-line-2"></div>
-            </fieldset>
+        <div class="gi-input-text-container">
+          <div class="gi-input-text-inner">
+            <input type="text" class="gi-input-text" id="address-line-1" />
+          </div>
         </div>
-        <div class="gi-flex gi-w-full gi-justify-start gi-items-start gi-flex-col md:gi-flex-row gi-gap-3 gi-flex-nowrap"
-            role="region" aria-label="Items Stacked" data-testid="govie-stack" style="height: 100%;">
-            <fieldset class="" data-testid="govie-stack-item-0"><label class="gi-text-md gi-label gi-mb-1"
-                    aria-label="Town or City">Town or City</label>
-                <div class="gi-hint-text-md gi-hint-text gi-mb-1" aria-label="Your town or city">Your town or city</div>
-                <div class="gi-input-text-container"><input class="gi-input-text" id="town-city"></div>
-            </fieldset>
-            <fieldset class="" data-testid="govie-stack-item-1"><label class="gi-text-md gi-label gi-mb-1"
-                    aria-label="Country">Country</label>
-                <div class="gi-hint-text-md gi-hint-text gi-mb-1" aria-label="Your country">Your country</div>
-                <div class="gi-input-text-container"><input class="gi-input-text" id="country"></div>
-            </fieldset>
+      </fieldset>
+      <fieldset>
+        <div class="gi-flex gi-flex-col gi-gap-1 gi-pb-3">
+          <label class="gi-label gi-text-md gi-font-bold" for="address-line-2">Address Line 2</label>
+          <div class="gi-hint-text gi-hint-text-md">Apartment, suite, unit, building, floor, etc. (optional)</div>
         </div>
-        <div class="gi-w-1/2" data-testid="govie-stack-item-3">
-            <div class="gi-flex gi-w-full gi-justify-start gi-items-start gi-flex-col md:gi-flex-row gi-gap-3 gi-flex-nowrap"
-                role="region" aria-label="Items Stacked" data-testid="govie-stack" style="height: 100%;">
-                <fieldset class="" data-testid="govie-stack-item-0"><label class="gi-text-md gi-label gi-mb-1"
-                        aria-label="Postcode">Postcode</label>
-                    <div class="gi-hint-text-md gi-hint-text gi-mb-1" aria-label="Your postcode or ZIP code">Your
-                        postcode or ZIP code</div>
-                    <div class="gi-input-text-container"><input class="gi-input-text" id="postcode"
-                            maxlength="10"></div>
-                </fieldset>
+        <div class="gi-input-text-container">
+          <div class="gi-input-text-inner">
+            <input type="text" class="gi-input-text" id="address-line-2" />
+          </div>
+        </div>
+      </fieldset>
+      <div class="gi-flex gi-flex-col lg:gi-flex-row gi-gap-3">
+        <fieldset class="gi-flex-1">
+          <div class="gi-flex gi-flex-col gi-gap-1 gi-pb-3">
+            <label class="gi-label gi-text-md gi-font-bold" for="town-city">Town or City</label>
+            <div class="gi-hint-text gi-hint-text-md">Your town or city</div>
+          </div>
+          <div class="gi-input-text-container">
+            <div class="gi-input-text-inner">
+              <input type="text" class="gi-input-text" id="town-city" />
             </div>
+          </div>
+        </fieldset>
+        <fieldset class="gi-flex-1">
+          <div class="gi-flex gi-flex-col gi-gap-1 gi-pb-3">
+            <label class="gi-label gi-text-md gi-font-bold" for="country">Country</label>
+            <div class="gi-hint-text gi-hint-text-md">Your country</div>
+          </div>
+          <div class="gi-input-text-container">
+            <div class="gi-input-text-inner">
+              <input type="text" class="gi-input-text" id="country" />
+            </div>
+          </div>
+        </fieldset>
+      </div>
+      <fieldset>
+        <div class="gi-flex gi-flex-col gi-gap-1 gi-pb-3">
+          <label class="gi-label gi-text-md gi-font-bold" for="postcode">Postcode</label>
+          <div class="gi-hint-text gi-hint-text-md">Your postcode or ZIP code</div>
         </div>
+        <div class="gi-input-text-container">
+          <div class="gi-input-text-inner">
+            <input type="text" class="gi-input-text" id="postcode" maxlength="10" />
+          </div>
+        </div>
+      </fieldset>
     </div>
   </div>
   ```
   </TabPanel>
   <TabPanel value="tab32">
     ```jsx
-      import { Stack, TextInput, FormField, FormFieldLabel, FormFieldHint } from '@ogcio/design-system-react';
+    import {
+      Stack,
+      InputText,
+      FormField,
+      FormFieldLabel,
+      FormFieldHint,
+    } from '@ogcio/design-system-react';
 
-      <div className="md:gi-w-2/3 gi-w-full">
-        <Stack direction={{ base: 'column' }} gap={3}>
-          <Stack direction={{ md: 'row', base: 'column' }} gap={3}>
-            <FormField>
-              <FormFieldLabel>Address Line 1</FormFieldLabel>
-              <FormFieldHint>
-                Street address, P.O. box, company name, c/o
-              </FormFieldHint>
-              <TextInput id="address-line-1" />
-            </FormField>
-          </Stack>
-          <Stack direction={{ md: 'row', base: 'column' }} gap={3}>
-            <FormField>
-              <FormFieldLabel>Address Line 2</FormFieldLabel>
-              <FormFieldHint>
-                Apartment, suite, unit, building, floor, etc. (optional)
-              </FormFieldHint>
-              <TextInput id="address-line-2" />
-            </FormField>
-          </Stack>
-          <Stack direction={{ md: 'row', base: 'column' }} gap={3}>
-            <FormField>
-              <FormFieldLabel>Town or City</FormFieldLabel>
-              <FormFieldHint>Your town or city</FormFieldHint>
-              <TextInput id="town-city" />
-            </FormField>
-            <FormField>
-              <FormFieldLabel>Country</FormFieldLabel>
-              <FormFieldHint>Your country</FormFieldHint>
-              <TextInput id="country" />
-            </FormField>
-          </Stack>
-          <div className="gi-w-1/2">
-            <Stack direction={{ md: 'row', base: 'column' }} gap={3}>
-              <FormField>
-                <FormFieldLabel>Postcode</FormFieldLabel>
-                <FormFieldHint>Your postcode or ZIP code</FormFieldHint>
-                <TextInput id="postcode" maxLength={10} />
-              </FormField>
-            </Stack>
-          </div>
+    <div className="lg:gi-w-1/2 gi-w-full">
+      <Stack align="stretch" direction={{ base: 'column' }} gap={3}>
+        <FormField>
+          <FormFieldLabel htmlFor="address-line-1">Address Line 1</FormFieldLabel>
+          <FormFieldHint>Street address, P.O. box, company name, c/o</FormFieldHint>
+          <InputText id="address-line-1" />
+        </FormField>
+        <FormField>
+          <FormFieldLabel htmlFor="address-line-2">Address Line 2</FormFieldLabel>
+          <FormFieldHint>
+            Apartment, suite, unit, building, floor, etc. (optional)
+          </FormFieldHint>
+          <InputText id="address-line-2" />
+        </FormField>
+        <Stack align="stretch" direction={{ lg: 'row', base: 'column' }} gap={3}>
+          <FormField>
+            <FormFieldLabel htmlFor="town-city">Town or City</FormFieldLabel>
+            <FormFieldHint>Your town or city</FormFieldHint>
+            <InputText id="town-city" />
+          </FormField>
+          <FormField>
+            <FormFieldLabel htmlFor="country">Country</FormFieldLabel>
+            <FormFieldHint>Your country</FormFieldHint>
+            <InputText id="country" />
+          </FormField>
         </Stack>
-      </div>
-
+        <FormField>
+          <FormFieldLabel htmlFor="postcode">Postcode</FormFieldLabel>
+          <FormFieldHint>Your postcode or ZIP code</FormFieldHint>
+          <InputText id="postcode" maxLength={10} />
+        </FormField>
+      </Stack>
+    </div>
     ```
 
   </TabPanel>
