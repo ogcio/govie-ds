@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.1](https://github.com/ogcio/govie-ds/compare/angular-v0.9.0...angular-v0.9.1) (2026-12-18)
+
+
+### Miscellaneous Chores
+
+* **AB#48746:** bump vite to patched releases for CVE-2026-140097 ([d6315c1](https://github.com/ogcio/govie-ds/commit/d6315c112283a9f4f4b95497b24107b1e594c312))
+* **AB#48746:** replace the angular vite override with an @angular/build bump ([5f5a892](https://github.com/ogcio/govie-ds/commit/5f5a892f439abada49a12791625aab9800c5cbab))
+
 ## [0.9.0](https://github.com/ogcio/govie-ds/compare/angular-v0.8.0...angular-v0.9.0) (2026-12-15)
 
 

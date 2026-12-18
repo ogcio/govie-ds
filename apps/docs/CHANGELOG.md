@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.51.1](https://github.com/ogcio/govie-ds/compare/docs-v1.51.0...docs-v1.51.1) (2026-12-18)
+
+
+### Miscellaneous Chores
+
+* **AB#45813:** remove the docs app's own storybook setup ([5180628](https://github.com/ogcio/govie-ds/commit/5180628e57e09a0519be69281fe0ccbb5b72b9d0))
+* **AB#48746:** bump vite to patched releases for CVE-2026-140097 ([d6315c1](https://github.com/ogcio/govie-ds/commit/d6315c112283a9f4f4b95497b24107b1e594c312))
+* **AB#48746:** move the docs app to vite 8 ([e3c7c17](https://github.com/ogcio/govie-ds/commit/e3c7c176b95c869ba5c4d129ee7edf4e2828e3d1))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @ogcio/design-system-html bumped to 1.21.9
+    * @ogcio/design-system-react bumped to 1.54.1
+
 ## [1.51.0](https://github.com/ogcio/govie-ds/compare/docs-v1.50.1...docs-v1.51.0) (2026-12-15)
 
 

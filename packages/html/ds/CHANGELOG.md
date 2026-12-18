@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.21.9](https://github.com/ogcio/govie-ds/compare/html-lib-v1.21.8...html-lib-v1.21.9) (2026-12-18)
+
+
+### Miscellaneous Chores
+
+* **AB#48746:** bump vite to patched releases for CVE-2026-140097 ([d6315c1](https://github.com/ogcio/govie-ds/commit/d6315c112283a9f4f4b95497b24107b1e594c312))
+
 ## [1.21.8](https://github.com/ogcio/govie-ds/compare/html-lib-v1.21.7...html-lib-v1.21.8) (2026-11-17)
 
 
