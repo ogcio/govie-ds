@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.54.1](https://github.com/ogcio/govie-ds/compare/react-lib-v1.54.0...react-lib-v1.54.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* **AB#43051:** make label required in react for sidenavgroup ([b8b8a3b](https://github.com/ogcio/govie-ds/commit/b8b8a3b497e5a2ab1b05ca534fef0c8e1bd69a3a))
+
+
+### Miscellaneous Chores
+
+* **AB#48746:** bump vite to patched releases for CVE-2026-140097 ([d6315c1](https://github.com/ogcio/govie-ds/commit/d6315c112283a9f4f4b95497b24107b1e594c312))
+
 ## [1.54.0](https://github.com/ogcio/govie-ds/compare/react-lib-v1.53.0...react-lib-v1.54.0) (2026-12-15)
 
 

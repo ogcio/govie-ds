@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.1](https://github.com/ogcio/govie-ds/compare/vue-v0.9.0...vue-v0.9.1) (2026-12-18)
+
+
+### Miscellaneous Chores
+
+* **AB#48746:** bump vite to patched releases for CVE-2026-140097 ([d6315c1](https://github.com/ogcio/govie-ds/commit/d6315c112283a9f4f4b95497b24107b1e594c312))
+
 ## [0.9.0](https://github.com/ogcio/govie-ds/compare/vue-v0.8.0...vue-v0.9.0) (2026-12-15)
 
 
