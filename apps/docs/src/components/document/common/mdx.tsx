@@ -17,10 +17,6 @@ import {
   Alert,
   Blockquote,
   Box,
-  BreadcrumbCurrentLink,
-  BreadcrumbEllipsis,
-  BreadcrumbLink,
-  Breadcrumbs,
   BrowserSupport,
   Button,
   ButtonGroup,
@@ -190,6 +186,7 @@ import {
   HeaderComposableDontSample,
   HeaderComposableGovieSample,
 } from '../components/header-composable-sample';
+import { BreadcrumbsComposableSample } from '../components/breadcrumbs-composable-sample';
 export type MdxProps = {
   code: string;
 };
@@ -235,10 +232,6 @@ const documentComponents: MDXComponents = {
   Box,
   BorderRadiusTable,
   BorderWidthTable,
-  BreadcrumbCurrentLink,
-  BreadcrumbEllipsis,
-  BreadcrumbLink,
-  Breadcrumbs,
   BrowserSupport,
   Button,
   ButtonGroup,
@@ -475,6 +468,7 @@ const documentComponents: MDXComponents = {
   HeaderComposableSample,
   HeaderComposableDontSample,
   HeaderComposableGovieSample,
+  BreadcrumbsComposableSample,
   InsetText,
   LinkButton,
   ...Icons,
