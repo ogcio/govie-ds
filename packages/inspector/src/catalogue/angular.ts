@@ -1,5 +1,4 @@
 import type { CatalogueEntry } from './utils';
-import { toDocs } from './utils';
 
 /** The Design System components of the Angular library, with the selectors it declares and their documentation. */
 export const ANGULAR_COMPONENTS: CatalogueEntry[] = [
@@ -67,19 +66,43 @@ export const ANGULAR_COMPONENTS: CatalogueEntry[] = [
     name: 'Side navigation',
     description: 'Navigation between the pages of a section.',
     selectors: ['gi-side-nav'],
-    docsUrl: toDocs('side-nav'),
+    docsUrl: toStorybook('navigation-sidenav-sidenav'),
+  },
+  {
+    name: 'Side nav heading',
+    description: 'A heading that labels a group of side navigation items.',
+    selectors: ['gi-side-nav-heading'],
+    docsUrl: toStorybook('navigation-sidenav-sidenavheading'),
+  },
+  {
+    name: 'Side nav group',
+    description: 'A group of side navigation items that expands and collapses.',
+    selectors: ['gi-side-nav-group'],
+    docsUrl: toStorybook('navigation-sidenav-sidenavgroup'),
   },
   {
     name: 'Side nav item',
     description: 'A list item of the side navigation.',
     selectors: ['li[giSideNavItem]'],
-    docsUrl: toDocs('side-nav'),
+    docsUrl: toStorybook('navigation-sidenav-sidenav'),
   },
   {
     name: 'Side nav link',
     description: 'A side navigation link that marks the current page.',
-    selectors: ['a[giSideNavLink]'],
-    docsUrl: toDocs('side-nav'),
+    selectors: ['gi-side-nav-item-link', 'a[giSideNavLink]'],
+    docsUrl: toStorybook('navigation-sidenav-sidenavitemlink'),
+  },
+  {
+    name: 'Side nav button',
+    description: 'A side navigation item that acts as a button.',
+    selectors: ['gi-side-nav-item-button', 'button[giSideNavButton]'],
+    docsUrl: toStorybook('navigation-sidenav-sidenavitembutton'),
+  },
+  {
+    name: 'Side nav action',
+    description: 'A trailing action beside a side navigation item.',
+    selectors: ['[giSideNavAction]'],
+    docsUrl: toStorybook('navigation-sidenav-sidenavitemlink'),
   },
   {
     name: 'Breadcrumbs',

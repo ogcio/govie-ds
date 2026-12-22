@@ -6,6 +6,7 @@ import { GiSideNavItemDirective, GiSideNavLinkDirective } from '@ogcio/design-sy
   selector: 'li[appSideNavLink]',
   imports: [RouterLink, RouterLinkActive, GiSideNavLinkDirective],
   hostDirectives: [GiSideNavItemDirective],
+  host: { giSideNavItem: '' },
   template: `
     <a
       giSideNavLink
