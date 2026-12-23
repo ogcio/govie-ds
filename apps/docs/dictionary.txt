@@ -11,11 +11,8 @@ Arial
 async
 Autocomplete
 AutocompleteItem
-BreadcrumbCurrentLinkProps
 BreadcrumbEllipsis
 BreadcrumbLink
-BreadcrumbLinkProps
-BreadcrumbsProps
 BrowserSupport
 BrowserSupportProps
 ButtonGroup
@@ -247,6 +244,7 @@ lifecycle
 md
 minimizing
 nav
+navigation-breadcrumbs-breadcrumblink
 navigation-sidenav
 navigation-sidenav-legacy-sidenav-legacy
 no-color
